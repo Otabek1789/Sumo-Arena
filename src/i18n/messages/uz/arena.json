@@ -1,0 +1,92 @@
+{
+  "title": "Arena",
+  "subtitle": "Robotingiz va dasturingizni tanlang, raqibni belgilang va dohyoga chiqing. Jang haqiqiy fizika qonunlari bo'yicha simulyatsiya qilinadi.",
+  "you": "Siz",
+  "opponent": "Raqib",
+  "robot": "Robot",
+  "program": "Dastur",
+  "editRobot": "Robotni tahrirlash",
+  "editProgram": "Dasturni tahrirlash",
+  "invalidRobot": "Bu robot sinf qoidalariga mos emas.",
+  "fixInGarage": "Garajda tuzatish",
+  "ownOpponent": "O'z robotim",
+  "ownOpponentText": "Ikki robotingiz yoki ikki dasturingizni o'zaro solishtiring",
+  "start": "Jangni boshlash",
+  "fastStart": "Tez start (5 soniya o'rniga 1,5 soniya kutish)",
+  "rulesTitle": "Jang qoidalari",
+  "rules": {
+    "r1": "Start signalidan keyin robotlar 5 soniya kutadi, so'ng harakatni boshlaydi.",
+    "r2": "Ringdan birinchi bo'lib tashqariga chiqqan (polga tekkan) robot raundni yutqazadi; raqibi 1 Yuko oladi.",
+    "r3": "2 Yuko to'plagan robot jangda g'olib. Bir jangda ko'pi bilan 3 raund, har biri 3 daqiqagacha.",
+    "r4": "Robotlar 8 soniya joyidan siljimasa, raund qaytadan boshlanadi. Vaqt tugasa, dohyo markaziga yaqinroq robot ustun hisoblanadi (bu platformadagi soddalashtirish: haqiqiy musobaqada hakamlar qaror qiladi)."
+  },
+  "stat": {
+    "mass": "Og'irlik",
+    "speed": "Tezlik",
+    "push": "Itarish"
+  },
+  "bots": {
+    "easy": {
+      "name": "Oson bot",
+      "text": "Sekin, bitta sensorli va pichoqsiz"
+    },
+    "medium": {
+      "name": "O'rta bot",
+      "text": "Ikki sensor, tez motorlar, holat mashinasi"
+    },
+    "hard": {
+      "name": "Qiyin bot",
+      "text": "To'liq vazn, silikon shinalar, yon tomondan hujum"
+    }
+  },
+  "sceneLabel": "Jang sahnasi: dohyo va ikki robotning 3D ko'rinishi",
+  "round": "{n}-raund",
+  "replay": "replay",
+  "yukoOf": "Yuko: {n}",
+  "loadingEngine": "Fizika dvigateli yuklanmoqda…",
+  "go": "Boshlang!",
+  "restart": "Harakat yo'q — raund qayta boshlanadi",
+  "roundDraw": "Raund durang",
+  "yukoFor": "Yuko: {name}",
+  "reasons": {
+    "RING_OUT": "Raqib ringdan chiqdi",
+    "TIME_DECISION": "Vaqt tugadi: markazga yaqinroq robot ustun",
+    "DRAW": "Hech kim ustunlikka erishmadi"
+  },
+  "engineError": "Simulyatsiya xatosi",
+  "pause": "Pauza",
+  "resume": "Davom etish",
+  "speed": "Tezlik",
+  "camera": "Kamera",
+  "cameras": {
+    "dynamic": "Dinamik",
+    "top": "Yuqoridan",
+    "side": "Yondan",
+    "free": "Erkin"
+  },
+  "sensors": "Sensorlar",
+  "restartMatch": "Qaytadan",
+  "setup": "Sozlash",
+  "matchDraw": "Durang",
+  "youWin": "G'alaba!",
+  "youLose": "Mag'lubiyat",
+  "score": "Hisob",
+  "rematch": "Yana bir jang",
+  "watchReplay": "Replayni ko'rish",
+  "seedInfo": "Seed: {seed} · holat xeshi: {hash}. Bir xil seed va bir xil robotlar bilan jang aynan takrorlanadi.",
+  "telemetry": "Mening robotim",
+  "motorL": "Chap",
+  "motorR": "O'ng",
+  "distanceN": "{n}-masofa sensori",
+  "lineN": "{n}-chiziq",
+  "lineOn": "oq",
+  "lineOff": "qora",
+  "log": "Debug jurnali",
+  "logEmpty": "Hozircha yozuv yo'q. Dasturga «logga yoz» blokini qo'shing.",
+  "errors": {
+    "budget": "Protsessor limiti oshdi: dastur bir tikda juda ko'p amal bajardi (cheksiz sikl bo'lishi mumkin).",
+    "compile": "Dasturda xato"
+  },
+  "robotTactic": "Robot taktikasi (ustaxonadan)",
+  "arcade": "Arkada rejimi: maxsus qobiliyatlar yoqilgan"
+}

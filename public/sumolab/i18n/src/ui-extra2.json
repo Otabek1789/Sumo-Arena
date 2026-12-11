@@ -1,0 +1,728 @@
+[
+ {
+  "src": "{0} × {1} см",
+  "ru": "{0} × {1} см",
+  "uz": "{0} × {1} sm",
+  "en": "{0} × {1} cm",
+  "num": 1
+ },
+ {
+  "src": "{0} × {1} × {2} см",
+  "ru": "{0} × {1} × {2} см",
+  "uz": "{0} × {1} × {2} sm",
+  "en": "{0} × {1} × {2} cm",
+  "num": 1
+ },
+ {
+  "src": "Ø {0} × {1} см",
+  "ru": "Ø {0} × {1} см",
+  "uz": "Ø {0} × {1} sm",
+  "en": "Ø {0} × {1} cm",
+  "num": 1
+ },
+ {
+  "src": "Ø {0} см",
+  "ru": "Ø {0} см",
+  "uz": "Ø {0} sm",
+  "en": "Ø {0} cm",
+  "num": 1
+ },
+ {
+  "src": "Ø {0} sm",
+  "ru": "Ø {0} см",
+  "uz": "Ø {0} sm",
+  "en": "Ø {0} cm",
+  "num": 1
+ },
+ {
+  "src": "{0} / {1} г",
+  "ru": "{0} / {1} г",
+  "uz": "{0} / {1} g",
+  "en": "{0} / {1} g",
+  "num": 1
+ },
+ {
+  "src": "{0} / {1} g",
+  "ru": "{0} / {1} г",
+  "uz": "{0} / {1} g",
+  "en": "{0} / {1} g",
+  "num": 1
+ },
+ {
+  "src": "{0} / {1} с",
+  "ru": "{0} / {1} с",
+  "uz": "{0} / {1} s",
+  "en": "{0} / {1} s",
+  "num": 1
+ },
+ {
+  "src": "{0} / {1} s",
+  "ru": "{0} / {1} с",
+  "uz": "{0} / {1} s",
+  "en": "{0} / {1} s",
+  "num": 1
+ },
+ {
+  "src": "✓ {0} см",
+  "ru": "✓ {0} см",
+  "uz": "✓ {0} sm",
+  "en": "✓ {0} cm",
+  "num": 1
+ },
+ {
+  "src": "{0} °/s",
+  "ru": "{0} °/с",
+  "uz": "{0} °/s",
+  "en": "{0} °/s",
+  "num": 1
+ },
+ {
+  "src": "{0} m/s",
+  "ru": "{0} м/с",
+  "uz": "{0} m/s",
+  "en": "{0} m/s",
+  "num": 1
+ },
+ {
+  "src": "{0} µs",
+  "ru": "{0} мкс",
+  "uz": "{0} µs",
+  "en": "{0} µs",
+  "num": 1
+ },
+ {
+  "src": "{0} A",
+  "ru": "{0} А",
+  "uz": "{0} A",
+  "en": "{0} A",
+  "num": 1
+ },
+ {
+  "src": "{0}% F",
+  "ru": "{0}% F",
+  "uz": "{0}% F",
+  "en": "{0}% F",
+  "num": 1
+ },
+ {
+  "src": "{0}% (qarorga kirgan) · {1}% (xom)",
+  "ru": "{0}% (устоявшееся) · {1}% (сырое)",
+  "uz": "{0}% (qarorga kirgan) · {1}% (xom)",
+  "en": "{0}% (settled) · {1}% (raw)",
+  "num": 1
+ },
+ {
+  "src": "x {0} · y {1} · z {2} sm · {3}°",
+  "ru": "x {0} · y {1} · z {2} см · {3}°",
+  "uz": "x {0} · y {1} · z {2} sm · {3}°",
+  "en": "x {0} · y {1} · z {2} cm · {3}°",
+  "num": 1
+ },
+ {
+  "src": "Ø {0} см · {1} г",
+  "ru": "Ø {0} см · {1} г",
+  "uz": "Ø {0} sm · {1} g",
+  "en": "Ø {0} cm · {1} g",
+  "num": 1
+ },
+ {
+  "src": "✓ {0}",
+  "ru": "✓ {0}",
+  "uz": "✓ {0}",
+  "en": "✓ {0}"
+ },
+ {
+  "src": "✗ {0}",
+  "ru": "✗ {0}",
+  "uz": "✗ {0}",
+  "en": "✗ {0}"
+ },
+ {
+  "src": "N20, 6 V",
+  "ru": "N20, 6 В",
+  "uz": "N20, 6 V",
+  "en": "N20, 6 V"
+ },
+ {
+  "src": "Размер {0} × {1} см {2} 15 × 15 × 15 см",
+  "ru": "Размер {0} × {1} см {2} 15 × 15 × 15 см",
+  "uz": "O'lcham {0} × {1} sm {2} 15 × 15 × 15 sm",
+  "en": "Size {0} × {1} cm {2} 15 × 15 × 15 cm"
+ },
+ {
+  "src": "Обнаруживает соперника на расстоянии до {0} см",
+  "ru": "Обнаруживает соперника на расстоянии до {0} см",
+  "uz": "Raqibni {0} sm gacha masofada aniqlaydi",
+  "en": "Detects the opponent up to {0} cm away"
+ },
+ {
+  "src": "Sudrang — aylantirish · G'ildirakcha — masshtab",
+  "ru": "Перетаскивайте — вращение · Колёсико — масштаб",
+  "uz": "Sudrang — aylantirish · G'ildirakcha — masshtab",
+  "en": "Drag — rotate · Wheel — zoom"
+ },
+ {
+  "src": "HP = 0,9 · Σ(прочность деталей)",
+  "ru": "HP = 0,9 · Σ(прочность деталей)",
+  "uz": "HP = 0,9 · Σ(detallar mustahkamligi)",
+  "en": "HP = 0.9 · Σ(part durability)"
+ },
+ {
+  "src": "Ниже 50% — сцепление падает на 15%",
+  "ru": "Ниже 50% — сцепление падает на 15%",
+  "uz": "50% dan past — tutish 15% ga kamayadi",
+  "en": "Below 50% — grip drops by 15%"
+ },
+ {
+  "src": "Ниже 25% — сцепление падает на 40%",
+  "ru": "Ниже 25% — сцепление падает на 40%",
+  "uz": "25% dan past — tutish 40% ga kamayadi",
+  "en": "Below 25% — grip drops by 40%"
+ },
+ {
+  "src": "При 0 — нокаут: детали разлетаются",
+  "ru": "При 0 — нокаут: детали разлетаются",
+  "uz": "0 da — nokaut: detallar sochilib ketadi",
+  "en": "At 0 — knockout: the parts fly apart"
+ },
+ {
+  "src": "M_ishq ≈ μ · m · g · L / 4",
+  "ru": "M_тр ≈ μ · m · g · L / 4",
+  "uz": "M_ishq ≈ μ · m · g · L / 4",
+  "en": "M_fric ≈ μ · m · g · L / 4"
+ },
+ {
+  "src": "L — gusenitsaning yerga tegish uzunligi",
+  "ru": "L — длина контакта гусеницы с землёй",
+  "uz": "L — gusenitsaning yerga tegish uzunligi",
+  "en": "L — length of the track touching the ground"
+ },
+ {
+  "src": "L katta → burilish qiyin, lekin to'g'ri itarish kuchli",
+  "ru": "L большая → поворачивать труднее, но толкать по прямой легче",
+  "uz": "L katta → burilish qiyin, lekin to'g'ri itarish kuchli",
+  "en": "Large L → harder to turn, but a stronger straight push"
+ },
+ {
+  "src": "F_tutish = μ · m · g · ulush",
+  "ru": "F_сцепл = μ · m · g · доля",
+  "uz": "F_tutish = μ · m · g · ulush",
+  "en": "F_grip = μ · m · g · share"
+ },
+ {
+  "src": "F_motor = моторы_soni · moment / g'ildirak_radiusi",
+  "ru": "F_мотор = число_моторов · момент / радиус_колеса",
+  "uz": "F_motor = motorlar_soni · moment / g'ildirak_radiusi",
+  "en": "F_motor = motor_count · torque / wheel_radius"
+ },
+ {
+  "src": "F_itarish = min(F_tutish, F_motor)",
+  "ru": "F_толк = min(F_сцепл, F_мотор)",
+  "uz": "F_itarish = min(F_tutish, F_motor)",
+  "en": "F_push = min(F_grip, F_motor)"
+ },
+ {
+  "src": "2WD: ulush ≈ 50–80 % (qolgani pona/tayanchda)",
+  "ru": "2WD: доля ≈ 50–80 % (остальное на клине/опоре)",
+  "uz": "2WD: ulush ≈ 50–80 % (qolgani pona/tayanchda)",
+  "en": "2WD: share ≈ 50–80 % (the rest rests on the wedge/support)"
+ },
+ {
+  "src": "4WD: ulush ≈ 100 %",
+  "ru": "4WD: доля ≈ 100 %",
+  "uz": "4WD: ulush ≈ 100 %",
+  "en": "4WD: share ≈ 100 %"
+ },
+ {
+  "src": "Og'irlik kamaysa, tutish kuchi ham kamayadi: F = μ · N.",
+  "ru": "Если вес уменьшается, сила сцепления тоже падает: F = μ · N.",
+  "uz": "Og'irlik kamaysa, tutish kuchi ham kamayadi: F = μ · N.",
+  "en": "Less weight means less grip force: F = μ · N."
+ },
+ {
+  "src": "белая граница {0} см",
+  "ru": "белая граница {0} см",
+  "uz": "oq chegara {0} sm",
+  "en": "white border {0} cm"
+ },
+ {
+  "src": "Вид сбоку: высота {0} см",
+  "ru": "Вид сбоку: высота {0} см",
+  "uz": "Yon tomondan ko'rinish: balandlik {0} sm",
+  "en": "Side view: height {0} cm"
+ },
+ {
+  "src": "Старт! Ожидание: {0} s",
+  "ru": "Старт! Ожидание: {0} с",
+  "uz": "Start! Kutish: {0} s",
+  "en": "Start! Waiting: {0} s"
+ },
+ {
+  "src": "if (d < 400) hujum(); // 40 см",
+  "ru": "if (d < 400) hujum(); // 40 см",
+  "uz": "if (d < 400) hujum(); // 40 sm",
+  "en": "if (d < 400) hujum(); // 40 cm"
+ },
+ {
+  "src": "int d = masofa(); // см",
+  "ru": "int d = masofa(); // см",
+  "uz": "int d = masofa(); // sm",
+  "en": "int d = masofa(); // cm"
+ },
+ {
+  "src": "tezlik {0} · {1} sm · {2}",
+  "ru": "скорость {0} · {1} см · {2}",
+  "uz": "tezlik {0} · {1} sm · {2}",
+  "en": "speed {0} · {1} cm · {2}"
+ },
+ {
+  "src": "Слева: вид сверху (перетаскивайте объекты) · справа: экран радара",
+  "ru": "Слева: вид сверху (перетаскивайте объекты) · справа: экран радара",
+  "uz": "Chapda: tepadan ko'rinish (obyektlarni suring) · o'ngda: radar ekrani",
+  "en": "Left: top view (drag the objects) · right: radar screen"
+ },
+ {
+  "src": "Датчик рассчитывает расстояние по времени прохождения звука: d = v · t / 2. Скорость звука зависит от температуры воздуха. Если в программе используется постоянное значение скорости, в холодном или тёплом помещении измерение может содержать погрешность.",
+  "ru": "Датчик рассчитывает расстояние по времени прохождения звука: d = v · t / 2. Скорость звука зависит от температуры воздуха. Если в программе используется постоянное значение скорости, в холодном или тёплом помещении измерение может содержать погрешность.",
+  "uz": "Sensor masofani tovushning borib-qaytish vaqti bo'yicha hisoblaydi: d = v · t / 2. Tovush tezligi havo haroratiga bog'liq. Agar dasturda tezlik o'zgarmas qilib yozilgan bo'lsa, sovuq yoki issiq xonada o'lchovda xato paydo bo'lishi mumkin.",
+  "en": "The sensor works out distance from the travel time of sound: d = v · t / 2. The speed of sound depends on air temperature. If the program uses a fixed speed value, measurements in a cold or warm room may be off."
+ },
+ {
+  "src": "Haqiqiy: {0} см",
+  "ru": "Реально: {0} см",
+  "uz": "Haqiqiy: {0} sm",
+  "en": "Actual: {0} cm"
+ },
+ {
+  "src": "Sensor o'ylaydi: {0} см",
+  "ru": "Датчик считает: {0} см",
+  "uz": "Sensor o'ylaydi: {0} sm",
+  "en": "Sensor thinks: {0} cm"
+ },
+ {
+  "src": "t = 2 · d / v_haqiqiy",
+  "ru": "t = 2 · d / v_реальная",
+  "uz": "t = 2 · d / v_haqiqiy",
+  "en": "t = 2 · d / v_real"
+ },
+ {
+  "src": "d_o'lchangan = t · v_dasturdagi / 2",
+  "ru": "d_измеренное = t · v_в_программе / 2",
+  "uz": "d_o'lchangan = t · v_dasturdagi / 2",
+  "en": "d_measured = t · v_in_code / 2"
+ },
+ {
+  "src": "v = 331,3 + 0,606 · T (m/s, T — °C)",
+  "ru": "v = 331,3 + 0,606 · T (м/с, T — °C)",
+  "uz": "v = 331,3 + 0,606 · T (m/s, T — °C)",
+  "en": "v = 331.3 + 0.606 · T (m/s, T in °C)"
+ },
+ {
+  "src": "для этого материала дальность около {0} см",
+  "ru": "для этого материала дальность около {0} см",
+  "uz": "bu material uchun masofa taxminan {0} sm",
+  "en": "for this material the range is about {0} cm"
+ },
+ {
+  "src": "{0} g · baho {1} · {2}",
+  "ru": "{0} г · оценка {1} · {2}",
+  "uz": "{0} g · baho {1} · {2}",
+  "en": "{0} g · score {1} · {2}"
+ },
+ {
+  "src": "Перетаскивайте для вращения · нажмите на деталь, чтобы выбрать её",
+  "ru": "Перетаскивайте для вращения · нажмите на деталь, чтобы выбрать её",
+  "uz": "Aylantirish uchun suring · tanlash uchun detalni bosing",
+  "en": "Drag to rotate · click a part to select it"
+ },
+ {
+  "src": "Перетаскивайте деталь мышью, чтобы переместить её · перетаскивайте пустое место, чтобы вращать модель",
+  "ru": "Перетаскивайте деталь мышью, чтобы переместить её · перетаскивайте пустое место, чтобы вращать модель",
+  "uz": "Detalni ko'chirish uchun sichqoncha bilan suring · modelni aylantirish uchun bo'sh joyni suring",
+  "en": "Drag a part to move it · drag empty space to rotate the model"
+ },
+ {
+  "src": "Ixtiyoriy · tanlanmagan",
+  "ru": "Необязательно · не выбрано",
+  "uz": "Ixtiyoriy · tanlanmagan",
+  "en": "Optional · not selected"
+ },
+ {
+  "src": "Необязательно · нет",
+  "ru": "Необязательно · нет",
+  "uz": "Ixtiyoriy · yo'q",
+  "en": "Optional · none"
+ },
+ {
+  "src": "Сохранено · {0}",
+  "ru": "Сохранено · {0}",
+  "uz": "Saqlandi · {0}",
+  "en": "Saved · {0}"
+ },
+ {
+  "src": "Qo'llanma · {0} / {1}",
+  "ru": "Инструкция · {0} / {1}",
+  "uz": "Qo'llanma · {0} / {1}",
+  "en": "Guide · {0} / {1}"
+ },
+ {
+  "src": "Атака! (to'g'ri)",
+  "ru": "Атака! (прямая)",
+  "uz": "Hujum! (to'g'ri)",
+  "en": "Attack! (straight)"
+ },
+ {
+  "src": "Атака!",
+  "ru": "Атака!",
+  "uz": "Hujum!",
+  "en": "Attack!"
+ },
+ {
+  "src": "Обход",
+  "ru": "Обход",
+  "uz": "Aylanib o'tish",
+  "en": "Flank"
+ },
+ {
+  "src": "Линия! Назад",
+  "ru": "Линия! Назад",
+  "uz": "Chiziq! Orqaga",
+  "en": "Line! Back"
+ },
+ {
+  "src": "Поиск",
+  "ru": "Поиск",
+  "uz": "Qidiruv",
+  "en": "Search"
+ },
+ {
+  "src": "Оранжевый",
+  "ru": "Оранжевый",
+  "uz": "To'q sariq",
+  "en": "Orange"
+ },
+ {
+  "src": "Ko'k",
+  "ru": "Синий",
+  "uz": "Ko'k",
+  "en": "Blue"
+ },
+ {
+  "src": "Синий",
+  "ru": "Синий",
+  "uz": "Ko'k",
+  "en": "Blue"
+ },
+ {
+  "src": "Мой робот",
+  "ru": "Мой робот",
+  "uz": "Mening robotim",
+  "en": "My robot"
+ },
+ {
+  "src": "Моя арена",
+  "ru": "Моя арена",
+  "uz": "Mening arenam",
+  "en": "My arena"
+ },
+ {
+  "src": "Почему:",
+  "ru": "Почему:",
+  "uz": "Sababi:",
+  "en": "Why:"
+ },
+ {
+  "src": "{0} × {1}",
+  "ru": "{0} × {1}",
+  "uz": "{0} × {1}",
+  "en": "{0} × {1}"
+ },
+ {
+  "src": "{0} · {1} · {2} · {3}",
+  "ru": "{0} · {1} · {2} · {3}",
+  "uz": "{0} · {1} · {2} · {3}",
+  "en": "{0} · {1} · {2} · {3}"
+ },
+ {
+  "src": "Масса {0} г ≤ {1} г",
+  "ru": "Масса {0} г ≤ {1} г",
+  "uz": "Massa {0} g ≤ {1} g",
+  "en": "Mass {0} g ≤ {1} g",
+  "num": 1
+ },
+ {
+  "src": "Масса {0} г > {1} г",
+  "ru": "Масса {0} г > {1} г",
+  "uz": "Massa {0} g > {1} g",
+  "en": "Mass {0} g > {1} g",
+  "num": 1
+ },
+ {
+  "src": "{0} V",
+  "ru": "{0} В",
+  "uz": "{0} V",
+  "en": "{0} V",
+  "num": 1
+ },
+ {
+  "src": "≈ {0} $",
+  "ru": "≈ {0} $",
+  "uz": "≈ {0} $",
+  "en": "≈ {0} $",
+  "num": 1
+ },
+ {
+  "src": "O'chirish",
+  "ru": "Удалить",
+  "uz": "O'chirish",
+  "en": "Delete"
+ },
+ {
+  "src": "kutilmoqda...",
+  "ru": "ожидание...",
+  "uz": "kutilmoqda...",
+  "en": "waiting..."
+ },
+ {
+  "src": "{0} {1} : {2} {3} — {4}-raund",
+  "ru": "{0} {1} : {2} {3} — раунд {4}",
+  "uz": "{0} {1} : {2} {3} — {4}-raund",
+  "en": "{0} {1} : {2} {3} — round {4}"
+ },
+ {
+  "src": "{0} {1} : {2} {3}",
+  "ru": "{0} {1} : {2} {3}",
+  "uz": "{0} {1} : {2} {3}",
+  "en": "{0} {1} : {2} {3}"
+ },
+ {
+  "src": "Raqib ringdan chiqarildi!",
+  "ru": "Соперник вытолкнут с ринга!",
+  "uz": "Raqib ringdan chiqarildi!",
+  "en": "Opponent pushed out of the ring!"
+ },
+ {
+  "src": "≈ {0}° ({1}), {2} см · ширина следа {3}°",
+  "ru": "≈ {0}° ({1}), {2} см · ширина следа {3}°",
+  "uz": "≈ {0}° ({1}), {2} sm · iz kengligi {3}°",
+  "en": "≈ {0}° ({1}), {2} cm · trace width {3}°"
+ },
+ {
+  "src": "справа",
+  "ru": "справа",
+  "uz": "o'ngda",
+  "en": "right"
+ },
+ {
+  "src": "слева",
+  "ru": "слева",
+  "uz": "chapda",
+  "en": "left"
+ },
+ {
+  "src": "прямо",
+  "ru": "прямо",
+  "uz": "to'g'rida",
+  "en": "straight ahead"
+ },
+ {
+  "src": "Sinf turniri",
+  "ru": "Турнир класса",
+  "uz": "Sinf turniri",
+  "en": "Class tournament"
+ },
+ {
+  "src": "Sinf uchun: o'quvchilar yig'gan robotlar jangi",
+  "ru": "Для класса: бои роботов, собранных учениками",
+  "uz": "Sinf uchun: o'quvchilar yig'gan robotlar jangi",
+  "en": "For the class: battles between robots built by students"
+ },
+ {
+  "src": "O'quvchilar yig'gan robotlar olimpiya tizimida kurashadi: har bir uchrashuv ikki g'alabagacha, ko'pi bilan besh raund davom etadi. Robotlarni kod orqali, shu kompyuter garajidan yoki oddiy sozlama bilan qo'shish mumkin. Natijalar shu brauzerda saqlanadi.",
+  "ru": "Роботы, собранные учениками, сражаются по олимпийской системе: каждый матч идёт до двух побед, максимум пять раундов. Роботов можно добавить по коду, из гаража этого компьютера или простой настройкой. Результаты сохраняются в этом браузере.",
+  "uz": "O'quvchilar yig'gan robotlar olimpiya tizimida kurashadi: har bir uchrashuv ikki g'alabagacha, ko'pi bilan besh raund davom etadi. Robotlarni kod orqali, shu kompyuter garajidan yoki oddiy sozlama bilan qo'shish mumkin. Natijalar shu brauzerda saqlanadi.",
+  "en": "Robots built by students fight in a knockout bracket: each match goes to two wins, five rounds at most. You can add robots by code, from this computer's garage, or with a simple setup. Results are saved in this browser."
+ },
+ {
+  "src": "Robot kodi",
+  "ru": "Код робота",
+  "uz": "Robot kodi",
+  "en": "Robot code"
+ },
+ {
+  "src": "Garajdan",
+  "ru": "Из гаража",
+  "uz": "Garajdan",
+  "en": "From garage"
+ },
+ {
+  "src": "Oddiy sozlama",
+  "ru": "Простая настройка",
+  "uz": "Oddiy sozlama",
+  "en": "Simple setup"
+ },
+ {
+  "src": "O'quvchi ismi (ixtiyoriy)",
+  "ru": "Имя ученика (необязательно)",
+  "uz": "O'quvchi ismi (ixtiyoriy)",
+  "en": "Student name (optional)"
+ },
+ {
+  "src": "SUMO1:… kodlarini shu yerga joylang. Har bir kod alohida qatorda; oldiga ism yozish mumkin: Ali: SUMO1:…",
+  "ru": "Вставьте сюда коды SUMO1:… Каждый код с новой строки; перед кодом можно написать имя: Али: SUMO1:…",
+  "uz": "SUMO1:… kodlarini shu yerga joylang. Har bir kod alohida qatorda; oldiga ism yozish mumkin: Ali: SUMO1:…",
+  "en": "Paste SUMO1:… codes here. One code per line; you can put a name before it: Ali: SUMO1:…"
+ },
+ {
+  "src": "Faqat qoidaga mos robotlar",
+  "ru": "Только роботы по правилам",
+  "uz": "Faqat qoidaga mos robotlar",
+  "en": "Only rule-legal robots"
+ },
+ {
+  "src": "+ Kodlarni qo'shish",
+  "ru": "+ Добавить коды",
+  "uz": "+ Kodlarni qo'shish",
+  "en": "+ Add codes"
+ },
+ {
+  "src": "Kod topilmadi. Kod SUMO1: bilan boshlanishi kerak.",
+  "ru": "Код не найден. Он должен начинаться с SUMO1:",
+  "uz": "Kod topilmadi. Kod SUMO1: bilan boshlanishi kerak.",
+  "en": "No code found. A code must start with SUMO1:"
+ },
+ {
+  "src": "Qo'shildi: {0} ta robot.",
+  "ru": "Добавлено роботов: {0}.",
+  "uz": "Qo'shildi: {0} ta robot.",
+  "en": "Robots added: {0}.",
+  "num": 1
+ },
+ {
+  "src": "Qabul qilinmadi: {0}",
+  "ru": "Не принято: {0}",
+  "uz": "Qabul qilinmadi: {0}",
+  "en": "Rejected: {0}"
+ },
+ {
+  "src": "{0} (qoidaga mos emas)",
+  "ru": "{0} (не по правилам)",
+  "uz": "{0} (qoidaga mos emas)",
+  "en": "{0} (breaks the rules)"
+ },
+ {
+  "src": "{0} (kod buzilgan)",
+  "ru": "{0} (код повреждён)",
+  "uz": "{0} (kod buzilgan)",
+  "en": "{0} (damaged code)"
+ },
+ {
+  "src": "Joy qolmadi: ko'pi bilan {0} ishtirokchi.",
+  "ru": "Мест нет: максимум {0} участников.",
+  "uz": "Joy qolmadi: ko'pi bilan {0} ishtirokchi.",
+  "en": "No room: at most {0} participants.",
+  "num": 1
+ },
+ {
+  "src": "Garajda saqlangan robot yo'q. Avval «Robot yig'ish» bo'limida robot yig'ib saqlang.",
+  "ru": "В гараже нет сохранённых роботов. Сначала соберите и сохраните робота в разделе «Сборка робота».",
+  "uz": "Garajda saqlangan robot yo'q. Avval «Robot yig'ish» bo'limida robot yig'ib saqlang.",
+  "en": "There are no saved robots in the garage. Build and save a robot in “Build a robot” first."
+ },
+ {
+  "src": "Hammasini qo'shish",
+  "ru": "Добавить всех",
+  "uz": "Hammasini qo'shish",
+  "en": "Add all"
+ },
+ {
+  "src": "Qo'shish",
+  "ru": "Добавить",
+  "uz": "Qo'shish",
+  "en": "Add"
+ },
+ {
+  "src": "qoidaga mos emas",
+  "ru": "не по правилам",
+  "uz": "qoidaga mos emas",
+  "en": "breaks the rules"
+ },
+ {
+  "src": "2-o'rin",
+  "ru": "2-е место",
+  "uz": "2-o'rin",
+  "en": "2nd place"
+ },
+ {
+  "src": "3–4-o'rin",
+  "ru": "3–4-е места",
+  "uz": "3–4-o'rin",
+  "en": "3rd–4th place"
+ },
+ {
+  "src": "Chempion",
+  "ru": "Чемпион",
+  "uz": "Chempion",
+  "en": "Champion"
+ },
+ {
+  "src": "Natijani nusxalash",
+  "ru": "Скопировать результаты",
+  "uz": "Natijani nusxalash",
+  "en": "Copy results"
+ },
+ {
+  "src": "Natija nusxalandi",
+  "ru": "Результаты скопированы",
+  "uz": "Natija nusxalandi",
+  "en": "Results copied"
+ },
+ {
+  "src": "O'quvchi «Robot yig'ish» bo'limida robot yig'adi, saqlaydi va «Kodni nusxalash» tugmasini bosadi.",
+  "ru": "Ученик собирает робота в разделе «Сборка робота», сохраняет его и нажимает «Скопировать код».",
+  "uz": "O'quvchi «Robot yig'ish» bo'limida robot yig'adi, saqlaydi va «Kodni nusxalash» tugmasini bosadi.",
+  "en": "The student builds a robot in “Build a robot”, saves it and presses “Copy code”."
+ },
+ {
+  "src": "Kodni o'qituvchiga yuboradi: Telegram, pochta yoki fleshka orqali.",
+  "ru": "Отправляет код учителю: через Telegram, почту или на флешке.",
+  "uz": "Kodni o'qituvchiga yuboradi: Telegram, pochta yoki fleshka orqali.",
+  "en": "They send the code to the teacher: by Telegram, e-mail or on a USB stick."
+ },
+ {
+  "src": "O'qituvchi kodlarni «Robot kodi» oynasiga joylaydi — har biri alohida qatorda, oldiga ism yozish mumkin.",
+  "ru": "Учитель вставляет коды в поле «Код робота» — каждый с новой строки, перед кодом можно написать имя.",
+  "uz": "O'qituvchi kodlarni «Robot kodi» oynasiga joylaydi — har biri alohida qatorda, oldiga ism yozish mumkin.",
+  "en": "The teacher pastes the codes into the “Robot code” box — one per line, optionally with a name in front."
+ },
+ {
+  "src": "Turnirni boshlang va janglarni katta ekranda birga tomosha qiling.",
+  "ru": "Начните турнир и смотрите бои вместе на большом экране.",
+  "uz": "Turnirni boshlang va janglarni katta ekranda birga tomosha qiling.",
+  "en": "Start the tournament and watch the fights together on the big screen."
+ },
+ {
+  "src": "{0} raundni победил",
+  "ru": "{0} победил в раунде",
+  "uz": "{0} raundda g'olib bo'ldi",
+  "en": "{0} won the round"
+ },
+ {
+  "src": "ничья",
+  "ru": "ничья",
+  "uz": "durang",
+  "en": "draw"
+ },
+ {
+  "src": "G'olib: {0} ({1}:{2})",
+  "ru": "Победитель: {0} ({1}:{2})",
+  "uz": "G'olib: {0} ({1}:{2})",
+  "en": "Winner: {0} ({1}:{2})"
+ },
+ {
+  "src": "qur'a",
+  "ru": "жребий",
+  "uz": "qur'a",
+  "en": "coin toss"
+ }
+]

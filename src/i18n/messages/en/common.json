@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "SumoArena — learn, build and battle sumo robots",
+    "description": "Interactive lessons on sumo robots, a 3D robot builder, block-based programming and a virtual arena."
+  },
+  "nav": {
+    "skip": "Skip to main content",
+    "main": "Main navigation",
+    "academy": "Academy",
+    "garage": "Garage",
+    "brain": "Brain",
+    "arena": "Arena",
+    "profile": "Profile",
+    "language": "Language",
+    "level": "Level {level}",
+    "lab": "Lab"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "create": "Create",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "open": "Open",
+    "loading": "Loading…",
+    "copySuffix": "copy",
+    "confirmDelete": "Are you sure you want to delete this?",
+    "version": "Version {v}",
+    "coins": "coins",
+    "free": "Free"
+  },
+  "defaults": {
+    "robotName": "First robot",
+    "programName": "First program",
+    "newRobot": "New robot",
+    "newProgram": "New program"
+  },
+  "toasts": {
+    "xp": "+{amount} XP",
+    "coins": "+{amount} coins",
+    "level": "New level: {level}!",
+    "badge": "New badge: {name}",
+    "saved": "Saved",
+    "bought": "Purchased"
+  },
+  "classes": {
+    "MEGA": {
+      "name": "Mega",
+      "hint": "20×20 cm · 3 kg"
+    },
+    "MINI": {
+      "name": "Mini",
+      "hint": "10×10 cm · 500 g"
+    },
+    "MICRO": {
+      "name": "Micro",
+      "hint": "5×5×5 cm · 100 g"
+    },
+    "NANO": {
+      "name": "Nano",
+      "hint": "2.5×2.5×2.5 cm · 25 g"
+    }
+  },
+  "badges": {
+    "first_lesson": {
+      "name": "First Step",
+      "text": "You completed your first lesson"
+    },
+    "first_robot": {
+      "name": "Builder",
+      "text": "You modified your robot and saved it"
+    },
+    "first_program": {
+      "name": "Programmer",
+      "text": "You saved your first program"
+    },
+    "first_win": {
+      "name": "First Victory",
+      "text": "You won in the arena for the first time"
+    },
+    "beat_medium": {
+      "name": "Wrestler",
+      "text": "You beat the medium bot"
+    },
+    "beat_hard": {
+      "name": "Yokozuna",
+      "text": "You beat the hard bot"
+    },
+    "perfect_quiz": {
+      "name": "Top Student",
+      "text": "5 out of 5 correct answers in a quiz"
+    },
+    "full_weight": {
+      "name": "Full Weight",
+      "text": "Your robot weighs more than 97% of the class limit and follows the rules"
+    },
+    "collector": {
+      "name": "Collector",
+      "text": "You bought 5 parts"
+    },
+    "academy_beginner": {
+      "name": "Beginner Course",
+      "text": "You completed every lesson in the Beginner tier"
+    }
+  },
+  "home": {
+    "eyebrow": "Robotics lab · Sumo robotics",
+    "title1": "Explore a sumo robot",
+    "title2": "from the inside.",
+    "subtitle": "Learn how sumo robots are built, how their sensors work and how they fight in the ring. Inspect 3D models, run experiments, build your own robot and test it in a virtual arena.",
+    "ctaLearn": "Start learning",
+    "ctaBuild": "Build a robot",
+    "ctaFight": "Enter the arena",
+    "stagesTitle": "Stages",
+    "heroRobot": "Mini sumo robot",
+    "heroAlt": "A rotating 3D model of a mini sumo robot on the dohyo",
+    "stages": {
+      "overview": {
+        "title": "Overview",
+        "text": "Meet the robot"
+      },
+      "inside": {
+        "title": "Structure",
+        "text": "Internals and centre of mass"
+      },
+      "parts": {
+        "title": "Parts",
+        "text": "Exploded view"
+      },
+      "sensors": {
+        "title": "Sensor",
+        "text": "Field of view and range"
+      }
+    },
+    "stats": {
+      "sections": "topic sections",
+      "lessons": "interactive lessons and experiments",
+      "parts": "construction parts",
+      "sim": "physics and arena"
+    },
+    "introTitle": "From the first sensor to your own robot.",
+    "introText": "SumoArena is an interactive learning space where theory meets practice at once. Study mechanics and electronics, test engineering decisions and see the result in a fight on real physics.",
+    "howTitle": "Five sections",
+    "modules": {
+      "academy": {
+        "title": "Academy",
+        "text": "Short theory, an interactive experiment, Arduino code, a quiz and a practical task."
+      },
+      "garage": {
+        "title": "Garage",
+        "text": "Build a robot from realistic parts and get the judge's score."
+      },
+      "brain": {
+        "title": "Brain",
+        "text": "Snap blocks together and teach the robot your own algorithm."
+      },
+      "arena": {
+        "title": "Arena",
+        "text": "3D fights on real physics, replays and cameras."
+      },
+      "lab": {
+        "title": "Lab",
+        "text": "Experiments on sensors, robot types, strategy, plus a tournament."
+      }
+    },
+    "labsTitle": "Lab topics",
+    "labsText": "In every experiment you change the settings and see the result at once.",
+    "nLessons": "Experiments: {n}",
+    "openSection": "Open section",
+    "wsEyebrow": "Parts: {n}",
+    "wsTitle": "Workshop: build the robot with your own hands",
+    "wsText": "Pick the base, motors, wheels, battery, controller, driver and sensors. The robot comes together in front of you from realistic parts.",
+    "ws1": "A 3D model and specs for every part",
+    "ws2": "Judge's inspection: a score out of 100 and a list of faults",
+    "ws3": "Tune the tactic, attack distance and style",
+    "ws4": "Two special abilities — for Arcade mode",
+    "tacticsTitle": "Tactics: {n}",
+    "abilitiesTitle": "Special abilities: {n}",
+    "arenaTitle": "Arena: deterministic 3D physics",
+    "arenaText": "Every fight is computed at 120 steps per second. The same robots and the same seed always give the same result — so any match can be replayed.",
+    "classesTitle": "Robot-sumo classes",
+    "classesText": "Each class has its own size and weight limits. The Mini and Mega classes are open in the constructor.",
+    "finalTitle": "Ready to step onto the dohyo?",
+    "finalText": "Start with the first lesson or go straight to the lab.",
+    "size": "Size",
+    "mass": "Weight",
+    "dohyo": "Ring",
+    "cm": "cm",
+    "kg": "kg",
+    "g": "g",
+    "footer": "SumoArena is an educational project. Rules and numbers vary between competitions; always check the rulebook of your own event."
+  },
+  "lab": {
+    "subtitle": "{n} interactive experiments: change the settings and see the result at once.",
+    "notFound": "Experiment not found."
+  }
+}

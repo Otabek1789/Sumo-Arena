@@ -1,0 +1,1306 @@
+// SumoArena — ma'lumotlar bazasi sxemasi (PostgreSQL, Prisma 7)
+// Ulanish manzili (DATABASE_URL) prisma.config.ts faylida beriladi.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// ENUMLAR
+// ─────────────────────────────────────────────────────────────
+
+enum Role {
+  USER
+  TEACHER
+  MODERATOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  MUTED
+  BANNED
+}
+
+enum Locale {
+  uz
+  ru
+  en
+}
+
+enum WeightClass {
+  MEGA
+  MINI
+  MICRO
+  NANO
+}
+
+enum LessonTier {
+  BEGINNER
+  INTERMEDIATE
+  PRO
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum XpReason {
+  LESSON
+  QUIZ
+  PRACTICE
+  MATCH
+  CHALLENGE
+  TOURNAMENT
+  BADGE
+  ADMIN
+}
+
+enum CoinReason {
+  SIGNUP_BONUS
+  LESSON_REWARD
+  MATCH_REWARD
+  CHALLENGE_REWARD
+  TOURNAMENT_PRIZE
+  PART_PURCHASE
+  ADMIN_ADJUSTMENT
+}
+
+enum PartCategory {
+  CHASSIS
+  MOTOR
+  WHEEL
+  BLADE
+  DISTANCE_SENSOR
+  LINE_SENSOR
+  CONTROLLER
+  MOTOR_DRIVER
+  BATTERY
+  START_MODULE
+  MAGNET
+  STICKER
+}
+
+enum Visibility {
+  PRIVATE
+  UNLISTED
+  PUBLIC
+}
+
+enum ProgramMode {
+  BLOCKS
+  JAVASCRIPT
+  TYPESCRIPT
+}
+
+enum MatchType {
+  PRACTICE
+  FRIENDLY
+  RANKED
+  TOURNAMENT
+  CLASSROOM
+  CHALLENGE
+}
+
+enum MatchStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum MatchOutcome {
+  WIN
+  LOSS
+  DRAW
+}
+
+enum RoundEndReason {
+  RING_OUT
+  TIME_DECISION
+  DISQUALIFIED
+  SANDBOX_VIOLATION
+  DRAW
+}
+
+enum League {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+  DIAMOND
+}
+
+enum SeasonStatus {
+  UPCOMING
+  ACTIVE
+  FINISHED
+}
+
+enum TournamentFormat {
+  SINGLE_ELIMINATION
+  DOUBLE_ELIMINATION
+  ROUND_ROBIN
+  GROUPS_PLAYOFF
+}
+
+enum TournamentStatus {
+  DRAFT
+  REGISTRATION
+  RUNNING
+  COMPLETED
+  CANCELLED
+}
+
+enum BracketType {
+  WINNERS
+  LOSERS
+  GRAND_FINAL
+  THIRD_PLACE
+  GROUP
+}
+
+enum BracketMatchStatus {
+  PENDING
+  READY
+  RUNNING
+  COMPLETED
+  BYE
+}
+
+enum EntryStatus {
+  REGISTERED
+  ACTIVE
+  ELIMINATED
+  WITHDRAWN
+  DISQUALIFIED
+}
+
+enum ClassroomRole {
+  STUDENT
+  ASSISTANT
+}
+
+enum PostType {
+  QUESTION
+  DISCUSSION
+}
+
+enum ModerationStatus {
+  VISIBLE
+  PENDING
+  HIDDEN
+  DELETED
+}
+
+enum ChallengeStatus {
+  DRAFT
+  ACTIVE
+  FINISHED
+}
+
+enum NotificationType {
+  MATCH_FINISHED
+  TOURNAMENT_STARTING
+  TOURNAMENT_MATCH_READY
+  COMMENT_REPLY
+  ROBOT_FORKED
+  ROBOT_LIKED
+  BADGE_EARNED
+  LEVEL_UP
+  CHALLENGE_NEW
+  CLASSROOM_ASSIGNMENT
+  MODERATION
+  SYSTEM
+}
+
+enum ReportTargetType {
+  USER
+  ROBOT
+  PROGRAM
+  COMMENT
+  POST
+  REPLAY
+}
+
+enum ReportReason {
+  SPAM
+  ABUSE
+  INAPPROPRIATE
+  PERSONAL_INFO
+  CHEATING
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum ModerationActionType {
+  WARN
+  MUTE
+  BAN
+  UNBAN
+  HIDE_CONTENT
+  RESTORE_CONTENT
+  DELETE_CONTENT
+}
+
+// ─────────────────────────────────────────────────────────────
+// FOYDALANUVCHI VA AUTH (Auth.js bilan mos)
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id            String     @id @default(cuid())
+  username      String     @unique @db.VarChar(24)
+  displayName   String     @db.VarChar(48)
+  email         String?    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  bio           String?    @db.VarChar(280)
+  role          Role       @default(USER)
+  status        UserStatus @default(ACTIVE)
+  mutedUntil    DateTime?
+  bannedUntil   DateTime?
+  locale        Locale     @default(uz)
+  birthYear     Int?
+  xp            Int        @default(0)
+  level         Int        @default(1)
+  coins         Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  lastSeenAt    DateTime?
+  deletedAt     DateTime?
+
+  accounts                  Account[]
+  sessions                  Session[]
+  lessonProgress            LessonProgress[]
+  quizAttempts              QuizAttempt[]
+  badges                    UserBadge[]
+  xpEvents                  XpEvent[]
+  coinTransactions          CoinTransaction[]
+  certificates              Certificate[]
+  inventory                 UserPart[]
+  robots                    Robot[]
+  programs                  Program[]
+  matchesCreated            Match[]               @relation("MatchCreator")
+  matchParticipations       MatchParticipant[]
+  replays                   Replay[]
+  ladderEntries             LadderEntry[]
+  tournamentsOrganized      Tournament[]          @relation("TournamentOrganizer")
+  tournamentEntries         TournamentEntry[]
+  classroomsTaught          Classroom[]           @relation("ClassroomTeacher")
+  classroomMemberships      ClassroomMember[]
+  robotLikes                RobotLike[]
+  posts                     Post[]
+  comments                  Comment[]
+  votes                     Vote[]
+  challengeSubmissions      ChallengeSubmission[]
+  notifications             Notification[]
+  reportsFiled              Report[]              @relation("ReportReporter")
+  reportsResolved           Report[]              @relation("ReportResolver")
+  moderationActionsTaken    ModerationAction[]    @relation("ModerationModerator")
+  moderationActionsReceived ModerationAction[]    @relation("ModerationTarget")
+  auditLogs                 AuditLog[]
+  save                      UserSave?
+
+  @@index([role])
+  @@index([status])
+}
+
+// OAuth akkauntlari: provider = "google" | "telegram"
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// MVP bulutli saqlash: foydalanuvchining butun o'yin holati bitta JSON hujjatda.
+// 3-bosqichda robotlar va dasturlar Robot/RobotVersion/Program jadvallariga ko'chiriladi
+// (serverdagi simulyatsiya ularni alohida o'qishi kerak bo'ladi).
+model UserSave {
+  userId    String   @id
+  data      Json
+  // Klientdagi oxirgi o'zgarish vaqti (ms) — ziddiyatni aniqlash uchun
+  clientTs  BigInt
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Email tasdiqlash va parolni tiklash tokenlari
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 1-MODUL: AKADEMIYA
+// ─────────────────────────────────────────────────────────────
+
+model Lesson {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  tier             LessonTier
+  order            Int
+  status           ContentStatus @default(DRAFT)
+  xpReward         Int           @default(50)
+  coinReward       Int           @default(20)
+  estimatedMinutes Int           @default(10)
+  // Frontenddagi interaktiv vizualizatsiya komponentining kaliti
+  visualization    String?
+  // Amaliy topshiriq: { weightClass, botKey, goal, starterProgram, ... }
+  practiceTask     Json?
+  prerequisiteId   String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  publishedAt      DateTime?
+
+  prerequisite Lesson?             @relation("LessonPrerequisite", fields: [prerequisiteId], references: [id], onDelete: SetNull)
+  unlocks      Lesson[]            @relation("LessonPrerequisite")
+  translations LessonTranslation[]
+  questions    QuizQuestion[]
+  progress     LessonProgress[]
+  quizAttempts QuizAttempt[]
+  comments     Comment[]
+  assignments  Assignment[]
+
+  @@unique([tier, order])
+  @@index([status, tier, order])
+}
+
+model LessonTranslation {
+  id              String  @id @default(cuid())
+  lessonId        String
+  locale          Locale
+  title           String
+  summary         String  @db.VarChar(400)
+  // Nazariya (MDX)
+  theory          String  @db.Text
+  // Arduino C++ kod namunasi va izohi
+  codeSample      String? @db.Text
+  codeExplanation String? @db.Text
+  practiceBrief   String? @db.Text
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, locale])
+}
+
+model QuizQuestion {
+  id           String @id @default(cuid())
+  lessonId     String
+  order        Int
+  // To'g'ri javob indeksi — klientga hech qachon yuborilmaydi
+  correctIndex Int
+
+  lesson       Lesson                    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  translations QuizQuestionTranslation[]
+
+  @@unique([lessonId, order])
+}
+
+model QuizQuestionTranslation {
+  id          String   @id @default(cuid())
+  questionId  String
+  locale      Locale
+  text        String   @db.Text
+  options     String[]
+  explanation String?  @db.Text
+
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, locale])
+}
+
+model LessonProgress {
+  id            String         @id @default(cuid())
+  userId        String
+  lessonId      String
+  status        ProgressStatus @default(IN_PROGRESS)
+  theoryDone    Boolean        @default(false)
+  quizBestScore Int?
+  practiceDone  Boolean        @default(false)
+  startedAt     DateTime       @default(now())
+  completedAt   DateTime?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([lessonId, status])
+}
+
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  answers   Int[]
+  score     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId, createdAt])
+}
+
+model Badge {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  icon      String
+  // Berilish sharti: { type: "lessons_completed", count: 5 } va h.k.
+  criteria  Json
+  xpReward  Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  translations BadgeTranslation[]
+  users        UserBadge[]
+  challenges   Challenge[]
+}
+
+model BadgeTranslation {
+  id          String @id @default(cuid())
+  badgeId     String
+  locale      Locale
+  name        String
+  description String
+
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([badgeId, locale])
+}
+
+model UserBadge {
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, badgeId])
+}
+
+// XP daftari (ledger): User.xp shu yozuvlar yig'indisiga teng
+model XpEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  amount    Int
+  reason    XpReason
+  refType   String?
+  refId     String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Bitta manba uchun XP ikki marta berilmasligi kafolati
+  @@unique([userId, reason, refType, refId])
+  @@index([userId, createdAt])
+}
+
+// Tanga daftari: User.coins shu yozuvlar yig'indisiga teng
+model CoinTransaction {
+  id           String     @id @default(cuid())
+  userId       String
+  amount       Int
+  balanceAfter Int
+  reason       CoinReason
+  refType      String?
+  refId        String?
+  createdAt    DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Certificate {
+  id       String     @id @default(cuid())
+  userId   String
+  tier     LessonTier
+  // Ochiq tekshirish kodi (QR orqali /certificate/{code})
+  code     String     @unique
+  locale   Locale
+  fileKey  String
+  issuedAt DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tier])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 2-MODUL: GARAJ (detallar va robotlar)
+// ─────────────────────────────────────────────────────────────
+
+model Part {
+  id            String        @id @default(cuid())
+  sku           String        @unique
+  category      PartCategory
+  weightClasses WeightClass[]
+  // Massa milligrammda (Nano sinfi uchun aniqlik kerak)
+  massMg        Int
+  lengthMm      Float
+  widthMm       Float
+  heightMm      Float
+  priceCoins    Int           @default(0)
+  // Toifaga xos xususiyatlar (Zod bilan tekshiriladi):
+  // MOTOR: { rpm, stallTorqueMNm, voltage, stallCurrentA }
+  // WHEEL: { diameterMm, widthMm, friction }
+  // DISTANCE_SENSOR: { kind: "IR"|"TOF"|"ULTRASONIC", rangeMm, fovDeg, noise, rateHz }
+  // BATTERY: { cells, capacityMah, cRating }  ...
+  specs         Json
+  // 3D model reyestridagi kalit
+  modelKey      String
+  // Boshlang'ich to'plam: hamma uchun bepul
+  isStarter     Boolean       @default(false)
+  isActive      Boolean       @default(true)
+  sortOrder     Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  translations PartTranslation[]
+  owners       UserPart[]
+
+  @@index([category, isActive, sortOrder])
+}
+
+model PartTranslation {
+  id          String @id @default(cuid())
+  partId      String
+  locale      Locale
+  name        String
+  description String @db.Text
+
+  part Part @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([partId, locale])
+}
+
+// Foydalanuvchi sotib olgan detallar
+model UserPart {
+  userId     String
+  partId     String
+  acquiredAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  part Part @relation(fields: [partId], references: [id], onDelete: Restrict)
+
+  @@id([userId, partId])
+}
+
+model Robot {
+  id                  String           @id @default(cuid())
+  ownerId             String
+  name                String           @db.VarChar(40)
+  description         String?          @db.VarChar(500)
+  weightClass         WeightClass
+  visibility          Visibility       @default(PRIVATE)
+  shareSlug           String           @unique @default(cuid())
+  forkedFromVersionId String?
+  moderationStatus    ModerationStatus @default(VISIBLE)
+  likeCount           Int              @default(0)
+  forkCount           Int              @default(0)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  deletedAt           DateTime?
+
+  owner             User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  forkedFromVersion RobotVersion?  @relation("RobotFork", fields: [forkedFromVersionId], references: [id], onDelete: SetNull)
+  versions          RobotVersion[] @relation("RobotVersions")
+  programs          Program[]
+  likes             RobotLike[]
+  comments          Comment[]
+
+  @@index([ownerId, deletedAt])
+  @@index([visibility, moderationStatus, likeCount(sort: Desc)])
+}
+
+// O'zgarmas (immutable) versiya: janglar aynan shu snapshot'ga bog'lanadi
+model RobotVersion {
+  id               String   @id @default(cuid())
+  robotId          String
+  version          Int
+  note             String?  @db.VarChar(200)
+  // { chassis, motors[], wheels[], sensors[{sku, x, y, angleDeg}], battery, blade, color, stickers[] }
+  build            Json
+  // Hisoblangan ko'rsatkichlar: { maxSpeed, acceleration, pushForce, traction, centerOfMass{x,y,z} }
+  stats            Json
+  massMg           Int
+  lengthMm         Float
+  widthMm          Float
+  heightMm         Float
+  costCoins        Int
+  isValid          Boolean
+  validationIssues Json?
+  createdAt        DateTime @default(now())
+
+  robot                Robot                 @relation("RobotVersions", fields: [robotId], references: [id], onDelete: Cascade)
+  forks                Robot[]               @relation("RobotFork")
+  matchParticipants    MatchParticipant[]
+  ladderEntries        LadderEntry[]
+  tournamentEntries    TournamentEntry[]
+  challengeSubmissions ChallengeSubmission[]
+
+  @@unique([robotId, version])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 3-MODUL: ROBOT MIYASI (dasturlar)
+// ─────────────────────────────────────────────────────────────
+
+model Program {
+  id         String      @id @default(cuid())
+  ownerId    String
+  robotId    String?
+  name       String      @db.VarChar(40)
+  mode       ProgramMode
+  visibility Visibility  @default(PRIVATE)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  deletedAt  DateTime?
+
+  owner    User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  robot    Robot?           @relation(fields: [robotId], references: [id], onDelete: SetNull)
+  versions ProgramVersion[]
+
+  @@index([ownerId, deletedAt])
+}
+
+model ProgramVersion {
+  id         String   @id @default(cuid())
+  programId  String
+  version    Int
+  // Asl manba: JS/TS matni yoki Blockly'dan generatsiya qilingan JS
+  source     String   @db.Text
+  // Blockly ish maydoni (faqat BLOCKS rejimida)
+  workspace  Json?
+  // Serverda kompilyatsiya qilingan, sandbox'da bajariladigan JS
+  compiledJs String   @db.Text
+  sourceHash String
+  sizeBytes  Int
+  apiVersion Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  program              Program               @relation(fields: [programId], references: [id], onDelete: Cascade)
+  matchParticipants    MatchParticipant[]
+  ladderEntries        LadderEntry[]
+  tournamentEntries    TournamentEntry[]
+  challengeSubmissions ChallengeSubmission[]
+
+  @@unique([programId, version])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4-MODUL: ARENA (janglar va replaylar)
+// ─────────────────────────────────────────────────────────────
+
+model Match {
+  id             String      @id @default(cuid())
+  type           MatchType
+  status         MatchStatus @default(QUEUED)
+  weightClass    WeightClass
+  // 64-bitli seed (o'nlik satr ko'rinishida)
+  seed           String
+  simVersion     String
+  balanceVersion Int
+  bestOf         Int         @default(3)
+  roundTimeSec   Int         @default(180)
+  startDelayMs   Int         @default(5000)
+  winnerSlot     Int?
+  durationTicks  Int?
+  error          String?     @db.Text
+  createdById    String?
+  seasonId       String?
+  classroomId    String?
+  createdAt      DateTime    @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+
+  createdBy           User?                @relation("MatchCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  season              Season?              @relation(fields: [seasonId], references: [id], onDelete: SetNull)
+  classroom           Classroom?           @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  participants        MatchParticipant[]
+  rounds              MatchRound[]
+  replay              Replay?
+  tournamentMatch     TournamentMatch?
+  challengeSubmission ChallengeSubmission?
+  ratingHistory       RatingHistory[]
+
+  @@index([status, createdAt])
+  @@index([type, finishedAt])
+  @@index([seasonId, weightClass, finishedAt])
+}
+
+model MatchParticipant {
+  id               String        @id @default(cuid())
+  matchId          String
+  // 0 yoki 1
+  slot             Int
+  // Foydalanuvchi yoki o'rnatilgan bot (botKey: "easy" | "medium" | "hard")
+  userId           String?
+  botKey           String?
+  robotVersionId   String?
+  programVersionId String?
+  yuko             Int           @default(0)
+  outcome          MatchOutcome?
+  ratingBefore     Float?
+  ratingAfter      Float?
+
+  match          Match           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user           User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  robotVersion   RobotVersion?   @relation(fields: [robotVersionId], references: [id], onDelete: SetNull)
+  programVersion ProgramVersion? @relation(fields: [programVersionId], references: [id], onDelete: SetNull)
+
+  @@unique([matchId, slot])
+  @@index([userId, matchId])
+}
+
+model MatchRound {
+  id            String         @id @default(cuid())
+  matchId       String
+  index         Int
+  winnerSlot    Int?
+  reason        RoundEndReason
+  startTick     Int
+  durationTicks Int
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, index])
+}
+
+// Replay fayli S3'da: boshlang'ich holat + seed + har tikdagi motor buyruqlari.
+// Raqib kodi replay ichiga kirmaydi.
+model Replay {
+  id            String     @id @default(cuid())
+  matchId       String?    @unique
+  // Saqlangan mashq (bot bilan) replaylari uchun egasi
+  ownerId       String?
+  shareSlug     String     @unique @default(cuid())
+  visibility    Visibility @default(UNLISTED)
+  fileKey       String
+  sizeBytes     Int
+  simVersion    String
+  seed          String
+  durationTicks Int
+  // Yakuniy holat xeshi — determinizmni tekshirish uchun
+  stateHash     String
+  viewCount     Int        @default(0)
+  createdAt     DateTime   @default(now())
+
+  match    Match?    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  owner    User?     @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  comments Comment[]
+
+  @@index([ownerId, createdAt])
+}
+
+// Simulyatsiya balansi (ishqalanish koeffitsiyentlari, sensor shovqini va h.k.).
+// Har o'zgarish — yangi versiya; eski janglar o'z versiyasi bilan qoladi.
+model BalancePreset {
+  id        String   @id @default(cuid())
+  version   Int      @unique
+  name      String
+  params    Json
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5-MODUL: REYTING, MAVSUMLAR, TURNIRLAR, O'QITUVCHI REJIMI
+// ─────────────────────────────────────────────────────────────
+
+model Season {
+  id       String       @id @default(cuid())
+  number   Int          @unique
+  name     String
+  status   SeasonStatus @default(UPCOMING)
+  startsAt DateTime
+  endsAt   DateTime
+
+  ladderEntries LadderEntry[]
+  matches       Match[]
+}
+
+// Foydalanuvchining mavsum + sinf bo'yicha reyting yozuvi (Glicko-2)
+model LadderEntry {
+  id               String      @id @default(cuid())
+  userId           String
+  seasonId         String
+  weightClass      WeightClass
+  // Reyting janglariga qo'yilgan faol robot va dastur
+  robotVersionId   String?
+  programVersionId String?
+  rating           Float       @default(1500)
+  rd               Float       @default(350)
+  volatility       Float       @default(0.06)
+  league           League      @default(BRONZE)
+  peakRating       Float       @default(1500)
+  wins             Int         @default(0)
+  losses           Int         @default(0)
+  draws            Int         @default(0)
+  lastMatchAt      DateTime?
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  season         Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  robotVersion   RobotVersion?   @relation(fields: [robotVersionId], references: [id], onDelete: SetNull)
+  programVersion ProgramVersion? @relation(fields: [programVersionId], references: [id], onDelete: SetNull)
+  history        RatingHistory[]
+
+  @@unique([userId, seasonId, weightClass])
+  @@index([seasonId, weightClass, rating(sort: Desc)])
+}
+
+model RatingHistory {
+  id         String   @id @default(cuid())
+  entryId    String
+  matchId    String
+  rating     Float
+  rd         Float
+  volatility Float
+  delta      Float
+  createdAt  DateTime @default(now())
+
+  entry LadderEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  match Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([entryId, matchId])
+  @@index([entryId, createdAt])
+}
+
+model Tournament {
+  id                   String           @id @default(cuid())
+  slug                 String           @unique
+  name                 String           @db.VarChar(80)
+  description          String?          @db.Text
+  format               TournamentFormat
+  status               TournamentStatus @default(DRAFT)
+  weightClass          WeightClass
+  maxParticipants      Int
+  // GROUPS_PLAYOFF uchun
+  groupSize            Int?
+  advancePerGroup      Int?
+  isOfficial           Boolean          @default(false)
+  organizerId          String
+  // To'ldirilgan bo'lsa — sinf ichidagi yopiq turnir
+  classroomId          String?
+  registrationOpensAt  DateTime?
+  registrationClosesAt DateTime?
+  startsAt             DateTime
+  finishedAt           DateTime?
+  // { "1": 500, "2": 250, "3": 100 }
+  prizeCoins           Json?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  organizer User              @relation("TournamentOrganizer", fields: [organizerId], references: [id], onDelete: Restrict)
+  classroom Classroom?        @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  entries   TournamentEntry[]
+  groups    TournamentGroup[]
+  matches   TournamentMatch[]
+
+  @@index([status, startsAt])
+  @@index([classroomId])
+}
+
+model TournamentEntry {
+  id               String      @id @default(cuid())
+  tournamentId     String
+  userId           String
+  robotVersionId   String
+  programVersionId String
+  // Bracket'dagi o'rin (seeding)
+  seed             Int?
+  groupId          String?
+  status           EntryStatus @default(REGISTERED)
+  groupWins        Int         @default(0)
+  groupLosses      Int         @default(0)
+  groupYukoDiff    Int         @default(0)
+  finalPlace       Int?
+  registeredAt     DateTime    @default(now())
+
+  tournament     Tournament        @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  robotVersion   RobotVersion      @relation(fields: [robotVersionId], references: [id], onDelete: Restrict)
+  programVersion ProgramVersion    @relation(fields: [programVersionId], references: [id], onDelete: Restrict)
+  group          TournamentGroup?  @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  matchesAsA     TournamentMatch[] @relation("TournamentMatchEntryA")
+  matchesAsB     TournamentMatch[] @relation("TournamentMatchEntryB")
+  matchesWon     TournamentMatch[] @relation("TournamentMatchWinner")
+
+  @@unique([tournamentId, userId])
+  @@index([tournamentId, seed])
+}
+
+model TournamentGroup {
+  id           String @id @default(cuid())
+  tournamentId String
+  name         String
+  order        Int
+
+  tournament Tournament        @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  entries    TournamentEntry[]
+  matches    TournamentMatch[]
+
+  @@unique([tournamentId, order])
+}
+
+// Bracket tuguni. nextMatch* — g'olib qayerga o'tadi; loserNextMatch* — double elimination uchun.
+model TournamentMatch {
+  id                 String             @id @default(cuid())
+  tournamentId       String
+  bracket            BracketType
+  round              Int
+  position           Int
+  groupId            String?
+  entryAId           String?
+  entryBId           String?
+  winnerEntryId      String?
+  status             BracketMatchStatus @default(PENDING)
+  nextMatchId        String?
+  nextMatchSlot      Int?
+  loserNextMatchId   String?
+  loserNextMatchSlot Int?
+  // Haqiqiy simulyatsiya qilingan jang
+  matchId            String?            @unique
+  scheduledAt        DateTime?
+
+  tournament           Tournament        @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  group                TournamentGroup?  @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  entryA               TournamentEntry?  @relation("TournamentMatchEntryA", fields: [entryAId], references: [id], onDelete: SetNull)
+  entryB               TournamentEntry?  @relation("TournamentMatchEntryB", fields: [entryBId], references: [id], onDelete: SetNull)
+  winnerEntry          TournamentEntry?  @relation("TournamentMatchWinner", fields: [winnerEntryId], references: [id], onDelete: SetNull)
+  nextMatch            TournamentMatch?  @relation("TournamentMatchNext", fields: [nextMatchId], references: [id], onDelete: SetNull)
+  previousMatches      TournamentMatch[] @relation("TournamentMatchNext")
+  loserNextMatch       TournamentMatch?  @relation("TournamentMatchLoserNext", fields: [loserNextMatchId], references: [id], onDelete: SetNull)
+  loserPreviousMatches TournamentMatch[] @relation("TournamentMatchLoserNext")
+  match                Match?            @relation(fields: [matchId], references: [id], onDelete: SetNull)
+
+  @@index([tournamentId, bracket, round, position])
+}
+
+model Classroom {
+  id         String   @id @default(cuid())
+  teacherId  String
+  name       String   @db.VarChar(80)
+  school     String?  @db.VarChar(120)
+  joinCode   String   @unique
+  isArchived Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  teacher     User              @relation("ClassroomTeacher", fields: [teacherId], references: [id], onDelete: Restrict)
+  members     ClassroomMember[]
+  assignments Assignment[]
+  tournaments Tournament[]
+  matches     Match[]
+
+  @@index([teacherId])
+}
+
+model ClassroomMember {
+  classroomId String
+  userId      String
+  role        ClassroomRole @default(STUDENT)
+  joinedAt    DateTime      @default(now())
+
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([classroomId, userId])
+  @@index([userId])
+}
+
+model Assignment {
+  id          String    @id @default(cuid())
+  classroomId String
+  lessonId    String?
+  title       String    @db.VarChar(120)
+  description String?   @db.Text
+  dueAt       DateTime?
+  createdAt   DateTime  @default(now())
+
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  lesson    Lesson?   @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+
+  @@index([classroomId, dueAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6-MODUL: HAMJAMIYAT
+// ─────────────────────────────────────────────────────────────
+
+model RobotLike {
+  userId    String
+  robotId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  robot Robot @relation(fields: [robotId], references: [id], onDelete: Cascade)
+
+  @@id([userId, robotId])
+  @@index([robotId])
+}
+
+// Forum / savol-javob mavzusi
+model Post {
+  id                String           @id @default(cuid())
+  authorId          String
+  type              PostType
+  title             String           @db.VarChar(160)
+  body              String           @db.Text
+  tags              String[]
+  locale            Locale
+  status            ModerationStatus @default(VISIBLE)
+  score             Int              @default(0)
+  commentCount      Int              @default(0)
+  acceptedCommentId String?          @unique
+  isPinned          Boolean          @default(false)
+  isLocked          Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  author          User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments        Comment[] @relation("PostComments")
+  acceptedComment Comment?  @relation("PostAcceptedAnswer", fields: [acceptedCommentId], references: [id], onDelete: SetNull)
+  votes           Vote[]
+
+  @@index([status, locale, createdAt])
+  @@index([authorId])
+}
+
+// Izoh: aynan bitta nishonga tegishli (post | robot | replay | lesson)
+model Comment {
+  id        String           @id @default(cuid())
+  authorId  String
+  body      String           @db.VarChar(2000)
+  status    ModerationStatus @default(VISIBLE)
+  score     Int              @default(0)
+  parentId  String?
+  postId    String?
+  robotId   String?
+  replayId  String?
+  lessonId  String?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  editedAt  DateTime?
+
+  author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent      Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies     Comment[] @relation("CommentReplies")
+  post        Post?     @relation("PostComments", fields: [postId], references: [id], onDelete: Cascade)
+  acceptedFor Post?     @relation("PostAcceptedAnswer")
+  robot       Robot?    @relation(fields: [robotId], references: [id], onDelete: Cascade)
+  replay      Replay?   @relation(fields: [replayId], references: [id], onDelete: Cascade)
+  lesson      Lesson?   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  votes       Vote[]
+
+  @@index([postId, status, createdAt])
+  @@index([robotId, status, createdAt])
+  @@index([replayId, status, createdAt])
+  @@index([lessonId, status, createdAt])
+  @@index([authorId])
+}
+
+model Vote {
+  id        String   @id @default(cuid())
+  userId    String
+  // +1 yoki -1
+  value     Int
+  postId    String?
+  commentId String?
+  createdAt DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post    Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@unique([userId, commentId])
+}
+
+// Haftalik challenj
+model Challenge {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  status      ChallengeStatus @default(DRAFT)
+  weightClass WeightClass
+  startsAt    DateTime
+  endsAt      DateTime
+  // { botKey, maxCostCoins, forbiddenCategories[], scoring: "fastest_win" | ... }
+  rules       Json
+  rewardXp    Int             @default(0)
+  rewardCoins Int             @default(0)
+  badgeId     String?
+  createdAt   DateTime        @default(now())
+
+  badge        Badge?                 @relation(fields: [badgeId], references: [id], onDelete: SetNull)
+  translations ChallengeTranslation[]
+  submissions  ChallengeSubmission[]
+
+  @@index([status, startsAt])
+}
+
+model ChallengeTranslation {
+  id          String @id @default(cuid())
+  challengeId String
+  locale      Locale
+  title       String
+  description String @db.Text
+
+  challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, locale])
+}
+
+model ChallengeSubmission {
+  id               String   @id @default(cuid())
+  challengeId      String
+  userId           String
+  robotVersionId   String
+  programVersionId String
+  matchId          String?  @unique
+  score            Int?
+  createdAt        DateTime @default(now())
+
+  challenge      Challenge      @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  robotVersion   RobotVersion   @relation(fields: [robotVersionId], references: [id], onDelete: Restrict)
+  programVersion ProgramVersion @relation(fields: [programVersionId], references: [id], onDelete: Restrict)
+  match          Match?         @relation(fields: [matchId], references: [id], onDelete: SetNull)
+
+  @@index([challengeId, score(sort: Desc)])
+  @@index([userId, challengeId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  // Matn i18n kalitlari orqali klientda yig'iladi; bu yerda faqat parametrlar
+  data      Json
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7-MODUL: MODERATSIYA VA ADMIN
+// ─────────────────────────────────────────────────────────────
+
+model Report {
+  id         String           @id @default(cuid())
+  reporterId String
+  targetType ReportTargetType
+  targetId   String
+  reason     ReportReason
+  details    String?          @db.VarChar(1000)
+  status     ReportStatus     @default(OPEN)
+  resolverId String?
+  resolution String?          @db.VarChar(1000)
+  createdAt  DateTime         @default(now())
+  resolvedAt DateTime?
+
+  reporter User               @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  resolver User?              @relation("ReportResolver", fields: [resolverId], references: [id], onDelete: SetNull)
+  actions  ModerationAction[]
+
+  // Bitta foydalanuvchi bitta nishonga faqat bir marta shikoyat qiladi
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+}
+
+model ModerationAction {
+  id           String               @id @default(cuid())
+  moderatorId  String
+  targetUserId String
+  type         ModerationActionType
+  reason       String               @db.VarChar(1000)
+  reportId     String?
+  contentType  ReportTargetType?
+  contentId    String?
+  expiresAt    DateTime?
+  createdAt    DateTime             @default(now())
+
+  moderator  User    @relation("ModerationModerator", fields: [moderatorId], references: [id], onDelete: Restrict)
+  targetUser User    @relation("ModerationTarget", fields: [targetUserId], references: [id], onDelete: Cascade)
+  report     Report? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([targetUserId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([actorId, createdAt])
+}
+
+// Umumiy sozlamalar (masalan: tanga mukofotlari, liga chegaralari)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

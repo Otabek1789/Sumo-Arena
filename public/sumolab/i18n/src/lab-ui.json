@@ -1,0 +1,974 @@
+[
+  {
+    "src": "Sumo Lab — интерактивная лаборатория сумо-робототехники",
+    "ru": "SumoArena — интерактивная лаборатория сумо-робототехники",
+    "uz": "SumoArena — sumo-robototexnikaning interaktiv laboratoriyasi",
+    "en": "SumoArena — an interactive robot-sumo lab"
+  },
+  {
+    "src": "Интерактивная лаборатория сумо-робототехники: 3D-модели, датчики, стратегии, конструктор роботов и виртуальная арена.",
+    "ru": "Интерактивная лаборатория сумо-робототехники: 3D-модели, датчики, стратегии, конструктор роботов и виртуальная арена.",
+    "uz": "Sumo-robototexnikaning interaktiv laboratoriyasi: 3D modellar, sensorlar, strategiyalar, robot konstruktori va virtual arena.",
+    "en": "An interactive robot-sumo lab: 3D models, sensors, strategies, a robot builder and a virtual arena."
+  },
+  {
+    "src": "Sumo Lab",
+    "ru": "SumoArena",
+    "uz": "SumoArena",
+    "en": "SumoArena"
+  },
+  {
+    "src": "Разделы",
+    "ru": "Разделы",
+    "uz": "Bo'limlar",
+    "en": "Sections"
+  },
+  {
+    "src": "Список уроков",
+    "ru": "Список уроков",
+    "uz": "Darslar ro'yxati",
+    "en": "Lesson list"
+  },
+  {
+    "src": "Sumo Lab — robototexnika laboratoriyasi",
+    "ru": "SumoArena — лаборатория робототехники",
+    "uz": "SumoArena — robototexnika laboratoriyasi",
+    "en": "SumoArena — robotics lab"
+  },
+  {
+    "src": "{0} — Sumo Lab",
+    "ru": "{0} — SumoArena",
+    "uz": "{0} — SumoArena",
+    "en": "{0} — SumoArena"
+  },
+  {
+    "src": "Ошибка: {0}",
+    "ru": "Ошибка: {0}",
+    "uz": "Xato: {0}",
+    "en": "Error: {0}"
+  },
+  {
+    "src": "Главная",
+    "ru": "Главная",
+    "uz": "Bosh sahifa",
+    "en": "Home"
+  },
+  {
+    "src": "3D-роботы",
+    "ru": "3D-роботы",
+    "uz": "3D robotlar",
+    "en": "3D robots"
+  },
+  {
+    "src": "Бои роботов",
+    "ru": "Бои роботов",
+    "uz": "Robot janglari",
+    "en": "Robot battles"
+  },
+  {
+    "src": "Ультразвук",
+    "ru": "Ультразвук",
+    "uz": "Ultratovush",
+    "en": "Ultrasound"
+  },
+  {
+    "src": "Стратегия",
+    "ru": "Стратегия",
+    "uz": "Strategiya",
+    "en": "Strategy"
+  },
+  {
+    "src": "Сборка робота",
+    "ru": "Сборка робота",
+    "uz": "Robot yig'ish",
+    "en": "Build a robot"
+  },
+  {
+    "src": "Лаборатория",
+    "ru": "Лаборатория",
+    "uz": "Laboratoriya",
+    "en": "Lab"
+  },
+  {
+    "src": "1. Лаборатория датчиков",
+    "ru": "1. Лаборатория датчиков",
+    "uz": "1. Sensorlar laboratoriyasi",
+    "en": "1. Sensor lab"
+  },
+  {
+    "src": "Что «видит» датчик и когда ошибается",
+    "ru": "Что «видит» датчик и когда ошибается",
+    "uz": "Sensor nimani «ko'radi» va qachon adashadi",
+    "en": "What a sensor “sees” and when it gets it wrong"
+  },
+  {
+    "src": "Перетащите цель мышью, меняйте материал и наклон поверхности и смотрите, как реагируют ультразвук, лазер, ИК-датчик и камера. Так проще понять, почему робот «не видит» соперника.",
+    "ru": "Перетащите цель мышью, меняйте материал и наклон поверхности и смотрите, как реагируют ультразвук, лазер, ИК-датчик и камера. Так проще понять, почему робот «не видит» соперника.",
+    "uz": "Nishonni sichqoncha bilan suring, sirt materiali va qiyaligini o'zgartiring hamda ultratovush, lazer, IQ sensor va kamera qanday javob berishini kuzating. Shunda robot nima uchun raqibni «ko'rmasligini» tushunish osonroq bo'ladi.",
+    "en": "Drag the target with the mouse, change the surface material and tilt, and watch how the ultrasonic, laser and IR sensors and the camera respond. It makes it easier to see why a robot “can't see” its opponent."
+  },
+  {
+    "src": "Перетащите цель мышью",
+    "ru": "Перетащите цель мышью",
+    "uz": "Nishonni sichqoncha bilan suring",
+    "en": "Drag the target with the mouse"
+  },
+  {
+    "src": "HC-SR04 (ультразвук)",
+    "ru": "HC-SR04 (ультразвук)",
+    "uz": "HC-SR04 (ultratovush)",
+    "en": "HC-SR04 (ultrasonic)"
+  },
+  {
+    "src": "VL53L0X (лазер ToF)",
+    "ru": "VL53L0X (лазер ToF)",
+    "uz": "VL53L0X (ToF lazer)",
+    "en": "VL53L0X (ToF laser)"
+  },
+  {
+    "src": "VL53L1X (лазер, узкий)",
+    "ru": "VL53L1X (лазер, узкий)",
+    "uz": "VL53L1X (lazer, tor)",
+    "en": "VL53L1X (laser, narrow)"
+  },
+  {
+    "src": "Sharp GP2Y (ИК)",
+    "ru": "Sharp GP2Y (ИК)",
+    "uz": "Sharp GP2Y (IQ)",
+    "en": "Sharp GP2Y (IR)"
+  },
+  {
+    "src": "Камера (направление)",
+    "ru": "Камера (направление)",
+    "uz": "Kamera (yo'nalish)",
+    "en": "Camera (direction)"
+  },
+  {
+    "src": "Камера",
+    "ru": "Камера",
+    "uz": "Kamera",
+    "en": "Camera"
+  },
+  {
+    "src": "Измеряет время эха. Не видит мягкие и сильно наклонённые поверхности.",
+    "ru": "Измеряет время эха. Не видит мягкие и сильно наклонённые поверхности.",
+    "uz": "Aks-sado vaqtini o'lchaydi. Yumshoq va kuchli qiyshaygan sirtlarni ko'rmaydi.",
+    "en": "Measures the echo time. Can't see soft or steeply tilted surfaces."
+  },
+  {
+    "src": "Лазерный дальномер. Тёмные поверхности и яркое солнце сокращают дальность.",
+    "ru": "Лазерный дальномер. Тёмные поверхности и яркое солнце сокращают дальность.",
+    "uz": "Lazerli masofa o'lchagich. Qoramtir sirtlar va yorqin quyosh o'lchash masofasini qisqartiradi.",
+    "en": "A laser rangefinder. Dark surfaces and bright sunlight reduce its range."
+  },
+  {
+    "src": "Узкий конус и большая дальность. Хорош для точного прицеливания.",
+    "ru": "Узкий конус и большая дальность. Хорош для точного прицеливания.",
+    "uz": "Tor konus va uzoq o'lchash masofasi. Aniq nishonga olish uchun yaxshi.",
+    "en": "A narrow cone and a long range. Great for precise aiming."
+  },
+  {
+    "src": "Очень узкий луч. Ближе 10 см показывает неверные значения.",
+    "ru": "Очень узкий луч. Ближе 10 см показывает неверные значения.",
+    "uz": "Juda tor nur. 10 sm dan yaqinda noto'g'ri qiymat ko'rsatadi.",
+    "en": "A very narrow beam. Closer than 10 cm it gives wrong readings."
+  },
+  {
+    "src": "Определяет направление на цель, а не расстояние. Нужна хорошая контрастность.",
+    "ru": "Определяет направление на цель, а не расстояние. Нужна хорошая контрастность.",
+    "uz": "Nishongacha bo'lgan masofani emas, uning yo'nalishini aniqlaydi. Yaxshi kontrast kerak.",
+    "en": "Detects the direction to the target, not the distance. Needs good contrast."
+  },
+  {
+    "src": "Металл / пластик",
+    "ru": "Металл / пластик",
+    "uz": "Metall / plastik",
+    "en": "Metal / plastic"
+  },
+  {
+    "src": "Дерево / картон",
+    "ru": "Дерево / картон",
+    "uz": "Yog'och / karton",
+    "en": "Wood / cardboard"
+  },
+  {
+    "src": "Поролон / ткань",
+    "ru": "Поролон / ткань",
+    "uz": "Porolon / mato",
+    "en": "Foam / fabric"
+  },
+  {
+    "src": "Чёрная матовая",
+    "ru": "Чёрная матовая",
+    "uz": "Xira qora",
+    "en": "Matte black"
+  },
+  {
+    "src": "Белая",
+    "ru": "Белая",
+    "uz": "Oq",
+    "en": "White"
+  },
+  {
+    "src": "цель вне конуса",
+    "ru": "цель вне конуса",
+    "uz": "nishon konusdan tashqarida",
+    "en": "the target is outside the cone"
+  },
+  {
+    "src": "эхо уходит в сторону (скошенная поверхность)",
+    "ru": "эхо уходит в сторону (скошенная поверхность)",
+    "uz": "aks-sado chetga qaytib ketadi (qiya sirt)",
+    "en": "the echo bounces away (angled surface)"
+  },
+  {
+    "src": "мягкий материал гасит эхо",
+    "ru": "мягкий материал гасит эхо",
+    "uz": "yumshoq material aks-sadoni so'ndiradi",
+    "en": "soft material absorbs the echo"
+  },
+  {
+    "src": "чёрная поверхность плохо отражает свет",
+    "ru": "чёрная поверхность плохо отражает свет",
+    "uz": "qora sirt yorug'likni yomon qaytaradi",
+    "en": "a black surface reflects light poorly"
+  },
+  {
+    "src": "солнце засвечивает приёмник",
+    "ru": "солнце засвечивает приёмник",
+    "uz": "quyosh nuri qabul qilgichni ko'r qilib qo'yadi",
+    "en": "sunlight blinds the receiver"
+  },
+  {
+    "src": "чёрная поверхность плохо отражает свет; солнце засвечивает приёмник",
+    "ru": "чёрная поверхность плохо отражает свет; солнце засвечивает приёмник",
+    "uz": "qora sirt yorug'likni yomon qaytaradi; quyosh nuri qabul qilgichni ko'r qilib qo'yadi",
+    "en": "a black surface reflects light poorly; sunlight blinds the receiver"
+  },
+  {
+    "src": "за пределами дальности",
+    "ru": "за пределами дальности",
+    "uz": "o'lchash masofasidan tashqarida",
+    "en": "out of range"
+  },
+  {
+    "src": "слишком близко",
+    "ru": "слишком близко",
+    "uz": "juda yaqin",
+    "en": "too close"
+  },
+  {
+    "src": "ближе 10 см показания неверные",
+    "ru": "ближе 10 см показания неверные",
+    "uz": "10 sm dan yaqinda ko'rsatkichlar noto'g'ri",
+    "en": "readings are wrong closer than 10 cm"
+  },
+  {
+    "src": "Направление: {0}°",
+    "ru": "Направление: {0}°",
+    "uz": "Yo'nalish: {0}°",
+    "en": "Direction: {0}°"
+  },
+  {
+    "src": "Расстояние: {0} см",
+    "ru": "Расстояние: {0} см",
+    "uz": "Masofa: {0} sm",
+    "en": "Distance: {0} cm"
+  },
+  {
+    "src": "Цель не обнаружена",
+    "ru": "Цель не обнаружена",
+    "uz": "Nishon aniqlanmadi",
+    "en": "Target not detected"
+  },
+  {
+    "src": "Почему: {0}",
+    "ru": "Почему: {0}",
+    "uz": "Sababi: {0}",
+    "en": "Why: {0}"
+  },
+  {
+    "src": "Датчик",
+    "ru": "Датчик",
+    "uz": "Sensor",
+    "en": "Sensor"
+  },
+  {
+    "src": "Материал цели",
+    "ru": "Материал цели",
+    "uz": "Nishon materiali",
+    "en": "Target material"
+  },
+  {
+    "src": "Наклон поверхности",
+    "ru": "Наклон поверхности",
+    "uz": "Sirt qiyaligi",
+    "en": "Surface tilt"
+  },
+  {
+    "src": "Направление датчика",
+    "ru": "Направление датчика",
+    "uz": "Sensor yo'nalishi",
+    "en": "Sensor direction"
+  },
+  {
+    "src": "Яркое солнце (для лазерных и ИК-датчиков)",
+    "ru": "Яркое солнце (для лазерных и ИК-датчиков)",
+    "uz": "Yorqin quyosh (lazer va IQ sensorlar uchun)",
+    "en": "Bright sunlight (for laser and IR sensors)"
+  },
+  {
+    "src": "{0}–{1} см",
+    "ru": "{0}–{1} см",
+    "uz": "{0}–{1} sm",
+    "en": "{0}–{1} cm",
+    "num": 1
+  },
+  {
+    "src": "±{0} см",
+    "ru": "±{0} см",
+    "uz": "±{0} sm",
+    "en": "±{0} cm",
+    "num": 1
+  },
+  {
+    "src": "{0} см",
+    "ru": "{0} см",
+    "uz": "{0} sm",
+    "en": "{0} cm",
+    "num": 1
+  },
+  {
+    "src": "Сравнение датчиков",
+    "ru": "Сравнение датчиков",
+    "uz": "Sensorlarni taqqoslash",
+    "en": "Sensor comparison"
+  },
+  {
+    "src": "Дальность",
+    "ru": "Дальность",
+    "uz": "O'lchash masofasi",
+    "en": "Range"
+  },
+  {
+    "src": "Конус",
+    "ru": "Конус",
+    "uz": "Konus",
+    "en": "Cone"
+  },
+  {
+    "src": "Шум",
+    "ru": "Шум",
+    "uz": "Shovqin",
+    "en": "Noise"
+  },
+  {
+    "src": "Цена",
+    "ru": "Цена",
+    "uz": "Narxi",
+    "en": "Price"
+  },
+  {
+    "src": "Эксперименты",
+    "ru": "Эксперименты",
+    "uz": "Tajribalar",
+    "en": "Experiments"
+  },
+  {
+    "src": "Поставьте HC-SR04 и наклоните цель на 40°: эхо уходит в сторону, и датчик «слепнет».",
+    "ru": "Выберите HC-SR04 и наклоните цель на 40°: эхо уходит в сторону, и датчик «слепнет».",
+    "uz": "HC-SR04 ni tanlang va nishonni 40° ga qiyshaytiring: aks-sado chetga ketadi va sensor «ko'r» bo'lib qoladi.",
+    "en": "Select the HC-SR04 and tilt the target by 40°: the echo bounces away and the sensor goes “blind”."
+  },
+  {
+    "src": "Выберите чёрную цель и включите солнце: у VL53L0X дальность падает вдвое с лишним.",
+    "ru": "Выберите чёрную цель и включите солнце: у VL53L0X дальность падает вдвое с лишним.",
+    "uz": "Qora nishonni tanlang va quyoshni yoqing: VL53L0X ning o'lchash masofasi ikki baravardan ko'proq qisqaradi.",
+    "en": "Pick the black target and turn on the sun: the VL53L0X's range drops by more than half."
+  },
+  {
+    "src": "Поднесите цель ближе 10 см к Sharp: показания становятся ложными.",
+    "ru": "Поднесите цель ближе 10 см к Sharp: показания становятся ложными.",
+    "uz": "Nishonni Sharp sensoriga 10 sm dan yaqin olib keling: ko'rsatkichlar noto'g'ri bo'lib qoladi.",
+    "en": "Move the target closer than 10 cm to the Sharp: the readings become false."
+  },
+  {
+    "src": "Сравните ширину конуса HC-SR04 и VL53L1X: какой лучше находит узкого соперника?",
+    "ru": "Сравните ширину конуса HC-SR04 и VL53L1X: какой лучше находит узкого соперника?",
+    "uz": "HC-SR04 va VL53L1X konusining kengligini solishtiring: tor raqibni qaysi biri yaxshiroq topadi?",
+    "en": "Compare the cone width of the HC-SR04 and the VL53L1X: which one is better at finding a narrow opponent?"
+  },
+  {
+    "src": "2. Редактор арен",
+    "ru": "2. Редактор арен",
+    "uz": "2. Arena muharriri",
+    "en": "2. Arena editor"
+  },
+  {
+    "src": "Создайте собственный ринг для боя роботов",
+    "ru": "Создайте собственный ринг для боя роботов",
+    "uz": "Robotlar jangi uchun o'z ringingizni yarating",
+    "en": "Create your own ring for robot battles"
+  },
+  {
+    "src": "Расставьте колонны, рампы и огненные форсунки, задайте размер арены, сохраните карту и выберите её в 3D-арене в режиме «Бой роботов».",
+    "ru": "Расставьте колонны, рампы и огненные форсунки, задайте размер арены, сохраните карту и выберите её в 3D-арене в режиме «Бой роботов».",
+    "uz": "Ustunlar, rampalar va olov forsunkalarini joylashtiring, arena o'lchamini belgilang, xaritani saqlang va uni 3D arenada «Robotlar jangi» rejimida tanlang.",
+    "en": "Place pillars, ramps and flame jets, set the arena size, save the map and pick it in the 3D arena in “Robot battle” mode."
+  },
+  {
+    "src": "Нажмите, чтобы поставить. Перетащите объект, чтобы сдвинуть",
+    "ru": "Нажмите, чтобы поставить. Перетащите объект, чтобы сдвинуть",
+    "uz": "Qo'yish uchun bosing. Siljitish uchun obyektni suring",
+    "en": "Click to place. Drag an object to move it"
+  },
+  {
+    "src": "Моя арена",
+    "ru": "Моя арена",
+    "uz": "Mening arenam",
+    "en": "My arena"
+  },
+  {
+    "src": "Размер (радиус)",
+    "ru": "Размер (радиус)",
+    "uz": "O'lcham (radius)",
+    "en": "Size (radius)"
+  },
+  {
+    "src": "Длина рампы",
+    "ru": "Длина рампы",
+    "uz": "Rampa uzunligi",
+    "en": "Ramp length"
+  },
+  {
+    "src": "Ширина рампы",
+    "ru": "Ширина рампы",
+    "uz": "Rampa kengligi",
+    "en": "Ramp width"
+  },
+  {
+    "src": "Сохранённых карт пока нет.",
+    "ru": "Сохранённых карт пока нет.",
+    "uz": "Hozircha saqlangan xaritalar yo'q.",
+    "en": "No saved maps yet."
+  },
+  {
+    "src": "{0} · R {1}",
+    "ru": "{0} · R {1}",
+    "uz": "{0} · R {1}",
+    "en": "{0} · R {1}"
+  },
+  {
+    "src": "Открыть",
+    "ru": "Открыть",
+    "uz": "Ochish",
+    "en": "Open"
+  },
+  {
+    "src": "Играть",
+    "ru": "Играть",
+    "uz": "O'ynash",
+    "en": "Play"
+  },
+  {
+    "src": "Удалить",
+    "ru": "Удалить",
+    "uz": "O'chirish",
+    "en": "Delete"
+  },
+  {
+    "src": "Добавьте хотя бы один объект.",
+    "ru": "Добавьте хотя бы один объект.",
+    "uz": "Kamida bitta obyekt qo'shing.",
+    "en": "Add at least one object."
+  },
+  {
+    "src": "Карта сохранена: «{0}».",
+    "ru": "Карта сохранена: «{0}».",
+    "uz": "Xarita saqlandi: «{0}».",
+    "en": "Map saved: “{0}”."
+  },
+  {
+    "src": "Радиус арены",
+    "ru": "Радиус арены",
+    "uz": "Arena radiusi",
+    "en": "Arena radius"
+  },
+  {
+    "src": "Инструменты",
+    "ru": "Инструменты",
+    "uz": "Asboblar",
+    "en": "Tools"
+  },
+  {
+    "src": "Колонна",
+    "ru": "Колонна",
+    "uz": "Ustun",
+    "en": "Pillar"
+  },
+  {
+    "src": "Рампа",
+    "ru": "Рампа",
+    "uz": "Rampa",
+    "en": "Ramp"
+  },
+  {
+    "src": "Огонь",
+    "ru": "Огонь",
+    "uz": "Olov",
+    "en": "Fire"
+  },
+  {
+    "src": "Ластик",
+    "ru": "Ластик",
+    "uz": "O'chirg'ich",
+    "en": "Eraser"
+  },
+  {
+    "src": "Направление новой рампы",
+    "ru": "Направление новой рампы",
+    "uz": "Yangi rampa yo'nalishi",
+    "en": "New ramp direction"
+  },
+  {
+    "src": "Название",
+    "ru": "Название",
+    "uz": "Nomi",
+    "en": "Name"
+  },
+  {
+    "src": "Сохранить",
+    "ru": "Сохранить",
+    "uz": "Saqlash",
+    "en": "Save"
+  },
+  {
+    "src": "Сохранить и играть",
+    "ru": "Сохранить и играть",
+    "uz": "Saqlash va o'ynash",
+    "en": "Save and play"
+  },
+  {
+    "src": "Очистить",
+    "ru": "Очистить",
+    "uz": "Tozalash",
+    "en": "Clear"
+  },
+  {
+    "src": "Мои арены",
+    "ru": "Мои арены",
+    "uz": "Mening arenalarim",
+    "en": "My arenas"
+  },
+  {
+    "src": "Подсказки",
+    "ru": "Подсказки",
+    "uz": "Maslahatlar",
+    "en": "Tips"
+  },
+  {
+    "src": "Старт: синие точки слева, оранжевые справа. Не загораживайте их.",
+    "ru": "Старт: синие точки слева, оранжевые справа. Не загораживайте их.",
+    "uz": "Start: ko'k nuqtalar chapda, to'q sariq nuqtalar o'ngda. Ularni to'sib qo'ymang.",
+    "en": "Start: blue dots on the left, orange dots on the right. Don't block them."
+  },
+  {
+    "src": "Колонны закрывают обзор датчикам и заставляют роботов объезжать препятствия.",
+    "ru": "Колонны закрывают обзор датчикам и заставляют роботов объезжать препятствия.",
+    "uz": "Ustunlar sensorlarning ko'rish maydonini to'sadi va robotlarni to'siqlarni aylanib o'tishga majbur qiladi.",
+    "en": "Pillars block the sensors' view and force robots to drive around obstacles."
+  },
+  {
+    "src": "Рампа подбрасывает робота, если он въедет на неё быстрее 12 см/с.",
+    "ru": "Рампа подбрасывает робота, если он въедет на неё быстрее 12 см/с.",
+    "uz": "Robot rampaga 12 sm/s dan tezroq kirsa, rampa uni yuqoriga uloqtiradi.",
+    "en": "A ramp launches a robot into the air if it drives onto it faster than 12 cm/s."
+  },
+  {
+    "src": "Форсунки горят 2,2 с каждые 5 с и наносят 8 урона/с.",
+    "ru": "Форсунки горят 2,2 с каждые 5 с и наносят 8 урона/с.",
+    "uz": "Forsunkalar har 5 s da 2,2 s yonadi va sekundiga 8 birlik zarar yetkazadi.",
+    "en": "The jets burn for 2.2 s every 5 s and deal 8 damage per second."
+  },
+  {
+    "src": "Максимум 30 объектов на арену.",
+    "ru": "Максимум 30 объектов на арену.",
+    "uz": "Bitta arenada ko'pi bilan 30 ta obyekt bo'lishi mumkin.",
+    "en": "Up to 30 objects per arena."
+  },
+  {
+    "src": "3. Повтор боёв",
+    "ru": "3. Повтор боёв",
+    "uz": "3. Janglar takrori",
+    "en": "3. Battle replays"
+  },
+  {
+    "src": "Смотрите записи боёв с разных камер",
+    "ru": "Смотрите записи боёв с разных камер",
+    "uz": "Jang yozuvlarini turli kameralardan tomosha qiling",
+    "en": "Watch battle recordings from different cameras"
+  },
+  {
+    "src": "Последние бои из 3D-арены записываются автоматически. Здесь их можно пересматривать: перематывать, замедлять и смотреть с разных камер, а также сделать фото кадра.",
+    "ru": "Последние бои из 3D-арены записываются автоматически. Здесь их можно пересматривать: перематывать, замедлять и смотреть с разных камер, а также сделать фото кадра.",
+    "uz": "3D arenadagi oxirgi janglar avtomatik yozib olinadi. Bu yerda ularni qayta ko'rish mumkin: oldinga-orqaga o'tkazish, sekinlashtirish, turli kameralardan tomosha qilish, shuningdek kadrni suratga olish.",
+    "en": "The latest battles from the 3D arena are recorded automatically. Here you can rewatch them: scrub through, slow them down, view them from different cameras, and take a snapshot of a frame."
+  },
+  {
+    "src": "Для повтора нужен WebGL и библиотека three.js.",
+    "ru": "Для повтора нужны WebGL и библиотека three.js.",
+    "uz": "Takrorni ko'rish uchun WebGL va three.js kutubxonasi kerak.",
+    "en": "Replays require WebGL and the three.js library."
+  },
+  {
+    "src": "Мышь: вращать, колесо: масштаб",
+    "ru": "Мышь: вращать, колесо: масштаб",
+    "uz": "Sichqoncha: aylantirish, g'ildirakcha: masshtab",
+    "en": "Mouse: rotate, wheel: zoom"
+  },
+  {
+    "src": "▶ Играть",
+    "ru": "▶ Играть",
+    "uz": "▶ O'ynatish",
+    "en": "▶ Play"
+  },
+  {
+    "src": "⏸ Пауза",
+    "ru": "⏸ Пауза",
+    "uz": "⏸ Pauza",
+    "en": "⏸ Pause"
+  },
+  {
+    "src": "{0} / {1} с",
+    "ru": "{0} / {1} с",
+    "uz": "{0} / {1} s",
+    "en": "{0} / {1} s",
+    "num": 1
+  },
+  {
+    "src": "Бой роботов",
+    "ru": "Бой роботов",
+    "uz": "Robotlar jangi",
+    "en": "Robot battle"
+  },
+  {
+    "src": "Сумо",
+    "ru": "Сумо",
+    "uz": "Sumo",
+    "en": "Sumo"
+  },
+  {
+    "src": "победил {0}",
+    "ru": "победил {0}",
+    "uz": "{0} g'olib bo'ldi",
+    "en": "{0} won"
+  },
+  {
+    "src": "ничья",
+    "ru": "ничья",
+    "uz": "durang",
+    "en": "draw"
+  },
+  {
+    "src": "{0} · {1} · {2}",
+    "ru": "{0} · {1} · {2}",
+    "uz": "{0} · {1} · {2}",
+    "en": "{0} · {1} · {2}"
+  },
+  {
+    "src": "{0} · {1}",
+    "ru": "{0} · {1}",
+    "uz": "{0} · {1}",
+    "en": "{0} · {1}"
+  },
+  {
+    "src": "{0} vs {1}",
+    "ru": "{0} vs {1}",
+    "uz": "{0} vs {1}",
+    "en": "{0} vs {1}"
+  },
+  {
+    "src": "→ {0}",
+    "ru": "→ {0}",
+    "uz": "→ {0}",
+    "en": "→ {0}"
+  },
+  {
+    "src": "Свободная",
+    "ru": "Свободная",
+    "uz": "Erkin",
+    "en": "Free"
+  },
+  {
+    "src": "Сверху",
+    "ru": "Сверху",
+    "uz": "Tepadan",
+    "en": "Top"
+  },
+  {
+    "src": "Сбоку",
+    "ru": "Сбоку",
+    "uz": "Yondan",
+    "en": "Side"
+  },
+  {
+    "src": "Кино",
+    "ru": "Кино",
+    "uz": "Kino",
+    "en": "Cinematic"
+  },
+  {
+    "src": "Записей пока нет: проведите бой в 3D-арене, и он появится здесь.",
+    "ru": "Записей пока нет: проведите бой в 3D-арене, и он появится здесь.",
+    "uz": "Hozircha yozuvlar yo'q: 3D arenada jang o'tkazing, shunda u shu yerda paydo bo'ladi.",
+    "en": "No recordings yet: run a battle in the 3D arena and it will show up here."
+  },
+  {
+    "src": "📷 Фото кадра",
+    "ru": "📷 Фото кадра",
+    "uz": "📷 Kadr surati",
+    "en": "📷 Frame snapshot"
+  },
+  {
+    "src": "Удалить запись",
+    "ru": "Удалить запись",
+    "uz": "Yozuvni o'chirish",
+    "en": "Delete recording"
+  },
+  {
+    "src": "Запись",
+    "ru": "Запись",
+    "uz": "Yozuv",
+    "en": "Recording"
+  },
+  {
+    "src": "Скорость",
+    "ru": "Скорость",
+    "uz": "Tezlik",
+    "en": "Speed"
+  },
+  {
+    "src": "Время",
+    "ru": "Время",
+    "uz": "Vaqt",
+    "en": "Time"
+  },
+  {
+    "src": "Как пользоваться",
+    "ru": "Как пользоваться",
+    "uz": "Qanday foydalanish kerak",
+    "en": "How to use"
+  },
+  {
+    "src": "Потяните ползунок, чтобы перемотать бой.",
+    "ru": "Потяните ползунок, чтобы перемотать бой.",
+    "uz": "Jangni oldinga yoki orqaga o'tkazish uchun slayderni suring.",
+    "en": "Drag the slider to scrub through the battle."
+  },
+  {
+    "src": "Камера «Кино» облетает арену, а «→ имя робота» следует за ним.",
+    "ru": "Камера «Кино» облетает арену, а «→ имя робота» следует за этим роботом.",
+    "uz": "«Kino» kamerasi arena atrofida aylanib uchadi, «→ robot nomi» esa o'sha robotni kuzatib boradi.",
+    "en": "The “Cinematic” camera flies around the arena, while “→ robot name” follows that robot."
+  },
+  {
+    "src": "В свободной камере вращайте мышью и масштабируйте колесом.",
+    "ru": "В свободной камере вращайте мышью и масштабируйте колесом.",
+    "uz": "Erkin kamerada sichqoncha bilan aylantiring va g'ildirakcha bilan masshtabni o'zgartiring.",
+    "en": "In the free camera, rotate with the mouse and zoom with the wheel."
+  },
+  {
+    "src": "Хранятся последние 4 боя. Записываются бои из 3D-арены (сумо и бой роботов).",
+    "ru": "Хранятся последние 4 боя. Записываются бои из 3D-арены (сумо и бой роботов).",
+    "uz": "Oxirgi 4 ta jang saqlanadi. 3D arenadagi janglar (sumo va robotlar jangi) yozib olinadi.",
+    "en": "The last 4 battles are kept. Battles from the 3D arena (sumo and robot battle) are recorded."
+  },
+  {
+    "src": "4. Библиотека деталей",
+    "ru": "4. Библиотека деталей",
+    "uz": "4. Detallar kutubxonasi",
+    "en": "4. Parts library"
+  },
+  {
+    "src": "Характеристики всех компонентов и фото-режим",
+    "ru": "Характеристики всех компонентов и фоторежим",
+    "uz": "Barcha komponentlarning xususiyatlari va foto rejimi",
+    "en": "Specs of every component and a photo mode"
+  },
+  {
+    "src": "Все детали конструктора с массой, размерами, прочностью, питанием и 3D-моделью. Любую модель можно сфотографировать.",
+    "ru": "Все детали конструктора с массой, размерами, прочностью, питанием и 3D-моделью. Любую модель можно сфотографировать.",
+    "uz": "Konstruktorning barcha detallari: massasi, o'lchamlari, mustahkamligi, ta'minoti va 3D modeli bilan. Istalgan modelni suratga olish mumkin.",
+    "en": "Every part of the builder with its mass, dimensions, durability, power supply and 3D model. You can take a photo of any model."
+  },
+  {
+    "src": "Для библиотеки нужен WebGL и библиотека three.js.",
+    "ru": "Для библиотеки деталей нужны WebGL и библиотека three.js.",
+    "uz": "Detallar kutubxonasi uchun WebGL va three.js kutubxonasi kerak.",
+    "en": "The parts library requires WebGL and the three.js library."
+  },
+  {
+    "src": "Корпуса, клинья, оружие",
+    "ru": "Корпуса, клинья, оружие",
+    "uz": "Korpuslar, ponalar, qurollar",
+    "en": "Bodies, wedges, weapons"
+  },
+  {
+    "src": "Корпуса",
+    "ru": "Корпуса",
+    "uz": "Korpuslar",
+    "en": "Bodies"
+  },
+  {
+    "src": "Моторы, колёса, привод",
+    "ru": "Моторы, колёса, привод",
+    "uz": "Motorlar, g'ildiraklar, uzatma",
+    "en": "Motors, wheels, drivetrain"
+  },
+  {
+    "src": "Моторы",
+    "ru": "Моторы",
+    "uz": "Motorlar",
+    "en": "Motors"
+  },
+  {
+    "src": "Питание",
+    "ru": "Питание",
+    "uz": "Ta'minot",
+    "en": "Power"
+  },
+  {
+    "src": "Мозг и драйверы",
+    "ru": "Мозг и драйверы",
+    "uz": "Miya va drayverlar",
+    "en": "Brain and drivers"
+  },
+  {
+    "src": "Датчики",
+    "ru": "Датчики",
+    "uz": "Sensorlar",
+    "en": "Sensors"
+  },
+  {
+    "src": "Прочее",
+    "ru": "Прочее",
+    "uz": "Boshqa",
+    "en": "Other"
+  },
+  {
+    "src": "Все",
+    "ru": "Все",
+    "uz": "Hammasi",
+    "en": "All"
+  },
+  {
+    "src": "Вращайте деталь мышью",
+    "ru": "Вращайте деталь мышью",
+    "uz": "Detalni sichqoncha bilan aylantiring",
+    "en": "Rotate the part with the mouse"
+  },
+  {
+    "src": "Масса",
+    "ru": "Масса",
+    "uz": "Massa",
+    "en": "Mass"
+  },
+  {
+    "src": "{0} г",
+    "ru": "{0} г",
+    "uz": "{0} g",
+    "en": "{0} g",
+    "num": 1
+  },
+  {
+    "src": "Размер",
+    "ru": "Размер",
+    "uz": "O'lcham",
+    "en": "Size"
+  },
+  {
+    "src": "Прочность",
+    "ru": "Прочность",
+    "uz": "Mustahkamlik",
+    "en": "Durability"
+  },
+  {
+    "src": "{0} ед.",
+    "ru": "{0} ед.",
+    "uz": "{0} birlik",
+    "en": "{0} pts",
+    "num": 1
+  },
+  {
+    "src": "Категория",
+    "ru": "Категория",
+    "uz": "Toifa",
+    "en": "Category"
+  },
+  {
+    "src": "Оружие",
+    "ru": "Оружие",
+    "uz": "Qurol",
+    "en": "Weapon"
+  },
+  {
+    "src": "Выводы: {0}",
+    "ru": "Выводы: {0}",
+    "uz": "Pinlar: {0}",
+    "en": "Pins: {0}"
+  },
+  {
+    "src": "{0} г · {1} ед.",
+    "ru": "{0} г · {1} ед.",
+    "uz": "{0} g · {1} birlik",
+    "en": "{0} g · {1} pts"
+  },
+  {
+    "src": "Ничего не найдено.",
+    "ru": "Ничего не найдено.",
+    "uz": "Hech narsa topilmadi.",
+    "en": "Nothing found."
+  },
+  {
+    "src": "Поиск детали…",
+    "ru": "Поиск детали…",
+    "uz": "Detal qidirish…",
+    "en": "Search parts…"
+  },
+  {
+    "src": "Каталог ({0})",
+    "ru": "Каталог ({0})",
+    "uz": "Katalog ({0})",
+    "en": "Catalog ({0})"
+  },
+  {
+    "src": "Деталь",
+    "ru": "Деталь",
+    "uz": "Detal",
+    "en": "Part"
+  },
+  {
+    "src": "📷 Фото",
+    "ru": "📷 Фото",
+    "uz": "📷 Surat",
+    "en": "📷 Photo"
+  },
+  {
+    "src": "Вращение",
+    "ru": "Вращение",
+    "uz": "Aylanish",
+    "en": "Rotation"
+  },
+  {
+    "src": "SumoArena — robot-sumo maktabi",
+    "ru": "SumoArena — школа робо-сумо",
+    "uz": "SumoArena — robot-sumo maktabi",
+    "en": "SumoArena — robot-sumo school"
+  },
+  {
+    "src": "{0} — SumoArena",
+    "ru": "{0} — SumoArena",
+    "uz": "{0} — SumoArena",
+    "en": "{0} — SumoArena"
+  }
+]

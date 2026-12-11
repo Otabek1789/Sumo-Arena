@@ -1,0 +1,2131 @@
+[
+  {
+    "src": "SUMO LAB ARENA",
+    "ru": "SUMO LAB ARENA",
+    "uz": "SUMO LAB ARENA",
+    "en": "SUMO LAB ARENA"
+  },
+  {
+    "src": "MINI-SUMO · Ø 77 SM · 500 G",
+    "ru": "МИНИ-СУМО · Ø 77 СМ · 500 Г",
+    "uz": "MINI-SUMO · Ø 77 SM · 500 G",
+    "en": "MINI-SUMO · Ø 77 CM · 500 G"
+  },
+  {
+    "src": "{0} harakatlana olmadi — {1}.",
+    "ru": "{0} не смог двигаться — {1}.",
+    "uz": "{0} harakatlana olmadi — {1}.",
+    "en": "{0} could not move — {1}."
+  },
+  {
+    "src": "{0} сам покинул ринг: unda faqat bitta chiziq sensori нет.",
+    "ru": "{0} сам выехал за пределы ринга: у него только один датчик линии.",
+    "uz": "{0} ringdan o'zi chiqib ketdi: unda faqat bitta chiziq sensori bor.",
+    "en": "{0} drove out of the ring by itself: it has only one line sensor."
+  },
+  {
+    "src": "{0} сам покинул ринг: unda birorta ham chiziq sensori нет.",
+    "ru": "{0} сам выехал за пределы ринга: у него нет ни одного датчика линии.",
+    "uz": "{0} ringdan o'zi chiqib ketdi: unda birorta ham chiziq sensori yo'q.",
+    "en": "{0} drove out of the ring by itself: it has no line sensors at all."
+  },
+  {
+    "src": "{0} сам покинул ринг: unda {1} chiziq sensori нет.",
+    "ru": "{0} сам выехал за пределы ринга: датчиков линии — {1}.",
+    "uz": "{0} ringdan o'zi chiqib ketdi: chiziq sensorlari — {1}.",
+    "en": "{0} drove out of the ring by itself: line sensors — {1}."
+  },
+  {
+    "src": "faqat bitta",
+    "ru": "только один",
+    "uz": "faqat bitta",
+    "en": "only one"
+  },
+  {
+    "src": "birorta ham",
+    "ru": "ни одного",
+    "uz": "birorta ham yo'q",
+    "en": "none at all"
+  },
+  {
+    "src": "{0} слишком быстро приблизился к краю и не успел остановиться.",
+    "ru": "{0} слишком быстро приблизился к краю и не успел остановиться.",
+    "uz": "{0} ring chetiga juda tez yaqinlashdi va to'xtashga ulgurmadi.",
+    "en": "{0} approached the edge too fast and could not stop in time."
+  },
+  {
+    "src": "{0} не обнаружил соперника — датчик расстояния не работает.",
+    "ru": "{0} не обнаружил соперника — датчик расстояния не работает.",
+    "uz": "{0} raqibni aniqlay olmadi — masofa sensori ishlamayapti.",
+    "en": "{0} did not detect the opponent — its distance sensor is not working."
+  },
+  {
+    "src": "{0} kuchliroq itaradi: ≈ {1} gk, raqibniki ≈ {2} gk.",
+    "ru": "{0} толкает сильнее: ≈ {1} гс против ≈ {2} гс у соперника.",
+    "uz": "{0} kuchliroq itaradi: ≈ {1} gk, raqibniki ≈ {2} gk.",
+    "en": "{0} pushes harder: ≈ {1} gf against the opponent's ≈ {2} gf."
+  },
+  {
+    "src": "{0}его клин зашёл под соперника и приподнял его.",
+    "ru": "Клин робота {0} зашёл под соперника и приподнял его.",
+    "uz": "{0}ning ponasi raqibning ostiga kirib, uni ko'tarib qo'ydi.",
+    "en": "{0}'s wedge slid under the opponent and lifted it."
+  },
+  {
+    "src": "{0} tezroq: {1} sm/s.",
+    "ru": "{0} быстрее: {1} см/с.",
+    "uz": "{0} tezroq: {1} sm/s.",
+    "en": "{0} is faster: {1} cm/s."
+  },
+  {
+    "src": "{0} raqibni uzoqroqdan ko'radi ({1} см).",
+    "ru": "{0} замечает соперника с большего расстояния ({1} см).",
+    "uz": "{0} raqibni uzoqroqdan ko'radi ({1} sm).",
+    "en": "{0} spots the opponent from farther away ({1} cm)."
+  },
+  {
+    "src": "Kuchlar deyarli teng edi — strategiya va boshlang'ich holat hal qildi.",
+    "ru": "Силы были почти равны — исход решили стратегия и начальное положение.",
+    "uz": "Kuchlar deyarli teng edi — natijani strategiya va boshlang'ich holat hal qildi.",
+    "en": "The robots were almost evenly matched — strategy and starting position decided it."
+  },
+  {
+    "src": "3D-арена",
+    "ru": "3D-арена",
+    "uz": "3D arena",
+    "en": "3D Arena"
+  },
+  {
+    "src": "Выведите созданных роботов на арену",
+    "ru": "Выведите созданных роботов на арену",
+    "uz": "O'zingiz yasagan robotlarni arenaga olib chiqing",
+    "en": "Bring the robots you built into the arena"
+  },
+  {
+    "src": "3D sumo arenasi. Erkin kamera rejimida sudrab aylantiring.",
+    "ru": "3D-арена сумо. В режиме свободной камеры вращайте её перетаскиванием.",
+    "uz": "3D sumo arenasi. Erkin kamera rejimida sudrab aylantiring.",
+    "en": "3D sumo arena. In free camera mode, drag to rotate."
+  },
+  {
+    "src": "TV",
+    "ru": "ТВ",
+    "uz": "TV",
+    "en": "TV"
+  },
+  {
+    "src": "Сверху",
+    "ru": "Сверху",
+    "uz": "Tepadan",
+    "en": "Top"
+  },
+  {
+    "src": "Следить за роботом",
+    "ru": "Следить за роботом",
+    "uz": "Robotni kuzatish",
+    "en": "Follow robot"
+  },
+  {
+    "src": "Свободная",
+    "ru": "Свободная",
+    "uz": "Erkin",
+    "en": "Free"
+  },
+  {
+    "src": "Пауза",
+    "ru": "Пауза",
+    "uz": "Pauza",
+    "en": "Pause"
+  },
+  {
+    "src": "Продолжить",
+    "ru": "Продолжить",
+    "uz": "Davom etish",
+    "en": "Resume"
+  },
+  {
+    "src": "Лучи датчиков",
+    "ru": "Лучи датчиков",
+    "uz": "Sensor nurlari",
+    "en": "Sensor beams"
+  },
+  {
+    "src": "Сменить участников",
+    "ru": "Сменить участников",
+    "uz": "Ishtirokchilarni almashtirish",
+    "en": "Change fighters"
+  },
+  {
+    "src": "Масса",
+    "ru": "Масса",
+    "uz": "Massa",
+    "en": "Mass"
+  },
+  {
+    "src": "Толкающее усилие",
+    "ru": "Толкающее усилие",
+    "uz": "Itarish kuchi",
+    "en": "Pushing force"
+  },
+  {
+    "src": "Скорость",
+    "ru": "Скорость",
+    "uz": "Tezlik",
+    "en": "Speed"
+  },
+  {
+    "src": "Обнаружение",
+    "ru": "Обнаружение",
+    "uz": "Aniqlash",
+    "en": "Detection"
+  },
+  {
+    "src": "нет",
+    "ru": "нет",
+    "uz": "yo'q",
+    "en": "none"
+  },
+  {
+    "src": "{0} г",
+    "ru": "{0} г",
+    "uz": "{0} g",
+    "en": "{0} g",
+    "num": 1
+  },
+  {
+    "src": "г",
+    "ru": "г",
+    "uz": "g",
+    "en": "g"
+  },
+  {
+    "src": "≈ {0} гс",
+    "ru": "≈ {0} гс",
+    "uz": "≈ {0} gk",
+    "en": "≈ {0} gf",
+    "num": 1
+  },
+  {
+    "src": "гс",
+    "ru": "гс",
+    "uz": "gk",
+    "en": "gf"
+  },
+  {
+    "src": "{0} см/с",
+    "ru": "{0} см/с",
+    "uz": "{0} sm/s",
+    "en": "{0} cm/s",
+    "num": 1
+  },
+  {
+    "src": "см/с",
+    "ru": "см/с",
+    "uz": "sm/s",
+    "en": "cm/s"
+  },
+  {
+    "src": "{0} см",
+    "ru": "{0} см",
+    "uz": "{0} sm",
+    "en": "{0} cm",
+    "num": 1
+  },
+  {
+    "src": "см",
+    "ru": "см",
+    "uz": "sm",
+    "en": "cm"
+  },
+  {
+    "src": "Sirli qobiliyat — hali ishlatilmagan",
+    "ru": "Секретная способность — ещё не использована",
+    "uz": "Sirli qobiliyat — hali ishlatilmagan",
+    "en": "Secret ability — not used yet"
+  },
+  {
+    "src": "{0} (ishlamaydi) · {1}",
+    "ru": "{0} (не работает) · {1}",
+    "uz": "{0} (ishlamaydi) · {1}",
+    "en": "{0} (not working) · {1}"
+  },
+  {
+    "src": "{0} · {1}",
+    "ru": "{0} · {1}",
+    "uz": "{0} · {1}",
+    "en": "{0} · {1}"
+  },
+  {
+    "src": "Синий",
+    "ru": "Синий",
+    "uz": "Ko'k",
+    "en": "Blue"
+  },
+  {
+    "src": "Оранжевый",
+    "ru": "Оранжевый",
+    "uz": "To'q sariq",
+    "en": "Orange"
+  },
+  {
+    "src": "Синий робот угла",
+    "ru": "Робот синего угла",
+    "uz": "Ko'k burchak roboti",
+    "en": "Blue corner robot"
+  },
+  {
+    "src": "Оранжевый робот угла",
+    "ru": "Робот оранжевого угла",
+    "uz": "To'q sariq burchak roboti",
+    "en": "Orange corner robot"
+  },
+  {
+    "src": "робот угла",
+    "ru": "робот угла",
+    "uz": "burchak roboti",
+    "en": "corner robot"
+  },
+  {
+    "src": "Мои роботы",
+    "ru": "Мои роботы",
+    "uz": "Mening robotlarim",
+    "en": "My robots"
+  },
+  {
+    "src": "Готовые соперники",
+    "ru": "Готовые соперники",
+    "uz": "Tayyor raqiblar",
+    "en": "Ready-made opponents"
+  },
+  {
+    "src": "Синий угол",
+    "ru": "Синий угол",
+    "uz": "Ko'k burchak",
+    "en": "Blue corner"
+  },
+  {
+    "src": "Оранжевый угол",
+    "ru": "Оранжевый угол",
+    "uz": "To'q sariq burchak",
+    "en": "Orange corner"
+  },
+  {
+    "src": "Готов к бою",
+    "ru": "Готов к бою",
+    "uz": "Jangga tayyor",
+    "en": "Ready to fight"
+  },
+  {
+    "src": "Нарушение правил",
+    "ru": "Нарушение правил",
+    "uz": "Qoida buzilgan",
+    "en": "Rule violation"
+  },
+  {
+    "src": "Не может двигаться",
+    "ru": "Не может двигаться",
+    "uz": "Harakatlana olmaydi",
+    "en": "Cannot move"
+  },
+  {
+    "src": "Реальный старт: ожидание 5 секунд",
+    "ru": "Реальный старт: ожидание 5 секунд",
+    "uz": "Haqiqiy start: 5 soniya kutish",
+    "en": "Real start: 5-second wait"
+  },
+  {
+    "src": "1 raund — kim yutsa, o'sha g'olib",
+    "ru": "1 раунд — кто его выиграет, тот и победитель",
+    "uz": "1 raund — kim yutsa, o'sha g'olib",
+    "en": "1 round — whoever wins it wins the match"
+  },
+  {
+    "src": "{0} raund · birinchi bo'lib {1} побед первым одержал победу",
+    "ru": "Раундов: {0} · побеждает тот, кто первым наберёт побед: {1}",
+    "uz": "{0} raund · birinchi bo'lib {1} ta g'alaba qozongan yutadi",
+    "en": "{0} rounds · first to {1} wins takes the match"
+  },
+  {
+    "src": "3 raund · birinchi bo'lib 2 побед первым одержал победу",
+    "ru": "3 раунда · побеждает тот, кто первым одержит 2 победы",
+    "uz": "3 raund · birinchi bo'lib 2 ta g'alaba qozongan yutadi",
+    "en": "3 rounds · first to 2 wins takes the match"
+  },
+  {
+    "src": "5 raund · birinchi bo'lib 3 побед первым одержал победу",
+    "ru": "5 раундов · побеждает тот, кто первым одержит 3 победы",
+    "uz": "5 raund · birinchi bo'lib 3 ta g'alaba qozongan yutadi",
+    "en": "5 rounds · first to 3 wins takes the match"
+  },
+  {
+    "src": "7 raund · birinchi bo'lib 4 побед первым одержал победу",
+    "ru": "7 раундов · побеждает тот, кто первым одержит 4 победы",
+    "uz": "7 raund · birinchi bo'lib 4 ta g'alaba qozongan yutadi",
+    "en": "7 rounds · first to 4 wins takes the match"
+  },
+  {
+    "src": "9 raund · birinchi bo'lib 5 побед первым одержал победу",
+    "ru": "9 раундов · побеждает тот, кто первым одержит 5 побед",
+    "uz": "9 raund · birinchi bo'lib 5 ta g'alaba qozongan yutadi",
+    "en": "9 rounds · first to 5 wins takes the match"
+  },
+  {
+    "src": "Количество раундов",
+    "ru": "Количество раундов",
+    "uz": "Raundlar soni",
+    "en": "Number of rounds"
+  },
+  {
+    "src": "Режим",
+    "ru": "Режим",
+    "uz": "Rejim",
+    "en": "Mode"
+  },
+  {
+    "src": "Аркада (с особыми способностями)",
+    "ru": "Аркада (с особыми способностями)",
+    "uz": "Arkada (maxsus qobiliyatlar bilan)",
+    "en": "Arcade (with special abilities)"
+  },
+  {
+    "src": "Реальные правила",
+    "ru": "Реальные правила",
+    "uz": "Haqiqiy qoidalar",
+    "en": "Real rules"
+  },
+  {
+    "src": "Выберите участников",
+    "ru": "Выберите участников",
+    "uz": "Ishtirokchilarni tanlang",
+    "en": "Choose the fighters"
+  },
+  {
+    "src": "Создать нового робота",
+    "ru": "Создать нового робота",
+    "uz": "Yangi robot yaratish",
+    "en": "Create a new robot"
+  },
+  {
+    "src": "Правила",
+    "ru": "Правила",
+    "uz": "Qoidalar",
+    "en": "Rules"
+  },
+  {
+    "src": "Сумо",
+    "ru": "Сумо",
+    "uz": "Sumo",
+    "en": "Sumo"
+  },
+  {
+    "src": "Бой роботов (оружие)",
+    "ru": "Бой роботов (оружие)",
+    "uz": "Robotlar jangi (qurol bilan)",
+    "en": "Robot battle (weapons)"
+  },
+  {
+    "src": "Карта: стандартная",
+    "ru": "Карта: стандартная",
+    "uz": "Xarita: standart",
+    "en": "Map: standard"
+  },
+  {
+    "src": "Формат",
+    "ru": "Формат",
+    "uz": "Format",
+    "en": "Format"
+  },
+  {
+    "src": "1 на 1",
+    "ru": "1 на 1",
+    "uz": "1 ga 1",
+    "en": "1 vs 1"
+  },
+  {
+    "src": "2 на 2",
+    "ru": "2 на 2",
+    "uz": "2 ga 2",
+    "en": "2 vs 2"
+  },
+  {
+    "src": "Начать поединок",
+    "ru": "Начать поединок",
+    "uz": "Jangni boshlash",
+    "en": "Start the match"
+  },
+  {
+    "src": "Sizda hali saqlangan robot нет — hozircha tayyor raqiblarni urishtirib ko'ring или \"Создать нового робота\" ni bosing.",
+    "ru": "У вас пока нет сохранённых роботов — устройте пока бой между готовыми соперниками или нажмите «Создать нового робота».",
+    "uz": "Sizda hali saqlangan robot yo'q — hozircha tayyor raqiblarni urishtirib ko'ring yoki «Yangi robot yaratish» tugmasini bosing.",
+    "en": "You have no saved robots yet — for now, try pitting the ready-made opponents against each other, or click “Create a new robot”."
+  },
+  {
+    "src": "Командный бой: очко получает команда, у которой на ринге остался хотя бы один робот.",
+    "ru": "Командный бой: очко получает команда, у которой на ринге остался хотя бы один робот.",
+    "uz": "Jamoaviy jang: ringda kamida bitta roboti qolgan jamoa ochko oladi.",
+    "en": "Team battle: the point goes to the team that still has at least one robot in the ring."
+  },
+  {
+    "src": "Время вышло — никто не покинул ринг.",
+    "ru": "Время вышло — никто не покинул ринг.",
+    "uz": "Vaqt tugadi — hech kim ringdan chiqmadi.",
+    "en": "Time is up — nobody left the ring."
+  },
+  {
+    "src": "{0}: нанёс {1} урона, остаток прочности {2} из {3} — выведен из строя.",
+    "ru": "{0}: нанёс {1} урона, остаток прочности {2} из {3} — выведен из строя.",
+    "uz": "{0}: {1} zarar yetkazdi, mustahkamligi {3} dan {2} qoldi — ishdan chiqarildi.",
+    "en": "{0}: dealt {1} damage, {2} of {3} durability left — knocked out."
+  },
+  {
+    "src": "{0}: нанёс {1} урона, остаток прочности {2} из {3}.",
+    "ru": "{0}: нанёс {1} урона, остаток прочности {2} из {3}.",
+    "uz": "{0}: {1} zarar yetkazdi, mustahkamligi {3} dan {2} qoldi.",
+    "en": "{0}: dealt {1} damage, {2} of {3} durability left."
+  },
+  {
+    "src": "{0}: «{1}» — способность применена — {2}. {3}",
+    "ru": "{0}: «{1}» — способность применена — {2}. {3}",
+    "uz": "{0}: «{1}» — qobiliyat ishlatildi — {2}. {3}",
+    "en": "{0}: “{1}” — ability used — {2}. {3}"
+  },
+  {
+    "src": "{0}: «{1}» — способность применена. {2}",
+    "ru": "{0}: «{1}» — способность применена. {2}",
+    "uz": "{0}: «{1}» — qobiliyat ishlatildi. {2}",
+    "en": "{0}: “{1}” — ability used. {2}"
+  },
+  {
+    "src": "{0}: «{1}» — способность применена{2}. {3}",
+    "ru": "{0}: «{1}» — способность применена{2}. {3}",
+    "uz": "{0}: «{1}» — qobiliyat ishlatildi{2}. {3}",
+    "en": "{0}: “{1}” — ability used{2}. {3}"
+  },
+  {
+    "src": "Юко!",
+    "ru": "Юко!",
+    "uz": "Yuko!",
+    "en": "Yuko!"
+  },
+  {
+    "src": "{0} получил очко · {1} с",
+    "ru": "{0} получил очко · {1} с",
+    "uz": "{0} ochko oldi · {1} s",
+    "en": "{0} scores a point · {1} s"
+  },
+  {
+    "src": "Синяя команда получил очко · {0} с",
+    "ru": "Синяя команда получила очко · {0} с",
+    "uz": "Ko'k jamoa ochko oldi · {0} s",
+    "en": "Blue team scores a point · {0} s"
+  },
+  {
+    "src": "Оранжевая команда получил очко · {0} с",
+    "ru": "Оранжевая команда получила очко · {0} с",
+    "uz": "To'q sariq jamoa ochko oldi · {0} s",
+    "en": "Orange team scores a point · {0} s"
+  },
+  {
+    "src": "Ничья",
+    "ru": "Ничья",
+    "uz": "Durang",
+    "en": "Draw"
+  },
+  {
+    "src": "ничья",
+    "ru": "ничья",
+    "uz": "durang",
+    "en": "draw"
+  },
+  {
+    "src": "Синяя команда",
+    "ru": "Синяя команда",
+    "uz": "Ko'k jamoa",
+    "en": "Blue team"
+  },
+  {
+    "src": "Оранжевая команда",
+    "ru": "Оранжевая команда",
+    "uz": "To'q sariq jamoa",
+    "en": "Orange team"
+  },
+  {
+    "src": "{0} победил!",
+    "ru": "{0} победил!",
+    "uz": "{0} g'olib bo'ldi!",
+    "en": "{0} wins!"
+  },
+  {
+    "src": "Синяя команда победил!",
+    "ru": "Синяя команда победила!",
+    "uz": "Ko'k jamoa g'olib bo'ldi!",
+    "en": "Blue team wins!"
+  },
+  {
+    "src": "Оранжевая команда победил!",
+    "ru": "Оранжевая команда победила!",
+    "uz": "To'q sariq jamoa g'olib bo'ldi!",
+    "en": "Orange team wins!"
+  },
+  {
+    "src": "победил!",
+    "ru": "победил!",
+    "uz": "g'olib bo'ldi!",
+    "en": "wins!"
+  },
+  {
+    "src": "Счёт {0} : {1}",
+    "ru": "Счёт {0} : {1}",
+    "uz": "Hisob {0} : {1}",
+    "en": "Score {0} : {1}"
+  },
+  {
+    "src": "Открыта новая секретная способность: {0}!",
+    "ru": "Открыта новая секретная способность: {0}!",
+    "uz": "Yangi sirli qobiliyat ochildi: {0}!",
+    "en": "New secret ability unlocked: {0}!"
+  },
+  {
+    "src": "Раунды и анализ",
+    "ru": "Раунды и анализ",
+    "uz": "Raundlar va tahlil",
+    "en": "Rounds and analysis"
+  },
+  {
+    "src": "{0}-raund: {1} победил",
+    "ru": "Раунд {0}: победил {1}",
+    "uz": "{0}-raund: {1} g'olib bo'ldi",
+    "en": "Round {0}: {1} won"
+  },
+  {
+    "src": "{0}-raund: ничья",
+    "ru": "Раунд {0}: ничья",
+    "uz": "{0}-raund: durang",
+    "en": "Round {0}: draw"
+  },
+  {
+    "src": "{0} s · {1}",
+    "ru": "{0} с · {1}",
+    "uz": "{0} s · {1}",
+    "en": "{0} s · {1}"
+  },
+  {
+    "src": "{0} — редактировать",
+    "ru": "{0} — редактировать",
+    "uz": "{0} — tahrirlash",
+    "en": "Edit {0}"
+  },
+  {
+    "src": "— редактировать",
+    "ru": "— редактировать",
+    "uz": "— tahrirlash",
+    "en": "— edit"
+  },
+  {
+    "src": "Повторить бой",
+    "ru": "Повторить бой",
+    "uz": "Jangni takrorlash",
+    "en": "Rematch"
+  },
+  {
+    "src": "{0} · нокаут",
+    "ru": "{0} · нокаут",
+    "uz": "{0} · nokaut",
+    "en": "{0} · knocked out"
+  },
+  {
+    "src": "· нокаут",
+    "ru": "· нокаут",
+    "uz": "· nokaut",
+    "en": "· knocked out"
+  },
+  {
+    "src": "{0}/{1} ед.",
+    "ru": "{0}/{1} ед.",
+    "uz": "{0}/{1} birlik",
+    "en": "{0}/{1} HP"
+  },
+  {
+    "src": "ед.",
+    "ru": "ед.",
+    "uz": "birlik",
+    "en": "HP"
+  },
+  {
+    "src": "{0}-raund · после команды старта роботы ожидают",
+    "ru": "Раунд {0} · после команды старта роботы ждут",
+    "uz": "{0}-raund · start buyrug'idan keyin robotlar kutadi",
+    "en": "Round {0} · robots wait after the start signal"
+  },
+  {
+    "src": "Бой!",
+    "ru": "Бой!",
+    "uz": "Jang!",
+    "en": "Fight!"
+  },
+  {
+    "src": "Покинул ринг",
+    "ru": "Покинул ринг",
+    "uz": "Ringdan chiqdi",
+    "en": "Left the ring"
+  },
+  {
+    "src": "Ожидает",
+    "ru": "Ожидает",
+    "uz": "Kutmoqda",
+    "en": "Waiting"
+  },
+  {
+    "src": "ВЫБОР УЧАСТНИКОВ",
+    "ru": "ВЫБОР УЧАСТНИКОВ",
+    "uz": "ISHTIROKCHILARNI TANLASH",
+    "en": "CHOOSE THE FIGHTERS"
+  },
+  {
+    "src": "{0}-RAUND",
+    "ru": "РАУНД {0}",
+    "uz": "{0}-RAUND",
+    "en": "ROUND {0}"
+  },
+  {
+    "src": "{0} s",
+    "ru": "{0} с",
+    "uz": "{0} s",
+    "en": "{0} s",
+    "num": 1
+  },
+  {
+    "src": "Как работает арена?",
+    "ru": "Как работает арена?",
+    "uz": "Arena qanday ishlaydi?",
+    "en": "How does the arena work?"
+  },
+  {
+    "src": "Масса, сила толкания, скорость и возможности датчиков рассчитываются по деталям, выбранным в мастерской. Робот без датчика линии не заметит край, без датчика расстояния — соперника, а без драйвера моторов вообще не сможет двигаться.",
+    "ru": "Масса, сила толкания, скорость и возможности датчиков рассчитываются по деталям, выбранным в мастерской. Робот без датчика линии не заметит край, без датчика расстояния — соперника, а без драйвера моторов вообще не сможет двигаться.",
+    "uz": "Massa, itarish kuchi, tezlik va sensorlarning imkoniyatlari ustaxonada tanlangan detallar bo'yicha hisoblanadi. Chiziq sensori bo'lmagan robot ring chetini, masofa sensori bo'lmagan robot esa raqibni sezmaydi, motor drayverisiz robot umuman harakatlana olmaydi.",
+    "en": "Mass, pushing force, speed and sensor capabilities are calculated from the parts chosen in the workshop. A robot without a line sensor will not notice the edge, one without a distance sensor will not notice the opponent, and without a motor driver it cannot move at all."
+  },
+  {
+    "src": "После команды старта роботы выжидают 5 секунд.",
+    "ru": "После команды старта роботы выжидают 5 секунд.",
+    "uz": "Start buyrug'idan keyin robotlar 5 soniya kutadi.",
+    "en": "After the start signal the robots wait 5 seconds."
+  },
+  {
+    "src": "Если робот покидает ринг, соперник получает очко (юко).",
+    "ru": "Если робот покидает ринг, соперник получает очко (юко).",
+    "uz": "Robot ringdan chiqib ketsa, raqibi ochko (yuko) oladi.",
+    "en": "If a robot leaves the ring, its opponent scores a point (yuko)."
+  },
+  {
+    "src": "Побеждает робот, выигравший два раунда из трёх. Если за 30 секунд никто не покинул ринг, объявляется ничья.",
+    "ru": "Побеждает робот, выигравший два раунда из трёх. Если за 30 секунд никто не покинул ринг, объявляется ничья.",
+    "uz": "Uch raunddan ikkitasida yutgan robot g'olib bo'ladi. Agar 30 soniya ichida hech kim ringdan chiqmasa, durang e'lon qilinadi.",
+    "en": "The robot that wins two rounds out of three wins the match. If nobody leaves the ring within 30 seconds, the round is declared a draw."
+  },
+  {
+    "src": "Турбо",
+    "ru": "Турбо",
+    "uz": "Turbo",
+    "en": "Turbo"
+  },
+  {
+    "src": "Железная лапа",
+    "ru": "Железная лапа",
+    "uz": "Po'lat oyoq",
+    "en": "Iron Paw"
+  },
+  {
+    "src": "Орлиный глаз",
+    "ru": "Орлиный глаз",
+    "uz": "Burgut ko'zi",
+    "en": "Eagle Eye"
+  },
+  {
+    "src": "Подъёмник",
+    "ru": "Подъёмник",
+    "uz": "Ko'targich",
+    "en": "Lifter"
+  },
+  {
+    "src": "Огнеупорный экран",
+    "ru": "Огнеупорный экран",
+    "uz": "O'tga chidamli qalqon",
+    "en": "Fireproof Shield"
+  },
+  {
+    "src": "Разгон для рампы",
+    "ru": "Разгон для рампы",
+    "uz": "Rampa uchun tezlanish",
+    "en": "Ramp Boost"
+  },
+  {
+    "src": "Экстренный ремонт",
+    "ru": "Экстренный ремонт",
+    "uz": "Shoshilinch ta'mir",
+    "en": "Emergency Repair"
+  },
+  {
+    "src": "Дымовая завеса",
+    "ru": "Дымовая завеса",
+    "uz": "Tutun pardasi",
+    "en": "Smoke Screen"
+  },
+  {
+    "src": "Разгон",
+    "ru": "Разгон",
+    "uz": "Overklok",
+    "en": "Overclock"
+  },
+  {
+    "src": "Помехи",
+    "ru": "Помехи",
+    "uz": "Xalaqit",
+    "en": "Interference"
+  },
+  {
+    "src": "Дрифт",
+    "ru": "Дрифт",
+    "uz": "Drift",
+    "en": "Drift"
+  },
+  {
+    "src": "Невидимка",
+    "ru": "Невидимка",
+    "uz": "Ko'rinmas",
+    "en": "Stealth"
+  },
+  {
+    "src": "Последний шанс",
+    "ru": "Последний шанс",
+    "uz": "So'nggi imkoniyat",
+    "en": "Last Chance"
+  },
+  {
+    "src": "ЭМИ-удар",
+    "ru": "ЭМИ-удар",
+    "uz": "EMI zarbasi",
+    "en": "EMP Strike"
+  },
+  {
+    "src": "Прыжок",
+    "ru": "Прыжок",
+    "uz": "Sakrash",
+    "en": "Jump"
+  },
+  {
+    "src": "Таран",
+    "ru": "Таран",
+    "uz": "Taran",
+    "en": "Ram"
+  },
+  {
+    "src": "Рывок",
+    "ru": "Рывок",
+    "uz": "Otilish",
+    "en": "Dash"
+  },
+  {
+    "src": "Бронекорпус",
+    "ru": "Бронекорпус",
+    "uz": "Zirhli korpus",
+    "en": "Armored Shell"
+  },
+  {
+    "src": "Радар",
+    "ru": "Радар",
+    "uz": "Radar",
+    "en": "Radar"
+  },
+  {
+    "src": "Магнитный захват",
+    "ru": "Магнитный захват",
+    "uz": "Magnitli ushlash",
+    "en": "Magnetic Grip"
+  },
+  {
+    "src": "Масляное пятно",
+    "ru": "Масляное пятно",
+    "uz": "Moy dog'i",
+    "en": "Oil Slick"
+  },
+  {
+    "src": "Отскок",
+    "ru": "Отскок",
+    "uz": "Orqaga sakrash",
+    "en": "Bounce Back"
+  },
+  {
+    "src": "Глушилка",
+    "ru": "Глушилка",
+    "uz": "Signal bo'g'uvchi",
+    "en": "Jammer"
+  },
+  {
+    "src": "Ремонт работает только в бою роботов",
+    "ru": "Ремонт работает только в бою роботов",
+    "uz": "Ta'mir faqat robotlar jangida ishlaydi",
+    "en": "Repair works only in robot battle"
+  },
+  {
+    "src": "Не сработало: у соперника нет ультразвукового датчика",
+    "ru": "Не сработало: у соперника нет ультразвукового датчика",
+    "uz": "Ishlamadi: raqibda ultratovush sensori yo'q",
+    "en": "No effect: the opponent has no ultrasonic sensor"
+  },
+  {
+    "src": "Соперник находился слишком далеко",
+    "ru": "Соперник находился слишком далеко",
+    "uz": "Raqib juda uzoqda edi",
+    "en": "The opponent was too far away"
+  },
+  {
+    "src": "недостаточно места для прыжка — робот слишком близко к краю",
+    "ru": "недостаточно места для прыжка — робот слишком близко к краю",
+    "uz": "sakrash uchun joy yetarli emas — robot chetga juda yaqin",
+    "en": "not enough room to jump — the robot is too close to the edge"
+  },
+  {
+    "src": "соперник слишком далеко",
+    "ru": "соперник слишком далеко",
+    "uz": "raqib juda uzoqda",
+    "en": "the opponent is too far away"
+  },
+  {
+    "src": "не подействовало: у соперника нет ультразвукового датчика",
+    "ru": "не подействовало: у соперника нет ультразвукового датчика",
+    "uz": "ta'sir qilmadi: raqibda ultratovush sensori yo'q",
+    "en": "no effect: the opponent has no ultrasonic sensor"
+  },
+  {
+    "src": "соперник приподнят",
+    "ru": "соперник приподнят",
+    "uz": "raqib ko'tarildi",
+    "en": "opponent lifted"
+  },
+  {
+    "src": "В начале матча",
+    "ru": "В начале матча",
+    "uz": "Match boshida",
+    "en": "At the start of the match"
+  },
+  {
+    "src": "При обнаружении соперника",
+    "ru": "При обнаружении соперника",
+    "uz": "Raqibni aniqlaganda",
+    "en": "When the opponent is detected"
+  },
+  {
+    "src": "Когда соперник приближается на расстояние менее 15 см",
+    "ru": "Когда соперник приближается на расстояние менее 15 см",
+    "uz": "Raqib 15 sm dan yaqinroq kelganda",
+    "en": "When the opponent comes closer than 15 cm"
+  },
+  {
+    "src": "Когда робот упирается в соперника дольше 0,4 с",
+    "ru": "Когда робот упирается в соперника дольше 0,4 с",
+    "uz": "Robot raqibga 0,4 s dan ko'proq tiralib turganda",
+    "en": "When the robot has been pressing against the opponent for more than 0.4 s"
+  },
+  {
+    "src": "Когда робот достигает края ринга",
+    "ru": "Когда робот достигает края ринга",
+    "uz": "Robot ring chetiga yetganda",
+    "en": "When the robot reaches the edge of the ring"
+  },
+  {
+    "src": "В начале боя",
+    "ru": "В начале боя",
+    "uz": "Jang boshida",
+    "en": "At the start of the fight"
+  },
+  {
+    "src": "Когда видит соперника",
+    "ru": "Когда видит соперника",
+    "uz": "Raqibni ko'rganda",
+    "en": "When it sees the opponent"
+  },
+  {
+    "src": "Когда соперник ближе 15 см",
+    "ru": "Когда соперник ближе 15 см",
+    "uz": "Raqib 15 sm dan yaqin bo'lganda",
+    "en": "When the opponent is closer than 15 cm"
+  },
+  {
+    "src": "При толкании (контакт дольше 0,4 с)",
+    "ru": "При толкании (контакт дольше 0,4 с)",
+    "uz": "Itarish paytida (kontakt 0,4 s dan uzoq)",
+    "en": "While pushing (contact longer than 0.4 s)"
+  },
+  {
+    "src": "У края ринга",
+    "ru": "У края ринга",
+    "uz": "Ring chetida",
+    "en": "At the edge of the ring"
+  },
+  {
+    "src": "Turbo",
+    "ru": "Турбо",
+    "uz": "Turbo",
+    "en": "Turbo"
+  },
+  {
+    "src": "Overclock",
+    "ru": "Разгон",
+    "uz": "Overklok",
+    "en": "Overclock"
+  },
+  {
+    "src": "Drift",
+    "ru": "Дрифт",
+    "uz": "Drift",
+    "en": "Drift"
+  },
+  {
+    "src": "Сталь oyoq",
+    "ru": "Железная лапа",
+    "uz": "Po'lat oyoq",
+    "en": "Iron Paw"
+  },
+  {
+    "src": "Невидимость",
+    "ru": "Невидимость",
+    "uz": "Ko'rinmaslik",
+    "en": "Invisibility"
+  },
+  {
+    "src": "На 1,5 секунды увеличивает скорость и силу толчка в 1,4 раза.",
+    "ru": "На 1,5 секунды увеличивает скорость и силу толчка в 1,4 раза.",
+    "uz": "1,5 soniya davomida tezlik va itarish kuchini 1,4 baravar oshiradi.",
+    "en": "For 1.5 seconds, increases speed and pushing force 1.4 times."
+  },
+  {
+    "src": "Аккумулятор LiPo способен кратковременно отдавать повышенный ток.",
+    "ru": "Аккумулятор LiPo способен кратковременно отдавать повышенный ток.",
+    "uz": "LiPo akkumulyator qisqa vaqt davomida kuchliroq tok bera oladi.",
+    "en": "A LiPo battery can deliver a higher current for a short time."
+  },
+  {
+    "src": "Требуется LiPo-аккумулятор (2S или 3S)",
+    "ru": "Требуется LiPo-аккумулятор (2S или 3S)",
+    "uz": "LiPo akkumulyator kerak (2S yoki 3S)",
+    "en": "Requires a LiPo battery (2S or 3S)"
+  },
+  {
+    "src": "На 1,5 с скорость и сила ×1,4.",
+    "ru": "На 1,5 с скорость и сила ×1,4.",
+    "uz": "1,5 s davomida tezlik va kuch ×1,4.",
+    "en": "For 1.5 s, speed and force ×1.4."
+  },
+  {
+    "src": "Батарея кратковременно отдаёт больше тока — LiPo на это способна.",
+    "ru": "Батарея кратковременно отдаёт больше тока — LiPo на это способна.",
+    "uz": "Batareya qisqa vaqt davomida ko'proq tok beradi — LiPo buni uddalaydi.",
+    "en": "The battery briefly delivers more current — a LiPo can do that."
+  },
+  {
+    "src": "Нужна LiPo-батарея (2S или 3S)",
+    "ru": "Нужна LiPo-батарея (2S или 3S)",
+    "uz": "LiPo batareya kerak (2S yoki 3S)",
+    "en": "Requires a LiPo battery (2S or 3S)"
+  },
+  {
+    "src": "На 2 секунды усиливает сцепление ×2,2, но робот остаётся неподвижным.",
+    "ru": "На 2 секунды усиливает сцепление ×2,2, но робот остаётся неподвижным.",
+    "uz": "2 soniya davomida tortishishni ×2,2 ga kuchaytiradi, lekin robot joyidan qimirlamaydi.",
+    "en": "For 2 seconds, boosts grip ×2.2, but the robot stays in place."
+  },
+  {
+    "src": "Сила сцепления F = μ · N: bosim (N) увеличивается, itarib bo'lmaydi.",
+    "ru": "Сила сцепления F = μ · N: прижимная сила (N) растёт — робота не сдвинуть.",
+    "uz": "Tortishish kuchi F = μ · N: bosim kuchi (N) ortadi — robotni itarib bo'lmaydi.",
+    "en": "Grip force F = μ · N: the pressing force (N) increases, so the robot cannot be pushed away."
+  },
+  {
+    "src": "На 2 с «приклеивается» к рингу: сцепление ×2,2, но робот не едет.",
+    "ru": "На 2 с «приклеивается» к рингу: сцепление ×2,2, но робот не едет.",
+    "uz": "2 s davomida ringga «yopishib» oladi: tortishish ×2,2, lekin robot yurmaydi.",
+    "en": "For 2 s it “glues” itself to the ring: grip ×2.2, but the robot does not move."
+  },
+  {
+    "src": "Сила сцепления F = μ·N: больше прижим — труднее сдвинуть.",
+    "ru": "Сила сцепления F = μ·N: больше прижим — труднее сдвинуть.",
+    "uz": "Tortishish kuchi F = μ·N: bosim kuchi qancha katta bo'lsa, joyidan siljitish shuncha qiyin.",
+    "en": "Grip force F = μ·N: more downforce makes the robot harder to shift."
+  },
+  {
+    "src": "В течение 4 секунд датчик обнаруживает объекты в 1,6 раза дальше и охватывает вдвое более широкий угол.",
+    "ru": "В течение 4 секунд датчик обнаруживает объекты в 1,6 раза дальше и охватывает вдвое более широкий угол.",
+    "uz": "4 soniya davomida sensor obyektlarni 1,6 baravar uzoqdan aniqlaydi va ikki baravar keng burchakni qamraydi.",
+    "en": "For 4 seconds, the sensor detects objects 1.6 times farther away and covers twice as wide an angle."
+  },
+  {
+    "src": "Так же работает датчик на сервоприводе в режиме радара.",
+    "ru": "Так же работает датчик на сервоприводе в режиме радара.",
+    "uz": "Servo yuritmaga o'rnatilgan sensor radar rejimida xuddi shunday ishlaydi.",
+    "en": "A sensor mounted on a servo works the same way in radar mode."
+  },
+  {
+    "src": "Требуется датчик расстояния",
+    "ru": "Требуется датчик расстояния",
+    "uz": "Masofa sensori kerak",
+    "en": "Requires a distance sensor"
+  },
+  {
+    "src": "На 4 с датчик видит в 1,6 раза дальше и вдвое шире.",
+    "ru": "На 4 с датчик видит в 1,6 раза дальше и вдвое шире.",
+    "uz": "4 s davomida sensor 1,6 baravar uzoqroq va ikki baravar kengroq ko'radi.",
+    "en": "For 4 s, the sensor sees 1.6 times farther and twice as wide."
+  },
+  {
+    "src": "Датчик на сервоприводе (радар) тоже ищет шире.",
+    "ru": "Датчик на сервоприводе (радар) тоже ищет шире.",
+    "uz": "Servo yuritmadagi sensor (radar) ham kengroq qidiradi.",
+    "en": "A sensor on a servo (radar) also searches a wider area."
+  },
+  {
+    "src": "Нужен датчик расстояния",
+    "ru": "Нужен датчик расстояния",
+    "uz": "Masofa sensori kerak",
+    "en": "Requires a distance sensor"
+  },
+  {
+    "src": "При следующем контакте сцепление соперника падает на 70% на 1,2 с.",
+    "ru": "При следующем контакте сцепление соперника падает на 70% на 1,2 с.",
+    "uz": "Keyingi to'qnashuvda raqibning tortishishi 1,2 s davomida 70% ga kamayadi.",
+    "en": "On the next contact, the opponent's grip drops by 70% for 1.2 s."
+  },
+  {
+    "src": "Если клин или пластина приподнимает соперника, его колёса хуже держатся за ринг.",
+    "ru": "Если клин или пластина приподнимает соперника, его колёса хуже держатся за ринг.",
+    "uz": "Pona yoki plastina raqibni ko'tarsa, uning g'ildiraklari ringni yomonroq ushlaydi.",
+    "en": "If a wedge or plate lifts the opponent, its wheels grip the ring worse."
+  },
+  {
+    "src": "Нужен клин",
+    "ru": "Нужен клин",
+    "uz": "Pona kerak",
+    "en": "Requires a wedge"
+  },
+  {
+    "src": "На 6 с робот не получает урон от огненных форсунок и горения.",
+    "ru": "На 6 с робот не получает урон от огненных форсунок и горения.",
+    "uz": "6 s davomida robot olov purkagichlar va yonishdan zarar ko'rmaydi.",
+    "en": "For 6 s, the robot takes no damage from flame jets or burning."
+  },
+  {
+    "src": "Теплоизоляция и огнестойкое покрытие на электронике защищают робота от кратковременного пламени.",
+    "ru": "Теплоизоляция и огнестойкое покрытие на электронике защищают робота от кратковременного пламени.",
+    "uz": "Issiqlik izolyatsiyasi va elektronikadagi o'tga chidamli qoplama robotni qisqa muddatli alangadan himoya qiladi.",
+    "en": "Thermal insulation and a fire-resistant coating on the electronics protect the robot from brief flames."
+  },
+  {
+    "src": "На 2 с скорость ×1,4. Если за это время заехать на рампу, прыжок получается на 80% сильнее.",
+    "ru": "На 2 с скорость ×1,4. Если за это время заехать на рампу, прыжок получается на 80% сильнее.",
+    "uz": "2 s davomida tezlik ×1,4. Shu vaqt ichida rampaga chiqilsa, sakrash 80% kuchliroq bo'ladi.",
+    "en": "Speed ×1.4 for 2 s. If the robot drives onto a ramp during this time, the jump is 80% stronger."
+  },
+  {
+    "src": "Чем больше скорость при въезде на рампу, тем выше и дальше летит робот.",
+    "ru": "Чем больше скорость при въезде на рампу, тем выше и дальше летит робот.",
+    "uz": "Rampaga kirishdagi tezlik qancha katta bo'lsa, robot shuncha baland va uzoq uchadi.",
+    "en": "The higher the speed when entering the ramp, the higher and farther the robot flies."
+  },
+  {
+    "src": "Мгновенно восстанавливает 18% прочности. Работает только в режиме «Бой роботов».",
+    "ru": "Мгновенно восстанавливает 18% прочности. Работает только в режиме «Бой роботов».",
+    "uz": "Mustahkamlikning 18% ini bir zumda tiklaydi. Faqat «Robotlar jangi» rejimida ishlaydi.",
+    "en": "Instantly restores 18% durability. Works only in “Robot battle” mode."
+  },
+  {
+    "src": "Запасной модуль и ремонтный состав позволяют быстро заменить повреждённые контакты.",
+    "ru": "Запасной модуль и ремонтный состав позволяют быстро заменить повреждённые контакты.",
+    "uz": "Zaxira modul va ta'mirlash vositasi shikastlangan kontaktlarni tezda almashtirish imkonini beradi.",
+    "en": "A spare module and repair compound make it possible to quickly replace damaged contacts."
+  },
+  {
+    "src": "На 3,5 с соперник не видит робота. Подходит, чтобы скрыться за колонной и зайти с другой стороны.",
+    "ru": "На 3,5 с соперник не видит робота. Подходит, чтобы скрыться за колонной и зайти с другой стороны.",
+    "uz": "3,5 s davomida raqib robotni ko'rmaydi. Ustun ortiga yashirinib, boshqa tomondan kelish uchun qulay.",
+    "en": "For 3.5 s, the opponent cannot see the robot. Good for hiding behind a pillar and coming in from the other side."
+  },
+  {
+    "src": "Дым рассеивает луч ультразвука и ИК-датчиков, и соперник теряет цель.",
+    "ru": "Дым рассеивает луч ультразвука и ИК-датчиков, и соперник теряет цель.",
+    "uz": "Tutun ultratovush va IQ sensorlarning nurini sochib yuboradi va raqib nishonni yo'qotadi.",
+    "en": "Smoke scatters the beams of ultrasonic and IR sensors, so the opponent loses its target."
+  },
+  {
+    "src": "В течение 12 секунд сила увеличивается на 25%. Затем моторы нагреваются, и мощность снижается на 20%.",
+    "ru": "В течение 12 секунд сила увеличивается на 25%. Затем моторы нагреваются, и мощность снижается на 20%.",
+    "uz": "12 soniya davomida kuch 25% ga ortadi. Keyin motorlar qiziydi va quvvat 20% ga kamayadi.",
+    "en": "For 12 seconds, force increases by 25%. Then the motors heat up and power drops by 20%."
+  },
+  {
+    "src": "При превышении допустимого напряжения мотор действительно перегревается.",
+    "ru": "При превышении допустимого напряжения мотор действительно перегревается.",
+    "uz": "Ruxsat etilgan kuchlanishdan oshirilsa, motor haqiqatan ham qizib ketadi.",
+    "en": "When the allowed voltage is exceeded, a motor really does overheat."
+  },
+  {
+    "src": "Требуется конденсатор (дополнительная деталь)",
+    "ru": "Требуется конденсатор (дополнительная деталь)",
+    "uz": "Kondensator kerak (qo'shimcha detal)",
+    "en": "Requires a capacitor (extra part)"
+  },
+  {
+    "src": "12 с сила +25%. Потом моторы перегреваются и сила падает на 20%.",
+    "ru": "12 с сила +25%. Потом моторы перегреваются и сила падает на 20%.",
+    "uz": "12 s davomida kuch +25%. Keyin motorlar qizib ketadi va kuch 20% ga kamayadi.",
+    "en": "Force +25% for 12 s. Then the motors overheat and force drops by 20%."
+  },
+  {
+    "src": "Моторы при повышенном напряжении греются — как и в жизни.",
+    "ru": "Моторы при повышенном напряжении греются — как и в жизни.",
+    "uz": "Yuqori kuchlanishda motorlar qiziydi — xuddi hayotdagidek.",
+    "en": "Motors heat up at higher voltage — just like in real life."
+  },
+  {
+    "src": "Нужен конденсатор (доп. деталь)",
+    "ru": "Нужен конденсатор (доп. деталь)",
+    "uz": "Kondensator kerak (qo'shimcha detal)",
+    "en": "Requires a capacitor (extra part)"
+  },
+  {
+    "src": "В течение 3 секунд ультразвуковой датчик соперника получает ложные данные о расстоянии.",
+    "ru": "В течение 3 секунд ультразвуковой датчик соперника получает ложные данные о расстоянии.",
+    "uz": "3 soniya davomida raqibning ultratovush sensori masofa haqida yolg'on ma'lumot oladi.",
+    "en": "For 3 seconds, the opponent's ultrasonic sensor receives false distance readings."
+  },
+  {
+    "src": "Перекрёстные помехи: одинаковый сигнал 40 кГц может сбивать показания другого датчика.",
+    "ru": "Перекрёстные помехи: одинаковый сигнал 40 кГц может сбивать показания другого датчика.",
+    "uz": "O'zaro xalaqit: bir xil 40 kHz signal boshqa sensorning ko'rsatkichlarini chalg'itishi mumkin.",
+    "en": "Crosstalk: an identical 40 kHz signal can throw off another sensor's readings."
+  },
+  {
+    "src": "Требуется датчик HC-SR04 (он излучает сигнал 40 кГц)",
+    "ru": "Требуется датчик HC-SR04 (он излучает сигнал 40 кГц)",
+    "uz": "HC-SR04 sensori kerak (u 40 kHz signal tarqatadi)",
+    "en": "Requires an HC-SR04 sensor (it emits a 40 kHz signal)"
+  },
+  {
+    "src": "На 3 с показывает ультразвуковому датчику соперника ложное расстояние.",
+    "ru": "На 3 с показывает ультразвуковому датчику соперника ложное расстояние.",
+    "uz": "3 s davomida raqibning ultratovush sensoriga yolg'on masofani ko'rsatadi.",
+    "en": "For 3 s, feeds the opponent's ultrasonic sensor a false distance."
+  },
+  {
+    "src": "Урок про перекрёстные помехи: сигнал 40 кГц путает чужой датчик.",
+    "ru": "Урок про перекрёстные помехи: сигнал 40 кГц путает чужой датчик.",
+    "uz": "O'zaro xalaqit haqidagi dars: 40 kHz signal begona sensorni chalg'itadi.",
+    "en": "The crosstalk lesson: a 40 kHz signal confuses another robot's sensor."
+  },
+  {
+    "src": "Нужен датчик HC-SR04 (излучает 40 кГц)",
+    "ru": "Нужен датчик HC-SR04 (излучает 40 кГц)",
+    "uz": "HC-SR04 sensori kerak (40 kHz tarqatadi)",
+    "en": "Requires an HC-SR04 sensor (emits 40 kHz)"
+  },
+  {
+    "src": "Мгновенно скользит вбок, когда соперник атакует.",
+    "ru": "Мгновенно скользит вбок, когда соперник атакует.",
+    "uz": "Raqib hujum qilganda bir zumda yon tomonga sirpanadi.",
+    "en": "Instantly slides sideways when the opponent attacks."
+  },
+  {
+    "src": "Робота, атакующего сбоку, сложнее оттолкнуть: это тактика уклонения.",
+    "ru": "Робота, атакующего сбоку, сложнее оттолкнуть: это тактика уклонения.",
+    "uz": "Yon tomondan hujum qilayotgan robotni itarib yuborish qiyinroq: bu chap berish taktikasi.",
+    "en": "A robot attacking from the side is harder to push away: this is a dodging tactic."
+  },
+  {
+    "src": "Бок толкнуть легче, чем лоб — уходим от удара.",
+    "ru": "Бок толкнуть легче, чем лоб — уходим от удара.",
+    "uz": "Yon tomondan itarish old tomondan itarishdan osonroq — zarbadan chap beramiz.",
+    "en": "A robot is easier to push from the side than head-on — so we dodge the hit."
+  },
+  {
+    "src": "В течение 3 секунд датчик соперника не обнаруживает ваш робот.",
+    "ru": "В течение 3 секунд датчик соперника не обнаруживает ваш робот.",
+    "uz": "3 soniya davomida raqibning sensori robotingizni aniqlay olmaydi.",
+    "en": "For 3 seconds, the opponent's sensor cannot detect your robot."
+  },
+  {
+    "src": "Qiya va yumshoq sirt ultratovushni qaytarmaydi — sensor объектni \"ko'rmaydi\".",
+    "ru": "Наклонная мягкая поверхность не отражает ультразвук — датчик «не видит» объект.",
+    "uz": "Qiya va yumshoq sirt ultratovushni qaytarmaydi — sensor obyektni «ko'rmaydi».",
+    "en": "A slanted, soft surface does not reflect ultrasound — the sensor cannot “see” the object."
+  },
+  {
+    "src": "Требуется корпус",
+    "ru": "Требуется корпус",
+    "uz": "Korpus kerak",
+    "en": "Requires a shell"
+  },
+  {
+    "src": "На 3 с датчик соперника вас вообще не видит.",
+    "ru": "На 3 с датчик соперника вас вообще не видит.",
+    "uz": "3 s davomida raqibning sensori sizni umuman ko'rmaydi.",
+    "en": "For 3 s, the opponent's sensor cannot see you at all."
+  },
+  {
+    "src": "Скошенная мягкая поверхность не отражает ультразвук.",
+    "ru": "Скошенная мягкая поверхность не отражает ультразвук.",
+    "uz": "Qiya va yumshoq sirt ultratovushni qaytarmaydi.",
+    "en": "A slanted, soft surface does not reflect ultrasound."
+  },
+  {
+    "src": "Нужен корпус",
+    "ru": "Нужен корпус",
+    "uz": "Korpus kerak",
+    "en": "Requires a shell"
+  },
+  {
+    "src": "Один раз перед падением с ринга возвращает робота к центру.",
+    "ru": "Один раз перед падением с ринга возвращает робота к центру.",
+    "uz": "Robot ringdan tushib ketishidan oldin uni bir marta markazga qaytaradi.",
+    "en": "Once, just before falling off the ring, sends the robot back toward the center."
+  },
+  {
+    "src": "Датчик линии shu ishni qiladi — faqat buni har doim bajaradi.",
+    "ru": "Датчик линии делает то же самое — только постоянно.",
+    "uz": "Chiziq sensori ham shu ishni qiladi — faqat u buni doim bajaradi.",
+    "en": "A line sensor does the same job — it just does it all the time."
+  },
+  {
+    "src": "Один раз вытягивает робота к центру перед падением с ринга.",
+    "ru": "Один раз вытягивает робота к центру перед падением с ринга.",
+    "uz": "Robot ringdan tushib ketishidan oldin uni bir marta markazga tortib oladi.",
+    "en": "Once, pulls the robot back toward the center just before it falls off the ring."
+  },
+  {
+    "src": "Датчик линии делает то же — просто всегда.",
+    "ru": "Датчик линии делает то же — просто всегда.",
+    "uz": "Chiziq sensori ham shuni qiladi — faqat doimo.",
+    "en": "A line sensor does the same thing — just all the time."
+  },
+  {
+    "src": "Останавливает моторы соперника на одну секунду, если тот находится ближе 12 см.",
+    "ru": "Останавливает моторы соперника на одну секунду, если тот находится ближе 12 см.",
+    "uz": "Raqib 12 sm dan yaqin bo'lsa, uning motorlarini bir soniyaga to'xtatadi.",
+    "en": "Stops the opponent's motors for one second if it is closer than 12 cm."
+  },
+  {
+    "src": "Электромагнитный импульс может нарушить работу электроники. Такие воздействия запрещены в настоящих соревнованиях.",
+    "ru": "Электромагнитный импульс может нарушить работу электроники. Такие воздействия запрещены в настоящих соревнованиях.",
+    "uz": "Elektromagnit impuls elektronikaning ishini buzishi mumkin. Haqiqiy musobaqalarda bunday ta'sirlar taqiqlangan.",
+    "en": "An electromagnetic pulse can disrupt electronics. Such effects are banned in real competitions."
+  },
+  {
+    "src": "Останавливает моторы соперника в радиусе 12 см на 1 с.",
+    "ru": "Останавливает моторы соперника в радиусе 12 см на 1 с.",
+    "uz": "12 sm radiusdagi raqibning motorlarini 1 s ga to'xtatadi.",
+    "en": "Stops the motors of an opponent within 12 cm for 1 s."
+  },
+  {
+    "src": "Электромагнитный импульс временно выводит электронику из строя (в настоящем сумо запрещён!).",
+    "ru": "Электромагнитный импульс временно выводит электронику из строя (в настоящем сумо запрещён!).",
+    "uz": "Elektromagnit impuls elektronikani vaqtincha ishdan chiqaradi (haqiqiy sumoda taqiqlangan!).",
+    "en": "An electromagnetic pulse temporarily knocks out electronics (banned in real sumo!)."
+  },
+  {
+    "src": "Перепрыгивает через соперника и приземляется позади него. Если приземлиться за пределами ринга, робот проиграет.",
+    "ru": "Перепрыгивает через соперника и приземляется позади него. Если приземлиться за пределами ринга, робот проиграет.",
+    "uz": "Raqib ustidan sakrab o'tib, uning orqasiga qo'nadi. Agar ringdan tashqariga qo'nsa, robot yutqazadi.",
+    "en": "Jumps over the opponent and lands behind it. If it lands outside the ring, the robot loses."
+  },
+  {
+    "src": "Воздушный винт или вентилятор создаёт тягу — по такому принципу летают дроны.",
+    "ru": "Воздушный винт или вентилятор создаёт тягу — по такому принципу летают дроны.",
+    "uz": "Havo vinti yoki ventilyator tortish kuchini hosil qiladi — dronlar shu tamoyil asosida uchadi.",
+    "en": "A propeller or fan creates thrust — this is the principle drones fly on."
+  },
+  {
+    "src": "Требуется воздушный винт или вентилятор",
+    "ru": "Требуется воздушный винт или вентилятор",
+    "uz": "Havo vinti yoki ventilyator kerak",
+    "en": "Requires a propeller or fan"
+  },
+  {
+    "src": "Перепрыгивает через соперника и приземляется за ним. Осторожно: упадёшь за ринг — проиграешь!",
+    "ru": "Перепрыгивает через соперника и приземляется за ним. Осторожно: упадёшь за ринг — проиграешь!",
+    "uz": "Raqib ustidan sakrab o'tib, uning orqasiga qo'nadi. Ehtiyot bo'ling: ringdan tashqariga tushsangiz — yutqazasiz!",
+    "en": "Jumps over the opponent and lands behind it. Careful: land outside the ring and you lose!"
+  },
+  {
+    "src": "Воздушный винт или вентилятор создают тягу — так летают дроны.",
+    "ru": "Воздушный винт или вентилятор создают тягу — так летают дроны.",
+    "uz": "Havo vinti yoki ventilyator tortish kuchini hosil qiladi — dronlar shunday uchadi.",
+    "en": "A propeller or fan creates thrust — that is how drones fly."
+  },
+  {
+    "src": "Нужен воздушный винт или вентилятор",
+    "ru": "Нужен воздушный винт или вентилятор",
+    "uz": "Havo vinti yoki ventilyator kerak",
+    "en": "Requires a propeller or fan"
+  },
+  {
+    "src": "На 0,8 с сила ×1,8 и скорость ×1,3 — мощный удар в лоб.",
+    "ru": "На 0,8 с сила ×1,8 и скорость ×1,3 — мощный удар в лоб.",
+    "uz": "0,8 s davomida kuch ×1,8 va tezlik ×1,3 — to'g'ridan kuchli zarba.",
+    "en": "For 0.8 s, force ×1.8 and speed ×1.3 — a powerful head-on hit."
+  },
+  {
+    "src": "Импульс p = m·v: чем выше скорость при столкновении, тем сильнее удар.",
+    "ru": "Импульс p = m·v: чем выше скорость при столкновении, тем сильнее удар.",
+    "uz": "Impuls p = m·v: to'qnashuvdagi tezlik qancha yuqori bo'lsa, zarba shuncha kuchli.",
+    "en": "Momentum p = m·v: the higher the speed at impact, the stronger the hit."
+  },
+  {
+    "src": "Три коротких ускорения по 0,5 с: скорость ×1,7.",
+    "ru": "Три коротких ускорения по 0,5 с: скорость ×1,7.",
+    "uz": "0,5 s dan uchta qisqa tezlanish: tezlik ×1,7.",
+    "en": "Three short 0.5 s bursts: speed ×1.7."
+  },
+  {
+    "src": "Короткий импульс тока даёт резкий разгон — как стартовый спурт.",
+    "ru": "Короткий импульс тока даёт резкий разгон — как стартовый спурт.",
+    "uz": "Qisqa tok impulsi keskin tezlanish beradi — xuddi startdagi shiddatli yugurish kabi.",
+    "en": "A short pulse of current gives a sharp acceleration — like a sprint off the start."
+  },
+  {
+    "src": "На 3 с сцепление ×1,6 и сила ×1,15: толкать вас гораздо тяжелее.",
+    "ru": "На 3 с сцепление ×1,6 и сила ×1,15: толкать вас гораздо тяжелее.",
+    "uz": "3 s davomida tortishish ×1,6 va kuch ×1,15: sizni itarish ancha qiyinlashadi.",
+    "en": "For 3 s, grip ×1.6 and force ×1.15: you are much harder to push."
+  },
+  {
+    "src": "Больше сила прижима — больше трение: F = μ·N.",
+    "ru": "Больше сила прижима — больше трение: F = μ·N.",
+    "uz": "Bosim kuchi qancha katta bo'lsa, ishqalanish shuncha katta: F = μ·N.",
+    "en": "More downforce means more friction: F = μ·N."
+  },
+  {
+    "src": "На 5 с дальность датчика ×1,3 и угол обзора ×3 — как сканирующий радар.",
+    "ru": "На 5 с дальность датчика ×1,3 и угол обзора ×3 — как сканирующий радар.",
+    "uz": "5 s davomida sensor masofasi ×1,3 va ko'rish burchagi ×3 — xuddi skanerlovchi radar kabi.",
+    "en": "For 5 s, sensor range ×1.3 and field of view ×3 — like a scanning radar."
+  },
+  {
+    "src": "Датчик на сервоприводе «качается» и видит шире.",
+    "ru": "Датчик на сервоприводе «качается» и видит шире.",
+    "uz": "Servo yuritmadagi sensor «tebranib» turadi va kengroq ko'radi.",
+    "en": "A sensor on a servo sweeps back and forth and sees a wider area."
+  },
+  {
+    "src": "На 3 с сцепление ×1,8 — робот «прилипает» к рингу.",
+    "ru": "На 3 с сцепление ×1,8 — робот «прилипает» к рингу.",
+    "uz": "3 s davomida tortishish ×1,8 — robot ringga «yopishib» oladi.",
+    "en": "For 3 s, grip ×1.8 — the robot “sticks” to the ring."
+  },
+  {
+    "src": "Неодимовый магнит притягивает стальное основание — прижим растёт.",
+    "ru": "Неодимовый магнит притягивает стальное основание — прижим растёт.",
+    "uz": "Neodim magnit po'lat asosga tortiladi — bosim kuchi ortadi.",
+    "en": "A neodymium magnet is attracted to the steel base — downforce increases."
+  },
+  {
+    "src": "Нужен неодимовый магнит",
+    "ru": "Нужен неодимовый магнит",
+    "uz": "Neodim magnit kerak",
+    "en": "Requires a neodymium magnet"
+  },
+  {
+    "src": "Соперник в 25 см теряет сцепление на 1,5 с (сцепление ×0,3).",
+    "ru": "Соперник в 25 см теряет сцепление на 1,5 с (сцепление ×0,3).",
+    "uz": "25 sm ichidagi raqib 1,5 s ga tortishishni yo'qotadi (tortishish ×0,3).",
+    "en": "An opponent within 25 cm loses grip for 1.5 s (grip ×0.3)."
+  },
+  {
+    "src": "Скользкая поверхность снижает коэффициент трения μ.",
+    "ru": "Скользкая поверхность снижает коэффициент трения μ.",
+    "uz": "Sirpanchiq sirt ishqalanish koeffitsiyenti μ ni kamaytiradi.",
+    "en": "A slippery surface lowers the friction coefficient μ."
+  },
+  {
+    "src": "Резко отпрыгивает назад от края или от атаки.",
+    "ru": "Резко отпрыгивает назад от края или от атаки.",
+    "uz": "Chetdan yoki hujumdan keskin orqaga sakraydi.",
+    "en": "Sharply jumps back from the edge or from an attack."
+  },
+  {
+    "src": "Реверс моторов + хорошее сцепление = быстрое торможение.",
+    "ru": "Реверс моторов + хорошее сцепление = быстрое торможение.",
+    "uz": "Motorlar reversi + yaxshi tortishish = tez tormozlanish.",
+    "en": "Reversed motors + good grip = quick braking."
+  },
+  {
+    "src": "4 с ложные сигналы на ультразвуковом датчике соперника.",
+    "ru": "4 с ложные сигналы на ультразвуковом датчике соперника.",
+    "uz": "4 s davomida raqibning ultratovush sensorida yolg'on signallar.",
+    "en": "4 s of false signals on the opponent's ultrasonic sensor."
+  },
+  {
+    "src": "Сигнал той же частоты 40 кГц сбивает чужой датчик с толку.",
+    "ru": "Сигнал той же частоты 40 кГц сбивает чужой датчик с толку.",
+    "uz": "Xuddi shu 40 kHz chastotali signal begona sensorni chalg'itadi.",
+    "en": "A signal at the same 40 kHz frequency confuses another robot's sensor."
+  },
+  {
+    "src": "Нужен HC-SR04 (излучает 40 кГц)",
+    "ru": "Нужен HC-SR04 (излучает 40 кГц)",
+    "uz": "HC-SR04 kerak (40 kHz tarqatadi)",
+    "en": "Requires an HC-SR04 (emits 40 kHz)"
+  },
+  {
+    "src": "3 победы",
+    "ru": "3 победы",
+    "uz": "3 ta g'alaba",
+    "en": "3 wins"
+  },
+  {
+    "src": "Выиграйте 3 боя на арене любым роботом",
+    "ru": "Выиграйте 3 боя на арене любым роботом",
+    "uz": "Arenada istalgan robot bilan 3 ta jangda g'alaba qozoning",
+    "en": "Win 3 arena fights with any robot"
+  },
+  {
+    "src": "Лёгкий чемпион",
+    "ru": "Лёгкий чемпион",
+    "uz": "Yengil chempion",
+    "en": "Lightweight champion"
+  },
+  {
+    "src": "Выиграйте бой роботом легче 300 г",
+    "ru": "Выиграйте бой роботом легче 300 г",
+    "uz": "300 g dan yengil robot bilan jangda g'alaba qozoning",
+    "en": "Win a fight with a robot lighter than 300 g"
+  },
+  {
+    "src": "Чистая победа",
+    "ru": "Чистая победа",
+    "uz": "Toza g'alaba",
+    "en": "Clean win"
+  },
+  {
+    "src": "Выиграйте, не отдав сопернику ни очка (минимум 2 раунда)",
+    "ru": "Выиграйте, не отдав сопернику ни очка (минимум 2 раунда)",
+    "uz": "Raqibga bitta ham ochko bermay g'alaba qozoning (kamida 2 raund)",
+    "en": "Win without giving the opponent a single point (at least 2 rounds)"
+  },
+  {
+    "src": "Маленький герой",
+    "ru": "Маленький герой",
+    "uz": "Kichik qahramon",
+    "en": "Little hero"
+  },
+  {
+    "src": "Победите робота, у которого сила толчка больше вашей",
+    "ru": "Победите робота, у которого сила толчка больше вашей",
+    "uz": "Itarish kuchi siznikidan katta bo'lgan robotni yenging",
+    "en": "Beat a robot whose pushing force is greater than yours"
+  },
+  {
+    "src": "Опытный",
+    "ru": "Опытный",
+    "uz": "Tajribali",
+    "en": "Veteran"
+  },
+  {
+    "src": "Проведите 5 боёв на арене",
+    "ru": "Проведите 5 боёв на арене",
+    "uz": "Arenada 5 ta jang o'tkazing",
+    "en": "Fight 5 battles in the arena"
+  },
+  {
+    "src": "Атака (прямая)",
+    "ru": "Атака (прямая)",
+    "uz": "Hujum (to'g'ridan)",
+    "en": "Attack (straight)"
+  },
+  {
+    "src": "Как только робот обнаруживает соперника, он атакует по прямой на полной скорости. Если цель не найдена, он поворачивается на месте и продолжает поиск.",
+    "ru": "Как только робот обнаруживает соперника, он атакует по прямой на полной скорости. Если цель не найдена, он поворачивается на месте и продолжает поиск.",
+    "uz": "Robot raqibni aniqlashi bilanoq to'liq tezlikda to'g'riga hujum qiladi. Nishon topilmasa, joyida burilib, qidirishni davom ettiradi.",
+    "en": "As soon as the robot detects the opponent, it attacks in a straight line at full speed. If no target is found, it turns on the spot and keeps searching."
+  },
+  {
+    "src": "Обход с атакой сбоку",
+    "ru": "Обход с атакой сбоку",
+    "uz": "Aylanib o'tib, yon tomondan hujum",
+    "en": "Flank and side attack"
+  },
+  {
+    "src": "В начале матча робот смещается в сторону, затем разворачивается и атакует соперника сбоку.",
+    "ru": "В начале матча робот смещается в сторону, затем разворачивается и атакует соперника сбоку.",
+    "uz": "Match boshida robot yon tomonga siljiydi, so'ng burilib, raqibga yon tomondan hujum qiladi.",
+    "en": "At the start of the match the robot moves to the side, then turns and attacks the opponent from the flank."
+  },
+  {
+    "src": "Атака с рампы",
+    "ru": "Атака с рампы",
+    "uz": "Rampadan hujum",
+    "en": "Ramp attack"
+  },
+  {
+    "src": "Едет к ближайшей рампе, въезжает на неё на полной скорости и обрушивается на соперника сверху. Работает только в арене боя роботов.",
+    "ru": "Едет к ближайшей рампе, въезжает на неё на полной скорости и обрушивается на соперника сверху. Работает только на арене боя роботов.",
+    "uz": "Eng yaqin rampaga boradi, unga to'liq tezlikda chiqadi va raqibning ustiga tepadan tushadi. Faqat robotlar jangi arenasida ishlaydi.",
+    "en": "Drives to the nearest ramp, goes up it at full speed and crashes down on the opponent from above. Works only in the robot battle arena."
+  },
+  {
+    "src": "Круг у колонны",
+    "ru": "Круг у колонны",
+    "uz": "Ustun atrofida aylanish",
+    "en": "Circling the pillar"
+  },
+  {
+    "src": "Кружит вокруг колонны, прячась от обзора, и атакует, когда соперник подходит ближе 40 см.",
+    "ru": "Кружит вокруг колонны, прячась от обзора, и атакует, когда соперник подходит ближе 40 см.",
+    "uz": "Ustun atrofida aylanib, ko'zdan yashirinadi va raqib 40 sm dan yaqin kelganda hujum qiladi.",
+    "en": "Circles a pillar, staying out of sight, and attacks when the opponent comes closer than 40 cm."
+  },
+  {
+    "src": "Загнать в огонь",
+    "ru": "Загнать в огонь",
+    "uz": "Olovga haydash",
+    "en": "Drive into the fire"
+  },
+  {
+    "src": "Заходит за спину так, чтобы соперник оказался между роботом и огненной форсункой, и толкает его в огонь.",
+    "ru": "Заходит за спину так, чтобы соперник оказался между роботом и огненной форсункой, и толкает его в огонь.",
+    "uz": "Raqib robot bilan olov purkagich orasida qoladigan qilib orqasiga o'tadi va uni olovga itaradi.",
+    "en": "Gets behind the opponent so that it ends up between the robot and a flame jet, then pushes it into the fire."
+  },
+  {
+    "src": "Подбрасыватель: удар и отход",
+    "ru": "Подбрасыватель: удар и отход",
+    "uz": "Uloqtirgich: zarba va chekinish",
+    "en": "Flipper: hit and retreat"
+  },
+  {
+    "src": "Заходит на соперника, бьёт подбрасывателем и сразу отъезжает назад, чтобы не попасть под ответный удар, затем заходит снова.",
+    "ru": "Заходит на соперника, бьёт подбрасывателем и сразу отъезжает назад, чтобы не попасть под ответный удар, затем заходит снова.",
+    "uz": "Raqibga yaqinlashadi, uloqtirgich bilan uradi va javob zarbasiga uchramaslik uchun darhol orqaga chekinadi, so'ng yana yaqinlashadi.",
+    "en": "Closes in on the opponent, hits it with the flipper and immediately backs away to avoid the counter-hit, then comes in again."
+  },
+  {
+    "src": "Радар на месте",
+    "ru": "Радар на месте",
+    "uz": "Joyida radar",
+    "en": "Radar on the spot"
+  },
+  {
+    "src": "Вращается на месте и ищет соперника. Заметив — сразу атакует. Подходит для роботов с узким датчиком.",
+    "ru": "Вращается на месте и ищет соперника. Заметив — сразу атакует. Подходит для роботов с узким датчиком.",
+    "uz": "Joyida aylanib, raqibni qidiradi. Ko'rishi bilanoq hujum qiladi. Tor burchakli sensorga ega robotlar uchun mos.",
+    "en": "Spins on the spot looking for the opponent. Attacks as soon as it spots it. Good for robots with a narrow-beam sensor."
+  },
+  {
+    "src": "Зигзаг",
+    "ru": "Зигзаг",
+    "uz": "Zigzag",
+    "en": "Zigzag"
+  },
+  {
+    "src": "Едет по змейке, расширяя зону поиска, а при обнаружении соперника бросается вперёд.",
+    "ru": "Едет по змейке, расширяя зону поиска, а при обнаружении соперника бросается вперёд.",
+    "uz": "Ilon izi bo'lib yurib, qidiruv hududini kengaytiradi, raqibni aniqlaganda esa oldinga tashlanadi.",
+    "en": "Weaves from side to side to widen the search area, and charges forward when it detects the opponent."
+  },
+  {
+    "src": "Патруль по кругу",
+    "ru": "Патруль по кругу",
+    "uz": "Aylana bo'ylab patrul",
+    "en": "Circle patrol"
+  },
+  {
+    "src": "Объезжает центр ринга по дуге, держась подальше от края, и атакует в момент обнаружения.",
+    "ru": "Объезжает центр ринга по дуге, держась подальше от края, и атакует в момент обнаружения.",
+    "uz": "Chetdan uzoqroq yurib, ring markazini yoy bo'ylab aylanib o'tadi va raqibni aniqlagan zahoti hujum qiladi.",
+    "en": "Circles the center of the ring in an arc, keeping away from the edge, and attacks the moment it detects the opponent."
+  },
+  {
+    "src": "Охотник",
+    "ru": "Охотник",
+    "uz": "Ovchi",
+    "en": "Hunter"
+  },
+  {
+    "src": "Запоминает, с какой стороны видел соперника в последний раз, и разворачивается туда.",
+    "ru": "Запоминает, с какой стороны видел соперника в последний раз, и разворачивается туда.",
+    "uz": "Raqibni oxirgi marta qaysi tomonda ko'rganini eslab qoladi va o'sha tomonga buriladi.",
+    "en": "Remembers which side it last saw the opponent on and turns that way."
+  },
+  {
+    "src": "Засада",
+    "ru": "Засада",
+    "uz": "Pistirma",
+    "en": "Ambush"
+  },
+  {
+    "src": "Стоит почти неподвижно и медленно поворачивается, атакуя только если соперник подошёл близко.",
+    "ru": "Стоит почти неподвижно и медленно поворачивается, атакуя только если соперник подошёл близко.",
+    "uz": "Deyarli qimirlamay turadi va sekin buriladi, faqat raqib yaqin kelgandagina hujum qiladi.",
+    "en": "Stands almost still and turns slowly, attacking only when the opponent comes close."
+  },
+  {
+    "src": "Рывок на старте",
+    "ru": "Рывок на старте",
+    "uz": "Startda otilish",
+    "en": "Starting dash"
+  },
+  {
+    "src": "В первые секунды мчится вперёд на полной скорости, затем переходит к обычной атаке.",
+    "ru": "В первые секунды мчится вперёд на полной скорости, затем переходит к обычной атаке.",
+    "uz": "Dastlabki soniyalarda to'liq tezlikda oldinga otiladi, so'ng oddiy hujumga o'tadi.",
+    "en": "Races forward at full speed for the first seconds, then switches to a normal attack."
+  },
+  {
+    "src": "Ожидание и контратака",
+    "ru": "Ожидание и контратака",
+    "uz": "Kutish va qarshi hujum",
+    "en": "Wait and counterattack"
+  },
+  {
+    "src": "Остаётся в центре и поворачивается к сопернику. Если тот быстро приближается, робот уклоняется и атакует сбоку.",
+    "ru": "Остаётся в центре и поворачивается к сопернику. Если тот быстро приближается, робот уклоняется и атакует сбоку.",
+    "uz": "Markazda qolib, raqib tomonga burilib turadi. Raqib tez yaqinlashsa, robot chap beradi va yon tomondan hujum qiladi.",
+    "en": "Stays in the center and turns to face the opponent. If the opponent approaches quickly, the robot dodges and attacks from the side."
+  },
+  {
+    "src": "Робот",
+    "ru": "Робот",
+    "uz": "Robot",
+    "en": "Robot"
+  },
+  {
+    "src": "robot",
+    "ru": "робот",
+    "uz": "robot",
+    "en": "robot"
+  },
+  {
+    "src": "объект",
+    "ru": "объект",
+    "uz": "obyekt",
+    "en": "object"
+  },
+  {
+    "src": "devor",
+    "ru": "стена",
+    "uz": "devor",
+    "en": "wall"
+  },
+  {
+    "src": "shovqin",
+    "ru": "помехи",
+    "uz": "shovqin",
+    "en": "noise"
+  },
+  {
+    "src": "Барабан!",
+    "ru": "Барабан!",
+    "uz": "Baraban!",
+    "en": "Drum!"
+  },
+  {
+    "src": "Диск!",
+    "ru": "Диск!",
+    "uz": "Disk!",
+    "en": "Disc!"
+  },
+  {
+    "src": "Вилы!",
+    "ru": "Вилы!",
+    "uz": "Panshaxa!",
+    "en": "Forks!"
+  },
+  {
+    "src": "Огонь!",
+    "ru": "Огонь!",
+    "uz": "Olov!",
+    "en": "Fire!"
+  },
+  {
+    "src": "Спиннер!",
+    "ru": "Спиннер!",
+    "uz": "Spinner!",
+    "en": "Spinner!"
+  },
+  {
+    "src": "Разряд!",
+    "ru": "Разряд!",
+    "uz": "Tok zarbasi!",
+    "en": "Shock!"
+  },
+  {
+    "src": "Укол!",
+    "ru": "Укол!",
+    "uz": "Sanchish!",
+    "en": "Spike!"
+  },
+  {
+    "src": "Подброс!",
+    "ru": "Подброс!",
+    "uz": "Uloqtirish!",
+    "en": "Flip!"
+  },
+  {
+    "src": "Удар молотом!",
+    "ru": "Удар молотом!",
+    "uz": "Bolg'a zarbasi!",
+    "en": "Hammer hit!"
+  },
+  {
+    "src": "Объезд колонны",
+    "ru": "Объезд колонны",
+    "uz": "Ustunni aylanib o'tish",
+    "en": "Going around the pillar"
+  },
+  {
+    "src": "Обход колонны к цели",
+    "ru": "Обход колонны к цели",
+    "uz": "Ustunni aylanib, nishonga",
+    "en": "Rounding the pillar to the target"
+  },
+  {
+    "src": "Линия! Назад",
+    "ru": "Линия! Назад",
+    "uz": "Chiziq! Orqaga",
+    "en": "Line! Back up"
+  },
+  {
+    "src": "Атака!",
+    "ru": "Атака!",
+    "uz": "Hujum!",
+    "en": "Attack!"
+  },
+  {
+    "src": "Прыжок!",
+    "ru": "Прыжок!",
+    "uz": "Sakrash!",
+    "en": "Jump!"
+  },
+  {
+    "src": "К рампе",
+    "ru": "К рампе",
+    "uz": "Rampaga",
+    "en": "To the ramp"
+  },
+  {
+    "src": "Заход за спину",
+    "ru": "Заход за спину",
+    "uz": "Orqasiga o'tish",
+    "en": "Getting behind"
+  },
+  {
+    "src": "Толкаю к огню",
+    "ru": "Толкаю к огню",
+    "uz": "Olovga itaryapman",
+    "en": "Pushing toward the fire"
+  },
+  {
+    "src": "Отход",
+    "ru": "Отход",
+    "uz": "Chekinish",
+    "en": "Backing off"
+  },
+  {
+    "src": "Заход на подброс",
+    "ru": "Заход на подброс",
+    "uz": "Uloqtirishga yaqinlashish",
+    "en": "Lining up a flip"
+  },
+  {
+    "src": "Поиск",
+    "ru": "Поиск",
+    "uz": "Qidiruv",
+    "en": "Searching"
+  },
+  {
+    "src": "Патруль вдоль ринга",
+    "ru": "Патруль вдоль ринга",
+    "uz": "Ring bo'ylab patrul",
+    "en": "Patrolling the ring"
+  },
+  {
+    "src": "Поиск по следу",
+    "ru": "Поиск по следу",
+    "uz": "Iz bo'yicha qidiruv",
+    "en": "Tracking"
+  },
+  {
+    "src": "Рывок!",
+    "ru": "Рывок!",
+    "uz": "Otilish!",
+    "en": "Dash!"
+  },
+  {
+    "src": "Атака! (to'g'ri)",
+    "ru": "Атака! (по прямой)",
+    "uz": "Hujum! (to'g'riga)",
+    "en": "Attack! (straight)"
+  },
+  {
+    "src": "Обход",
+    "ru": "Обход",
+    "uz": "Aylanib o'tish",
+    "en": "Flanking"
+  },
+  {
+    "src": "Выход к краю",
+    "ru": "Уход в сторону",
+    "uz": "Chetga chiqish",
+    "en": "Sidestep"
+  },
+  {
+    "src": "Контратака!",
+    "ru": "Контратака!",
+    "uz": "Qarshi hujum!",
+    "en": "Counterattack!"
+  },
+  {
+    "src": "К центру",
+    "ru": "К центру",
+    "uz": "Markazga",
+    "en": "To the center"
+  },
+  {
+    "src": "Ожидание",
+    "ru": "Ожидание",
+    "uz": "Kutish",
+    "en": "Waiting"
+  },
+  {
+    "src": "Ожидание (qidirish)",
+    "ru": "Ожидание (поиск)",
+    "uz": "Kutish (qidirish)",
+    "en": "Waiting (searching)"
+  },
+  {
+    "src": "Паралич (ЭМИ)",
+    "ru": "Паралич (ЭМИ)",
+    "uz": "Falaj (EMI)",
+    "en": "Stunned (EMP)"
+  },
+  {
+    "src": "Последний шанс!",
+    "ru": "Последний шанс!",
+    "uz": "So'nggi imkoniyat!",
+    "en": "Last chance!"
+  },
+  {
+    "src": "Обе команды выбыли",
+    "ru": "Обе команды выбыли",
+    "uz": "Ikkala jamoa ham safdan chiqdi",
+    "en": "Both teams are out"
+  },
+  {
+    "src": "Команда соперника выбыла из боя",
+    "ru": "Команда соперника выбыла из боя",
+    "uz": "Raqib jamoa jangdan chiqdi",
+    "en": "The opposing team is out of the fight"
+  },
+  {
+    "src": "Время вышло — ничья",
+    "ru": "Время вышло — ничья",
+    "uz": "Vaqt tugadi — durang",
+    "en": "Time is up — draw"
+  },
+  {
+    "src": "Решение судей: у победителя больше прочности",
+    "ru": "Решение судей: у победителя больше прочности",
+    "uz": "Hakamlar qarori: g'olibning mustahkamligi ko'proq",
+    "en": "Judges' decision: the winner has more durability left"
+  },
+  {
+    "src": "{0} выведен из строя",
+    "ru": "{0} выведен из строя",
+    "uz": "{0} ishdan chiqarildi",
+    "en": "{0} was knocked out"
+  },
+  {
+    "src": "{0} вылетел с ринга",
+    "ru": "{0} вылетел с ринга",
+    "uz": "{0} ringdan chiqib ketdi",
+    "en": "{0} went out of the ring"
+  },
+  {
+    "src": "Оба вылетели",
+    "ru": "Оба вылетели",
+    "uz": "Ikkalasi ham ringdan chiqib ketdi",
+    "en": "Both went out of the ring"
+  },
+  {
+    "src": "Соперник покинул ринг",
+    "ru": "Соперник покинул ринг",
+    "uz": "Raqib ringdan chiqdi",
+    "en": "The opponent left the ring"
+  },
+  {
+    "src": "Время: {0} s",
+    "ru": "Время: {0} с",
+    "uz": "Vaqt: {0} s",
+    "en": "Time: {0} s"
+  },
+  {
+    "src": "Турбо!",
+    "ru": "Турбо!",
+    "uz": "Turbo!",
+    "en": "Turbo!"
+  },
+  {
+    "src": "Железная лапа!",
+    "ru": "Железная лапа!",
+    "uz": "Po'lat oyoq!",
+    "en": "Iron Paw!"
+  },
+  {
+    "src": "Орлиный глаз!",
+    "ru": "Орлиный глаз!",
+    "uz": "Burgut ko'zi!",
+    "en": "Eagle Eye!"
+  },
+  {
+    "src": "Подъёмник!",
+    "ru": "Подъёмник!",
+    "uz": "Ko'targich!",
+    "en": "Lifter!"
+  },
+  {
+    "src": "Огнеупорный экран!",
+    "ru": "Огнеупорный экран!",
+    "uz": "O'tga chidamli qalqon!",
+    "en": "Fireproof Shield!"
+  },
+  {
+    "src": "Разгон для рампы!",
+    "ru": "Разгон для рампы!",
+    "uz": "Rampa uchun tezlanish!",
+    "en": "Ramp Boost!"
+  },
+  {
+    "src": "Экстренный ремонт!",
+    "ru": "Экстренный ремонт!",
+    "uz": "Shoshilinch ta'mir!",
+    "en": "Emergency Repair!"
+  },
+  {
+    "src": "Дымовая завеса!",
+    "ru": "Дымовая завеса!",
+    "uz": "Tutun pardasi!",
+    "en": "Smoke Screen!"
+  },
+  {
+    "src": "Разгон!",
+    "ru": "Разгон!",
+    "uz": "Overklok!",
+    "en": "Overclock!"
+  },
+  {
+    "src": "Помехи!",
+    "ru": "Помехи!",
+    "uz": "Xalaqit!",
+    "en": "Interference!"
+  },
+  {
+    "src": "Дрифт!",
+    "ru": "Дрифт!",
+    "uz": "Drift!",
+    "en": "Drift!"
+  },
+  {
+    "src": "Невидимка!",
+    "ru": "Невидимка!",
+    "uz": "Ko'rinmas!",
+    "en": "Stealth!"
+  },
+  {
+    "src": "ЭМИ-удар!",
+    "ru": "ЭМИ-удар!",
+    "uz": "EMI zarbasi!",
+    "en": "EMP Strike!"
+  },
+  {
+    "src": "Таран!",
+    "ru": "Таран!",
+    "uz": "Taran!",
+    "en": "Ram!"
+  },
+  {
+    "src": "Бронекорпус!",
+    "ru": "Бронекорпус!",
+    "uz": "Zirhli korpus!",
+    "en": "Armored Shell!"
+  },
+  {
+    "src": "Радар!",
+    "ru": "Радар!",
+    "uz": "Radar!",
+    "en": "Radar!"
+  },
+  {
+    "src": "Магнитный захват!",
+    "ru": "Магнитный захват!",
+    "uz": "Magnitli ushlash!",
+    "en": "Magnetic Grip!"
+  },
+  {
+    "src": "Масляное пятно!",
+    "ru": "Масляное пятно!",
+    "uz": "Moy dog'i!",
+    "en": "Oil Slick!"
+  },
+  {
+    "src": "Отскок!",
+    "ru": "Отскок!",
+    "uz": "Orqaga sakrash!",
+    "en": "Bounce Back!"
+  },
+  {
+    "src": "Глушилка!",
+    "ru": "Глушилка!",
+    "uz": "Signal bo'g'uvchi!",
+    "en": "Jammer!"
+  },
+  {
+    "src": "{0} — Ремонт работает только в бою роботов",
+    "ru": "{0} — Ремонт работает только в бою роботов",
+    "uz": "{0} — Ta'mir faqat robotlar jangida ishlaydi",
+    "en": "{0} — Repair works only in robot battle"
+  },
+  {
+    "src": "{0} — Не сработало: у соперника нет ультразвукового датчика",
+    "ru": "{0} — Не сработало: у соперника нет ультразвукового датчика",
+    "uz": "{0} — Ishlamadi: raqibda ultratovush sensori yo'q",
+    "en": "{0} — No effect: the opponent has no ultrasonic sensor"
+  },
+  {
+    "src": "{0} — Соперник находился слишком далеко",
+    "ru": "{0} — Соперник находился слишком далеко",
+    "uz": "{0} — Raqib juda uzoqda edi",
+    "en": "{0} — The opponent was too far away"
+  },
+  {
+    "src": "{0} — недостаточно места для прыжка — робот слишком близко к краю",
+    "ru": "{0} — недостаточно места для прыжка — робот слишком близко к краю",
+    "uz": "{0} — sakrash uchun joy yetarli emas — robot chetga juda yaqin",
+    "en": "{0} — not enough room to jump — the robot is too close to the edge"
+  },
+  {
+    "src": "{0} — соперник слишком далеко",
+    "ru": "{0} — соперник слишком далеко",
+    "uz": "{0} — raqib juda uzoqda",
+    "en": "{0} — the opponent is too far away"
+  },
+  {
+    "src": "{0} — не подействовало: у соперника нет ультразвукового датчика",
+    "ru": "{0} — не подействовало: у соперника нет ультразвукового датчика",
+    "uz": "{0} — ta'sir qilmadi: raqibda ultratovush sensori yo'q",
+    "en": "{0} — no effect: the opponent has no ultrasonic sensor"
+  },
+  {
+    "src": "{0} — соперник приподнят",
+    "ru": "{0} — соперник приподнят",
+    "uz": "{0} — raqib ko'tarildi",
+    "en": "{0} — opponent lifted"
+  }
+]

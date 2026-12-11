@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "SumoArena — sumo robotlarini o'rgan, yig' va bellash",
+    "description": "Sumo robotlari bo'yicha interaktiv darslar, 3D konstruktor, bloklar bilan dasturlash va virtual arena."
+  },
+  "nav": {
+    "skip": "Asosiy mazmunga o'tish",
+    "main": "Asosiy navigatsiya",
+    "academy": "Akademiya",
+    "garage": "Garaj",
+    "brain": "Miya",
+    "arena": "Arena",
+    "profile": "Profil",
+    "language": "Til",
+    "level": "{level}-daraja",
+    "lab": "Laboratoriya"
+  },
+  "common": {
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "rename": "Nomini o'zgartirish",
+    "duplicate": "Nusxalash",
+    "create": "Yaratish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "close": "Yopish",
+    "open": "Ochish",
+    "loading": "Yuklanmoqda…",
+    "copySuffix": "nusxa",
+    "confirmDelete": "Rostdan ham o'chirilsinmi?",
+    "version": "{v}-versiya",
+    "coins": "tanga",
+    "free": "Bepul"
+  },
+  "defaults": {
+    "robotName": "Birinchi robot",
+    "programName": "Birinchi dastur",
+    "newRobot": "Yangi robot",
+    "newProgram": "Yangi dastur"
+  },
+  "toasts": {
+    "xp": "+{amount} XP",
+    "coins": "+{amount} tanga",
+    "level": "Yangi daraja: {level}!",
+    "badge": "Yangi nishon: {name}",
+    "saved": "Saqlandi",
+    "bought": "Sotib olindi"
+  },
+  "classes": {
+    "MEGA": {
+      "name": "Mega",
+      "hint": "20×20 sm · 3 kg"
+    },
+    "MINI": {
+      "name": "Mini",
+      "hint": "10×10 sm · 500 g"
+    },
+    "MICRO": {
+      "name": "Micro",
+      "hint": "5×5×5 sm · 100 g"
+    },
+    "NANO": {
+      "name": "Nano",
+      "hint": "2,5×2,5×2,5 sm · 25 g"
+    }
+  },
+  "badges": {
+    "first_lesson": {
+      "name": "Birinchi qadam",
+      "text": "Birinchi darsni to'liq tugatdingiz"
+    },
+    "first_robot": {
+      "name": "Konstruktor",
+      "text": "Robotingizni o'zgartirib, saqladingiz"
+    },
+    "first_program": {
+      "name": "Dasturchi",
+      "text": "Birinchi dasturingizni saqladingiz"
+    },
+    "first_win": {
+      "name": "Birinchi g'alaba",
+      "text": "Arenada birinchi marta yutdingiz"
+    },
+    "beat_medium": {
+      "name": "Kurashchi",
+      "text": "O'rta darajali botni yengdingiz"
+    },
+    "beat_hard": {
+      "name": "Yokozuna",
+      "text": "Qiyin darajali botni yengdingiz"
+    },
+    "perfect_quiz": {
+      "name": "A'lochi",
+      "text": "Testda 5 tadan 5 ta to'g'ri javob"
+    },
+    "full_weight": {
+      "name": "To'liq vazn",
+      "text": "Robotingiz sinf chegarasining 97% idan og'ir va qoidalarga mos"
+    },
+    "collector": {
+      "name": "Kolleksioner",
+      "text": "5 ta detal sotib oldingiz"
+    },
+    "academy_beginner": {
+      "name": "Boshlang'ich kurs",
+      "text": "Boshlang'ich bosqichning barcha darslarini tugatdingiz"
+    }
+  },
+  "home": {
+    "eyebrow": "Robototexnika laboratoriyasi · Sumo robotics",
+    "title1": "Sumo robotini",
+    "title2": "ichidan o'rgan.",
+    "subtitle": "Sumo robotlarining tuzilishi, sensorlari va ringdagi taktikasini o'rganing. 3D modellarni tekshiring, tajribalar o'tkazing, o'z robotingizni yig'ing va virtual arenada sinang.",
+    "ctaLearn": "O'rganishni boshlash",
+    "ctaBuild": "Robot yig'ish",
+    "ctaFight": "Arenaga o'tish",
+    "stagesTitle": "Bosqichlar",
+    "heroRobot": "Mini sumo robot",
+    "heroAlt": "Dohyo ustida aylanib turgan mini sumo robotining 3D modeli",
+    "stages": {
+      "overview": {
+        "title": "Umumiy",
+        "text": "Robot bilan tanishuv"
+      },
+      "inside": {
+        "title": "Tuzilishi",
+        "text": "Ichki qismlar va og'irlik markazi"
+      },
+      "parts": {
+        "title": "Detallar",
+        "text": "Qismlarga ajratilgan ko'rinish"
+      },
+      "sensors": {
+        "title": "Sensor",
+        "text": "Ko'rish burchagi va masofa"
+      }
+    },
+    "stats": {
+      "sections": "mavzu bo'limi",
+      "lessons": "interaktiv dars va tajriba",
+      "parts": "konstruktor detali",
+      "sim": "fizika va arena"
+    },
+    "introTitle": "Birinchi sensordan o'z robotinggacha.",
+    "introText": "SumoArena — nazariya darhol amaliyot bilan bog'langan interaktiv o'quv muhiti. Bu yerda mexanika va elektronikani o'rganish, muhandislik qarorlarini tekshirish va natijani haqiqiy fizika asosidagi jangda ko'rish mumkin.",
+    "howTitle": "Beshta bo'lim",
+    "modules": {
+      "academy": {
+        "title": "Akademiya",
+        "text": "Qisqa nazariya, interaktiv tajriba, Arduino kodi, test va amaliy topshiriq."
+      },
+      "garage": {
+        "title": "Garaj",
+        "text": "Haqiqiy ko'rinishdagi detallardan robot yig'ing va hakam bahosini oling."
+      },
+      "brain": {
+        "title": "Miya",
+        "text": "Bloklarni ulab, robotga o'z algoritmingizni o'rgating."
+      },
+      "arena": {
+        "title": "Arena",
+        "text": "Haqiqiy fizika asosidagi 3D jang, replay va kameralar."
+      },
+      "lab": {
+        "title": "Laboratoriya",
+        "text": "Sensorlar, robot turlari, strategiya va turnir tajribalari."
+      }
+    },
+    "labsTitle": "Laboratoriya mavzulari",
+    "labsText": "Har bir tajribada sozlamalarni o'zgartirasiz va natijani darhol ko'rasiz.",
+    "nLessons": "{n} ta tajriba",
+    "openSection": "Bo'limni ochish",
+    "wsEyebrow": "{n} ta detal",
+    "wsTitle": "Ustaxona: robotni o'z qo'lingiz bilan yig'ing",
+    "wsText": "Asos, motor, g'ildirak, akkumulyator, kontroller, drayver va sensorlarni tanlang. Robot ko'z oldingizda haqiqiy detallardan yig'iladi.",
+    "ws1": "Har bir detalning 3D modeli va xususiyatlari",
+    "ws2": "Hakam tekshiruvi: 100 balldan baho va xatolar ro'yxati",
+    "ws3": "Taktika, hujum masofasi va uslubni sozlash",
+    "ws4": "Ikkita maxsus qobiliyat — Arkada rejimi uchun",
+    "tacticsTitle": "{n} ta taktika",
+    "abilitiesTitle": "{n} ta maxsus qobiliyat",
+    "arenaTitle": "Arena: deterministik 3D fizika",
+    "arenaText": "Har bir jang soniyasiga 120 qadam bilan hisoblanadi. Bir xil robotlar va bir xil seed doim bir xil natija beradi — shuning uchun istalgan jangni qayta ko'rish mumkin.",
+    "classesTitle": "Robot-sumo sinflari",
+    "classesText": "Har bir sinfning o'lcham va og'irlik chegarasi bor. Konstruktorda Mini va Mega sinflari ochiq.",
+    "finalTitle": "Dohyoga chiqishga tayyormisiz?",
+    "finalText": "Birinchi darsdan boshlang yoki to'g'ridan-to'g'ri laboratoriyaga o'ting.",
+    "size": "O'lcham",
+    "mass": "Og'irlik",
+    "dohyo": "Ring",
+    "cm": "sm",
+    "kg": "kg",
+    "g": "g",
+    "footer": "SumoArena — o'quv loyihasi. Qoidalar va raqamlar musobaqaga qarab farq qilishi mumkin; har doim o'z musobaqangiz reglamentini tekshiring."
+  },
+  "lab": {
+    "subtitle": "{n} ta interaktiv tajriba: sozlamalarni o'zgartiring va natijani darhol ko'ring.",
+    "notFound": "Bunday tajriba topilmadi."
+  }
+}

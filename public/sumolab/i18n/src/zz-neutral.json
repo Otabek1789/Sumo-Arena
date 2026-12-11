@@ -1,0 +1,907 @@
+[
+ {
+  "src": "ARDUINO NANO",
+  "ru": "ARDUINO NANO",
+  "uz": "ARDUINO NANO",
+  "en": "ARDUINO NANO"
+ },
+ {
+  "src": "LiPo 2S",
+  "ru": "LiPo 2S",
+  "uz": "LiPo 2S",
+  "en": "LiPo 2S"
+ },
+ {
+  "src": "D3, D5, D6, D9–D11 PWM",
+  "ru": "D3, D5, D6, D9–D11 PWM",
+  "uz": "D3, D5, D6, D9–D11 PWM",
+  "en": "D3, D5, D6, D9–D11 PWM"
+ },
+ {
+  "src": "5V, 3.3V, GND, VIN",
+  "ru": "5V, 3.3V, GND, VIN",
+  "uz": "5V, 3.3V, GND, VIN",
+  "en": "5V, 3.3V, GND, VIN"
+ },
+ {
+  "src": "GPIO 0–39",
+  "ru": "GPIO 0–39",
+  "uz": "GPIO 0–39",
+  "en": "GPIO 0–39"
+ },
+ {
+  "src": "ADC, PWM, I2C, SPI",
+  "ru": "ADC, PWM, I2C, SPI",
+  "uz": "ADC, PWM, I2C, SPI",
+  "en": "ADC, PWM, I2C, SPI"
+ },
+ {
+  "src": "3V3, GND, VIN",
+  "ru": "3V3, GND, VIN",
+  "uz": "3V3, GND, VIN",
+  "en": "3V3, GND, VIN"
+ },
+ {
+  "src": "+12V, GND, +5V",
+  "ru": "+12V, GND, +5V",
+  "uz": "+12V, GND, +5V",
+  "en": "+12V, GND, +5V"
+ },
+ {
+  "src": "VCC, GND",
+  "ru": "VCC, GND",
+  "uz": "VCC, GND",
+  "en": "VCC, GND"
+ },
+ {
+  "src": "SCL, SDA (I2C)",
+  "ru": "SCL, SDA (I2C)",
+  "uz": "SCL, SDA (I2C)",
+  "en": "SCL, SDA (I2C)"
+ },
+ {
+  "src": "3 — GND",
+  "ru": "3 — GND",
+  "uz": "3 — GND",
+  "en": "3 — GND"
+ },
+ {
+  "src": "VCC — 5V",
+  "ru": "VCC — 5V",
+  "uz": "VCC — 5V",
+  "en": "VCC — 5V"
+ },
+ {
+  "src": "VIN, GND",
+  "ru": "VIN, GND",
+  "uz": "VIN, GND",
+  "en": "VIN, GND"
+ },
+ {
+  "src": "VSYNC, HREF, PCLK, XCLK",
+  "ru": "VSYNC, HREF, PCLK, XCLK",
+  "uz": "VSYNC, HREF, PCLK, XCLK",
+  "en": "VSYNC, HREF, PCLK, XCLK"
+ },
+ {
+  "src": "7.4V 450mAh 45C",
+  "ru": "7.4V 450mAh 45C",
+  "uz": "7.4V 450mAh 45C",
+  "en": "7.4V 450mAh 45C"
+ },
+ {
+  "src": "5V, GND",
+  "ru": "5V, GND",
+  "uz": "5V, GND",
+  "en": "5V, GND"
+ },
+ {
+  "src": "EN, STATE",
+  "ru": "EN, STATE",
+  "uz": "EN, STATE",
+  "en": "EN, STATE"
+ },
+ {
+  "src": "VCC, GND, RAW",
+  "ru": "VCC, GND, RAW",
+  "uz": "VCC, GND, RAW",
+  "en": "VCC, GND, RAW"
+ },
+ {
+  "src": "PRO MINI",
+  "ru": "PRO MINI",
+  "uz": "PRO MINI",
+  "en": "PRO MINI"
+ },
+ {
+  "src": "PA0–PA15, PB0–PB15",
+  "ru": "PA0–PA15, PB0–PB15",
+  "uz": "PA0–PA15, PB0–PB15",
+  "en": "PA0–PA15, PB0–PB15"
+ },
+ {
+  "src": "PWM, I2C, SPI, UART",
+  "ru": "PWM, I2C, SPI, UART",
+  "uz": "PWM, I2C, SPI, UART",
+  "en": "PWM, I2C, SPI, UART"
+ },
+ {
+  "src": "AIN1, AIN2, BIN1, BIN2",
+  "ru": "AIN1, AIN2, BIN1, BIN2",
+  "uz": "AIN1, AIN2, BIN1, BIN2",
+  "en": "AIN1, AIN2, BIN1, BIN2"
+ },
+ {
+  "src": "AOUT1/2, BOUT1/2",
+  "ru": "AOUT1/2, BOUT1/2",
+  "uz": "AOUT1/2, BOUT1/2",
+  "en": "AOUT1/2, BOUT1/2"
+ },
+ {
+  "src": "VM, GND",
+  "ru": "VM, GND",
+  "uz": "VM, GND",
+  "en": "VM, GND"
+ },
+ {
+  "src": "5 V, SPI",
+  "ru": "5 V, SPI",
+  "uz": "5 V, SPI",
+  "en": "5 V, SPI"
+ },
+ {
+  "src": "CS, MOSI, MISO, SCK",
+  "ru": "CS, MOSI, MISO, SCK",
+  "uz": "CS, MOSI, MISO, SCK",
+  "en": "CS, MOSI, MISO, SCK"
+ },
+ {
+  "src": "SCL, SDA",
+  "ru": "SCL, SDA",
+  "uz": "SCL, SDA",
+  "en": "SCL, SDA"
+ },
+ {
+  "src": "VCC, GND, OUT",
+  "ru": "VCC, GND, OUT",
+  "uz": "VCC, GND, OUT",
+  "en": "VCC, GND, OUT"
+ },
+ {
+  "src": "COM, NO, NC",
+  "ru": "COM, NO, NC",
+  "uz": "COM, NO, NC",
+  "en": "COM, NO, NC"
+ },
+ {
+  "src": "S0–S3, OUT, OE",
+  "ru": "S0–S3, OUT, OE",
+  "uz": "S0–S3, OUT, OE",
+  "en": "S0–S3, OUT, OE"
+ },
+ {
+  "src": "VCC, DATA, GND",
+  "ru": "VCC, DATA, GND",
+  "uz": "VCC, DATA, GND",
+  "en": "VCC, DATA, GND"
+ },
+ {
+  "src": "XT30 (+/−)",
+  "ru": "XT30 (+/−)",
+  "uz": "XT30 (+/−)",
+  "en": "XT30 (+/−)"
+ },
+ {
+  "src": "IN+, IN−",
+  "ru": "IN+, IN−",
+  "uz": "IN+, IN−",
+  "en": "IN+, IN−"
+ },
+ {
+  "src": "OUT+, OUT−",
+  "ru": "OUT+, OUT−",
+  "uz": "OUT+, OUT−",
+  "en": "OUT+, OUT−"
+ },
+ {
+  "src": "DIN, CS, CLK",
+  "ru": "DIN, CS, CLK",
+  "uz": "DIN, CS, CLK",
+  "en": "DIN, CS, CLK"
+ },
+ {
+  "src": "SKILL ISSUE",
+  "ru": "SKILL ISSUE",
+  "uz": "SKILL ISSUE",
+  "en": "SKILL ISSUE"
+ },
+ {
+  "src": "+1000 AURA",
+  "ru": "+1000 AURA",
+  "uz": "+1000 AURA",
+  "en": "+1000 AURA"
+ },
+ {
+  "src": "37 mm, 12–24 V",
+  "ru": "37 mm, 12–24 V",
+  "uz": "37 mm, 12–24 V",
+  "en": "37 mm, 12–24 V"
+ },
+ {
+  "src": "≈ 1–3 Vt",
+  "ru": "≈ 1–3 Vt",
+  "uz": "≈ 1–3 Vt",
+  "en": "≈ 1–3 Vt"
+ },
+ {
+  "src": "≈ 30–100 Vt",
+  "ru": "≈ 30–100 Vt",
+  "uz": "≈ 30–100 Vt",
+  "en": "≈ 30–100 Vt"
+ },
+ {
+  "src": "2S 300 mAh",
+  "ru": "2S 300 mAh",
+  "uz": "2S 300 mAh",
+  "en": "2S 300 mAh"
+ },
+ {
+  "src": "3S–4S 1500+ mAh",
+  "ru": "3S–4S 1500+ mAh",
+  "uz": "3S–4S 1500+ mAh",
+  "en": "3S–4S 1500+ mAh"
+ },
+ {
+  "src": "3 kg",
+  "ru": "3 kg",
+  "uz": "3 kg",
+  "en": "3 kg"
+ },
+ {
+  "src": "≈ 60 ms",
+  "ru": "≈ 60 ms",
+  "uz": "≈ 60 ms",
+  "en": "≈ 60 ms"
+ },
+ {
+  "src": "≈ 40 ms",
+  "ru": "≈ 40 ms",
+  "uz": "≈ 40 ms",
+  "en": "≈ 40 ms"
+ },
+ {
+  "src": "≈ 20–33 ms",
+  "ru": "≈ 20–33 ms",
+  "uz": "≈ 20–33 ms",
+  "en": "≈ 20–33 ms"
+ },
+ {
+  "src": "I2C (SDA, SCL)",
+  "ru": "I2C (SDA, SCL)",
+  "uz": "I2C (SDA, SCL)",
+  "en": "I2C (SDA, SCL)"
+ },
+ {
+  "src": "TCRT5000",
+  "ru": "TCRT5000",
+  "uz": "TCRT5000",
+  "en": "TCRT5000"
+ },
+ {
+  "src": "LM393",
+  "ru": "LM393",
+  "uz": "LM393",
+  "en": "LM393"
+ },
+ {
+  "src": "ATMEGA328P",
+  "ru": "ATMEGA328P",
+  "uz": "ATMEGA328P",
+  "en": "ATMEGA328P"
+ },
+ {
+  "src": "TB6612FNG",
+  "ru": "TB6612FNG",
+  "uz": "TB6612FNG",
+  "en": "TB6612FNG"
+ },
+ {
+  "src": "TB6612",
+  "ru": "TB6612",
+  "uz": "TB6612",
+  "en": "TB6612"
+ },
+ {
+  "src": "470µF 16V",
+  "ru": "470µF 16V",
+  "uz": "470µF 16V",
+  "en": "470µF 16V"
+ },
+ {
+  "src": "HC-SR04",
+  "ru": "HC-SR04",
+  "uz": "HC-SR04",
+  "en": "HC-SR04"
+ },
+ {
+  "src": "{0} g",
+  "ru": "{0} g",
+  "uz": "{0} g",
+  "en": "{0} g",
+  "num": 1
+ },
+ {
+  "src": "2WD",
+  "ru": "2WD",
+  "uz": "2WD",
+  "en": "2WD"
+ },
+ {
+  "src": "4WD",
+  "ru": "4WD",
+  "uz": "4WD",
+  "en": "4WD"
+ },
+ {
+  "src": "{0} kg·sm",
+  "ru": "{0} kg·sm",
+  "uz": "{0} kg·sm",
+  "en": "{0} kg·sm",
+  "num": 1
+ },
+ {
+  "src": "{0}% F",
+  "ru": "{0}% F",
+  "uz": "{0}% F",
+  "en": "{0}% F"
+ },
+ {
+  "src": "{0} {1} g",
+  "ru": "{0} {1} g",
+  "uz": "{0} {1} g",
+  "en": "{0} {1} g"
+ },
+ {
+  "src": "N20, {0} V",
+  "ru": "N20, {0} V",
+  "uz": "N20, {0} V",
+  "en": "N20, {0} V"
+ },
+ {
+  "src": "{0}–{1} A",
+  "ru": "{0}–{1} A",
+  "uz": "{0}–{1} A",
+  "en": "{0}–{1} A"
+ },
+ {
+  "src": "{0} °/s",
+  "ru": "{0} °/s",
+  "uz": "{0} °/s",
+  "en": "{0} °/s"
+ },
+ {
+  "src": "{0} sm",
+  "ru": "{0} sm",
+  "uz": "{0} sm",
+  "en": "{0} sm",
+  "num": 1
+ },
+ {
+  "src": "{0} °C",
+  "ru": "{0} °C",
+  "uz": "{0} °C",
+  "en": "{0} °C",
+  "num": 1
+ },
+ {
+  "src": "{0} m/s",
+  "ru": "{0} m/s",
+  "uz": "{0} m/s",
+  "en": "{0} m/s"
+ },
+ {
+  "src": "{0} {1} µs",
+  "ru": "{0} {1} µs",
+  "uz": "{0} {1} µs",
+  "en": "{0} {1} µs"
+ },
+ {
+  "src": "-{0} sm (-{1}%)",
+  "ru": "-{0} sm (-{1}%)",
+  "uz": "-{0} sm (-{1}%)",
+  "en": "-{0} sm (-{1}%)"
+ },
+ {
+  "src": "// m/s",
+  "ru": "// m/s",
+  "uz": "// m/s",
+  "en": "// m/s"
+ },
+ {
+  "src": "-{0}°C",
+  "ru": "-{0}°C",
+  "uz": "-{0}°C",
+  "en": "-{0}°C"
+ },
+ {
+  "src": "{0}°C",
+  "ru": "{0}°C",
+  "uz": "{0}°C",
+  "en": "{0}°C",
+  "num": 1
+ },
+ {
+  "src": "+0,0 sm (+0,0%)",
+  "ru": "+0,0 sm (+0,0%)",
+  "uz": "+0,0 sm (+0,0%)",
+  "en": "+0,0 sm (+0,0%)"
+ },
+ {
+  "src": "A",
+  "ru": "A",
+  "uz": "A",
+  "en": "A"
+ },
+ {
+  "src": "B",
+  "ru": "B",
+  "uz": "B",
+  "en": "B"
+ },
+ {
+  "src": "VL53L0X",
+  "ru": "VL53L0X",
+  "uz": "VL53L0X",
+  "en": "VL53L0X"
+ },
+ {
+  "src": "L298N",
+  "ru": "L298N",
+  "uz": "L298N",
+  "en": "L298N"
+ },
+ {
+  "src": "78M05",
+  "ru": "78M05",
+  "uz": "78M05",
+  "en": "78M05"
+ },
+ {
+  "src": "ESP32-WROOM-{0}",
+  "ru": "ESP32-WROOM-{0}",
+  "uz": "ESP32-WROOM-{0}",
+  "en": "ESP32-WROOM-{0}"
+ },
+ {
+  "src": "CP2102",
+  "ru": "CP2102",
+  "uz": "CP2102",
+  "en": "CP2102"
+ },
+ {
+  "src": "GY-{0}",
+  "ru": "GY-{0}",
+  "uz": "GY-{0}",
+  "en": "GY-{0}"
+ },
+ {
+  "src": "MPU6050",
+  "ru": "MPU6050",
+  "uz": "MPU6050",
+  "en": "MPU6050"
+ },
+ {
+  "src": "STM32F103",
+  "ru": "STM32F103",
+  "uz": "STM32F103",
+  "en": "STM32F103"
+ },
+ {
+  "src": "STM32",
+  "ru": "STM32",
+  "uz": "STM32",
+  "en": "STM32"
+ },
+ {
+  "src": "DRV8833",
+  "ru": "DRV8833",
+  "uz": "DRV8833",
+  "en": "DRV8833"
+ },
+ {
+  "src": "SUMO",
+  "ru": "SUMO",
+  "uz": "SUMO",
+  "en": "SUMO"
+ },
+ {
+  "src": "BRO",
+  "ru": "BRO",
+  "uz": "BRO",
+  "en": "BRO"
+ },
+ {
+  "src": "GG",
+  "ru": "GG",
+  "uz": "GG",
+  "en": "GG"
+ },
+ {
+  "src": "EZ",
+  "ru": "EZ",
+  "uz": "EZ",
+  "en": "EZ"
+ },
+ {
+  "src": "SIGMA",
+  "ru": "SIGMA",
+  "uz": "SIGMA",
+  "en": "SIGMA"
+ },
+ {
+  "src": "NPC",
+  "ru": "NPC",
+  "uz": "NPC",
+  "en": "NPC"
+ },
+ {
+  "src": "LAG…",
+  "ru": "LAG…",
+  "uz": "LAG…",
+  "en": "LAG…"
+ },
+ {
+  "src": "CHILL",
+  "ru": "CHILL",
+  "uz": "CHILL",
+  "en": "CHILL"
+ },
+ {
+  "src": "HA-HA",
+  "ru": "HA-HA",
+  "uz": "HA-HA",
+  "en": "HA-HA"
+ },
+ {
+  "src": "W",
+  "ru": "W",
+  "uz": "W",
+  "en": "W"
+ },
+ {
+  "src": "L",
+  "ru": "L",
+  "uz": "L",
+  "en": "L"
+ },
+ {
+  "src": "RIZZ",
+  "ru": "RIZZ",
+  "uz": "RIZZ",
+  "en": "RIZZ"
+ },
+ {
+  "src": "BRUH",
+  "ru": "BRUH",
+  "uz": "BRUH",
+  "en": "BRUH"
+ },
+ {
+  "src": "SUMO-LAB-{0}",
+  "ru": "SUMO-LAB-{0}",
+  "uz": "SUMO-LAB-{0}",
+  "en": "SUMO-LAB-{0}"
+ },
+ {
+  "src": "V1.0",
+  "ru": "V1.0",
+  "uz": "V1.0",
+  "en": "V1.0"
+ },
+ {
+  "src": "9V",
+  "ru": "9V",
+  "uz": "9V",
+  "en": "9V"
+ },
+ {
+  "src": "ALKALINE",
+  "ru": "ALKALINE",
+  "uz": "ALKALINE",
+  "en": "ALKALINE"
+ },
+ {
+  "src": "VS",
+  "ru": "VS",
+  "uz": "VS",
+  "en": "VS"
+ },
+ {
+  "src": "VL53L1X",
+  "ru": "VL53L1X",
+  "uz": "VL53L1X",
+  "en": "VL53L1X"
+ },
+ {
+  "src": "M3",
+  "ru": "M3",
+  "uz": "M3",
+  "en": "M3"
+ },
+ {
+  "src": "Arduino Nano",
+  "ru": "Arduino Nano",
+  "uz": "Arduino Nano",
+  "en": "Arduino Nano"
+ },
+ {
+  "src": "Arduino Pro Mini",
+  "ru": "Arduino Pro Mini",
+  "uz": "Arduino Pro Mini",
+  "en": "Arduino Pro Mini"
+ },
+ {
+  "src": "STM32 \"Blue Pill\"",
+  "ru": "STM32 \"Blue Pill\"",
+  "uz": "STM32 \"Blue Pill\"",
+  "en": "STM32 \"Blue Pill\""
+ },
+ {
+  "src": "Raspberry Pi",
+  "ru": "Raspberry Pi",
+  "uz": "Raspberry Pi",
+  "en": "Raspberry Pi"
+ },
+ {
+  "src": "MicroSD",
+  "ru": "MicroSD",
+  "uz": "MicroSD",
+  "en": "MicroSD"
+ },
+ {
+  "src": "67 (six-seven)",
+  "ru": "67 (six-seven)",
+  "uz": "67 (six-seven)",
+  "en": "67 (six-seven)"
+ },
+ {
+  "src": "void loop() {",
+  "ru": "void loop() {",
+  "uz": "void loop() {",
+  "en": "void loop() {"
+ },
+ {
+  "src": "int c = analogRead(CHIZIQ);",
+  "ru": "int c = analogRead(CHIZIQ);",
+  "uz": "int c = analogRead(CHIZIQ);",
+  "en": "int c = analogRead(CHIZIQ);"
+ },
+ {
+  "src": "orqagaQayt(); buril();",
+  "ru": "orqagaQayt(); buril();",
+  "uz": "orqagaQayt(); buril();",
+  "en": "orqagaQayt(); buril();"
+ },
+ {
+  "src": "int d = masofa();",
+  "ru": "int d = masofa();",
+  "uz": "int d = masofa();",
+  "en": "int d = masofa();"
+ },
+ {
+  "src": "else joyidaAylan();",
+  "ru": "else joyidaAylan();",
+  "uz": "else joyidaAylan();",
+  "en": "else joyidaAylan();"
+ },
+ {
+  "src": "else if (aylanishVaqti > 2000) oldingaBirOz();",
+  "ru": "else if (aylanishVaqti > 2000) oldingaBirOz();",
+  "uz": "else if (aylanishVaqti > 2000) oldingaBirOz();",
+  "en": "else if (aylanishVaqti > 2000) oldingaBirOz();"
+ },
+ {
+  "src": "else qidir();",
+  "ru": "else qidir();",
+  "uz": "else qidir();",
+  "en": "else qidir();"
+ },
+ {
+  "src": "long t = pulseIn(ECHO, HIGH); float d = t * 0.034 / 2;",
+  "ru": "long t = pulseIn(ECHO, HIGH); float d = t * 0.034 / 2;",
+  "uz": "long t = pulseIn(ECHO, HIGH); float d = t * 0.034 / 2;",
+  "en": "long t = pulseIn(ECHO, HIGH); float d = t * 0.034 / 2;"
+ },
+ {
+  "src": "float v = 331.3 + 0.606 * temp;",
+  "ru": "float v = 331.3 + 0.606 * temp;",
+  "uz": "float v = 331.3 + 0.606 * temp;",
+  "en": "float v = 331.3 + 0.606 * temp;"
+ },
+ {
+  "src": "float d = t * (v / 10000.0) / 2;",
+  "ru": "float d = t * (v / 10000.0) / 2;",
+  "uz": "float d = t * (v / 10000.0) / 2;",
+  "en": "float d = t * (v / 10000.0) / 2;"
+ },
+ {
+  "src": "float buf[5]; int i = 0; float olchov() { buf[i] = masofa(); i = (i + 1) % 5; float s[5]; memcpy(s, buf, sizeof s); sortla(s, 5); return s[2];",
+  "ru": "float buf[5]; int i = 0; float olchov() { buf[i] = masofa(); i = (i + 1) % 5; float s[5]; memcpy(s, buf, sizeof s); sortla(s, 5); return s[2];",
+  "uz": "float buf[5]; int i = 0; float olchov() { buf[i] = masofa(); i = (i + 1) % 5; float s[5]; memcpy(s, buf, sizeof s); sortla(s, 5); return s[2];",
+  "en": "float buf[5]; int i = 0; float olchov() { buf[i] = masofa(); i = (i + 1) % 5; float s[5]; memcpy(s, buf, sizeof s); sortla(s, 5); return s[2];"
+ },
+ {
+  "src": "Sharp GP2Y0A21",
+  "ru": "Sharp GP2Y0A21",
+  "uz": "Sharp GP2Y0A21",
+  "en": "Sharp GP2Y0A21"
+ },
+ {
+  "src": "<svg width=\"",
+  "ru": "<svg width=\"",
+  "uz": "<svg width=\"",
+  "en": "<svg width=\""
+ },
+ {
+  "src": "\" height=\"",
+  "ru": "\" height=\"",
+  "uz": "\" height=\"",
+  "en": "\" height=\""
+ },
+ {
+  "src": "\" viewBox=\"0 0 16 16\"><path d=\"",
+  "ru": "\" viewBox=\"0 0 16 16\"><path d=\"",
+  "uz": "\" viewBox=\"0 0 16 16\"><path d=\"",
+  "en": "\" viewBox=\"0 0 16 16\"><path d=\""
+ },
+ {
+  "src": "\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "ru": "\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "uz": "\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "en": "\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+ },
+ {
+  "src": "sm danger",
+  "ru": "sm danger",
+  "uz": "sm danger",
+  "en": "sm danger"
+ },
+ {
+  "src": "{0}: Arduino Nano",
+  "ru": "{0}: Arduino Nano",
+  "uz": "{0}: Arduino Nano",
+  "en": "{0}: Arduino Nano"
+ },
+ {
+  "src": "Sharp GP2Y",
+  "ru": "Sharp GP2Y",
+  "uz": "Sharp GP2Y",
+  "en": "Sharp GP2Y"
+ },
+ {
+  "src": "Manrope, Segoe UI, sans-serif",
+  "ru": "Manrope, Segoe UI, sans-serif",
+  "uz": "Manrope, Segoe UI, sans-serif",
+  "en": "Manrope, Segoe UI, sans-serif"
+ },
+ {
+  "src": "ATmega328P · 16 MHz",
+  "ru": "ATmega328P · 16 MHz",
+  "uz": "ATmega328P · 16 MHz",
+  "en": "ATmega328P · 16 MHz"
+ },
+ {
+  "src": "Wi-Fi · BT",
+  "ru": "Wi-Fi · BT",
+  "uz": "Wi-Fi · BT",
+  "en": "Wi-Fi · BT"
+ },
+ {
+  "src": "long t = pulseIn(ECHO, HIGH);",
+  "ru": "long t = pulseIn(ECHO, HIGH);",
+  "uz": "long t = pulseIn(ECHO, HIGH);",
+  "en": "long t = pulseIn(ECHO, HIGH);"
+ },
+ {
+  "src": "float d = t * 0.034 / 2;",
+  "ru": "float d = t * 0.034 / 2;",
+  "uz": "float d = t * 0.034 / 2;",
+  "en": "float d = t * 0.034 / 2;"
+ },
+ {
+  "src": "float buf[5]; int i = 0;",
+  "ru": "float buf[5]; int i = 0;",
+  "uz": "float buf[5]; int i = 0;",
+  "en": "float buf[5]; int i = 0;"
+ },
+ {
+  "src": "float olchov() {",
+  "ru": "float olchov() {",
+  "uz": "float olchov() {",
+  "en": "float olchov() {"
+ },
+ {
+  "src": "buf[i] = masofa(); i = (i + 1) % 5;",
+  "ru": "buf[i] = masofa(); i = (i + 1) % 5;",
+  "uz": "buf[i] = masofa(); i = (i + 1) % 5;",
+  "en": "buf[i] = masofa(); i = (i + 1) % 5;"
+ },
+ {
+  "src": "float s[5]; memcpy(s, buf, sizeof s);",
+  "ru": "float s[5]; memcpy(s, buf, sizeof s);",
+  "uz": "float s[5]; memcpy(s, buf, sizeof s);",
+  "en": "float s[5]; memcpy(s, buf, sizeof s);"
+ },
+ {
+  "src": "sortla(s, 5);",
+  "ru": "sortla(s, 5);",
+  "uz": "sortla(s, 5);",
+  "en": "sortla(s, 5);"
+ },
+ {
+  "src": "return s[2];",
+  "ru": "return s[2];",
+  "uz": "return s[2];",
+  "en": "return s[2];"
+ },
+ {
+  "src": "orqagaQayt();",
+  "ru": "orqagaQayt();",
+  "uz": "orqagaQayt();",
+  "en": "orqagaQayt();"
+ },
+ {
+  "src": "oldingaYur(70);",
+  "ru": "oldingaYur(70);",
+  "uz": "oldingaYur(70);",
+  "en": "oldingaYur(70);"
+ },
+ {
+  "src": "SUMOARENA ★ ROBOT-SUMO ★ 3D DOHYO ★",
+  "ru": "SUMOARENA ★ ROBOT-SUMO ★ 3D DOHYO ★",
+  "uz": "SUMOARENA ★ ROBOT-SUMO ★ 3D DOHYO ★",
+  "en": "SUMOARENA ★ ROBOT-SUMO ★ 3D DOHYO ★"
+ },
+ {
+  "src": "SUMOARENA",
+  "ru": "SUMOARENA",
+  "uz": "SUMOARENA",
+  "en": "SUMOARENA"
+ },
+ {
+  "src": "TCS3200",
+  "ru": "TCS3200",
+  "uz": "TCS3200",
+  "en": "TCS3200"
+ },
+ {
+  "src": "3–5 V",
+  "ru": "3–5 V",
+  "uz": "3–5 V",
+  "en": "3–5 V"
+ },
+ {
+  "src": "JetBrains Mono, monospace",
+  "ru": "JetBrains Mono, monospace",
+  "uz": "JetBrains Mono, monospace",
+  "en": "JetBrains Mono, monospace"
+ },
+ {
+  "src": "BCM2711",
+  "ru": "BCM2711",
+  "uz": "BCM2711",
+  "en": "BCM2711"
+ },
+ {
+  "src": "HC-05",
+  "ru": "HC-05",
+  "uz": "HC-05",
+  "en": "HC-05"
+ },
+ {
+  "src": "BC417",
+  "ru": "BC417",
+  "uz": "BC417",
+  "en": "BC417"
+ }
+]

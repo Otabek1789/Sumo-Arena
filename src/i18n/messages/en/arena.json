@@ -1,0 +1,92 @@
+{
+  "title": "Arena",
+  "subtitle": "Choose your robot and program, pick an opponent and step onto the dohyo. The match is simulated using real physics.",
+  "you": "You",
+  "opponent": "Opponent",
+  "robot": "Robot",
+  "program": "Program",
+  "editRobot": "Edit robot",
+  "editProgram": "Edit program",
+  "invalidRobot": "This robot does not meet the class rules.",
+  "fixInGarage": "Fix in the Garage",
+  "ownOpponent": "My own robot",
+  "ownOpponentText": "Pit two of your robots or two of your programs against each other",
+  "start": "Start match",
+  "fastStart": "Quick start (wait 1.5 seconds instead of 5)",
+  "rulesTitle": "Match rules",
+  "rules": {
+    "r1": "After the start signal the robots wait 5 seconds, then begin to move.",
+    "r2": "The first robot to leave the ring (touch the floor) loses the round; its opponent earns 1 Yuko.",
+    "r3": "The first robot to score 2 Yuko wins the match. A match has at most 3 rounds of up to 3 minutes each.",
+    "r4": "If the robots do not move for 8 seconds, the round is restarted. If time runs out, the robot closer to the center of the dohyo wins the round (a simplification on this platform: in real competitions the judges decide)."
+  },
+  "stat": {
+    "mass": "Weight",
+    "speed": "Speed",
+    "push": "Push"
+  },
+  "bots": {
+    "easy": {
+      "name": "Easy bot",
+      "text": "Slow, one sensor and no blade"
+    },
+    "medium": {
+      "name": "Medium bot",
+      "text": "Two sensors, fast motors, a state machine"
+    },
+    "hard": {
+      "name": "Hard bot",
+      "text": "Full weight, silicone tires, attacks from the side"
+    }
+  },
+  "sceneLabel": "Match scene: a 3D view of the dohyo and two robots",
+  "round": "Round {n}",
+  "replay": "replay",
+  "yukoOf": "Yuko: {n}",
+  "loadingEngine": "Loading the physics engine…",
+  "go": "Go!",
+  "restart": "No movement — the round will restart",
+  "roundDraw": "Round drawn",
+  "yukoFor": "Yuko: {name}",
+  "reasons": {
+    "RING_OUT": "The opponent left the ring",
+    "TIME_DECISION": "Time is up: the robot closer to the center wins",
+    "DRAW": "Neither robot gained the advantage"
+  },
+  "engineError": "Simulation error",
+  "pause": "Pause",
+  "resume": "Resume",
+  "speed": "Speed",
+  "camera": "Camera",
+  "cameras": {
+    "dynamic": "Dynamic",
+    "top": "Top",
+    "side": "Side",
+    "free": "Free"
+  },
+  "sensors": "Sensors",
+  "restartMatch": "Restart",
+  "setup": "Setup",
+  "matchDraw": "Draw",
+  "youWin": "Victory!",
+  "youLose": "Defeat",
+  "score": "Score",
+  "rematch": "Rematch",
+  "watchReplay": "Watch replay",
+  "seedInfo": "Seed: {seed} · state hash: {hash}. With the same seed and the same robots, the match plays out exactly the same.",
+  "telemetry": "My robot",
+  "motorL": "Left",
+  "motorR": "Right",
+  "distanceN": "Distance sensor {n}",
+  "lineN": "Line {n}",
+  "lineOn": "white",
+  "lineOff": "black",
+  "log": "Debug log",
+  "logEmpty": "No entries yet. Add a “log” block to your program.",
+  "errors": {
+    "budget": "CPU limit exceeded: the program performed too many operations in a single tick (possibly an infinite loop).",
+    "compile": "Error in the program"
+  },
+  "robotTactic": "Robot tactic (from the workshop)",
+  "arcade": "Arcade mode: special abilities enabled"
+}

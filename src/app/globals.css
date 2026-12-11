@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #08080a;
+  --color-surface: #111115;
+  --color-surface-2: #191920;
+  --color-surface-3: #23232c;
+  --color-line: #2c2c37;
+  --color-ink: #f5f5f6;
+  --color-muted: #a3a3ae;
+  --color-dim: #6f6f7c;
+  --color-primary: #ff2d46;
+  --color-primary-strong: #ff5468;
+  --color-primary-deep: #b3122a;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-info: #60a5fa;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --shadow-glow: 0 0 0 1px rgb(255 45 70 / 0.5), 0 0 28px -4px rgb(255 45 70 / 0.55);
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.5s ease-out both;
+
+  @keyframes pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  /* Klaviatura bilan ishlaganda fokus aniq ko'rinsin (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: rgb(255 45 70 / 0.45);
+  }
+  input[type='range'] {
+    accent-color: var(--color-primary);
+  }
+}
+
+@layer utilities {
+  /* Dohyo motivi: konsentrik halqalar */
+  .bg-dohyo {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgb(255 45 70 / 0.16) 0, transparent 38%),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgb(255 255 255 / 0.035) 46px 47px);
+  }
+  .text-glow {
+    text-shadow: 0 0 24px rgb(255 45 70 / 0.65);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Blockly: qorong'u mavzuga moslash */
+.blocklySvg {
+  background: transparent !important;
+}
+.blocklyToolboxDiv,
+.blocklyToolbox {
+  background: var(--color-surface) !important;
+  color: var(--color-ink) !important;
+  border-right: 1px solid var(--color-line);
+}
+.blocklyTreeRow {
+  height: 34px !important;
+  line-height: 34px !important;
+  padding-right: 10px;
+}
+.blocklyTreeLabel,
+.blocklyToolboxCategoryLabel {
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+}
+.blocklyFlyoutBackground {
+  fill: #15151b !important;
+  fill-opacity: 0.97 !important;
+}
+.blocklyMainBackground {
+  stroke: none !important;
+}
+.blocklyScrollbarHandle {
+  fill: #3a3a47 !important;
+}
