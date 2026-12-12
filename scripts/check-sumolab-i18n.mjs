@@ -20,7 +20,7 @@ for (const lang of langs) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript((l) => {
     try { localStorage.setItem('sumolab-lang', l); } catch (e) { /* xotira yopiq */ }
-    window.__miss = new Set();
+    window.__miss = new Set(); window.__i18nDone = new Set();
     let stored;
     Object.defineProperty(window, 'SumoI18nCore', {
       configurable: true,
@@ -31,7 +31,7 @@ for (const lang of langs) {
           const r = compile(entries, l2);
           const translate = r.translate;
           r.translate = (t, d) => {
-            if (typeof t === 'string' && /[A-Za-zА-Яа-яЁё]/.test(t) && !r.strict(t)) window.__miss.add(t.replace(/\s+/g, ' ').trim());
+            if (typeof t === 'string' && /[A-Za-zА-Яа-яЁё]/.test(t) && !r.strict(t) && !window.__i18nDone.has(t)) window.__miss.add(t.replace(/\s+/g, ' ').trim());
             return translate(t, d);
           };
           return r;
@@ -73,7 +73,7 @@ for (const lang of langs) {
     }
   };
   for (const r of routes) {
-    await page.evaluate((x) => { location.hash = '#/' + x; }, r);
+    await page.evaluate((x) => { SumoNav.go('/' + x); }, r);
     await page.waitForTimeout(900);
     await grab(r);
     await clickAll('#lessonBody .seg button');

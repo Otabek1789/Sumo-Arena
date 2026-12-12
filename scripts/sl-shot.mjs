@@ -1,4 +1,4 @@
-// Sumo Lab sahifasidan skrinshot: node scripts/sl-shot.mjs <hash> <fayl> [til] [til menyusini ochish: 1]
+// Sumo Lab sahifasidan skrinshot: node scripts/sl-shot.mjs <bo'lim/dars> <fayl> [til] [til menyusini ochish: 1]
 import { chromium } from '@playwright/test';
 const [, , hash = 'home/start', out = 'sl.png', lang = 'uz', openMenu = '0'] = process.argv;
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -8,7 +8,7 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
-await page.goto('http://localhost:3000/#/' + hash, { waitUntil: 'load' });
+await page.goto('http://localhost:3000/' + hash, { waitUntil: 'load' });
 await page.waitForTimeout(4000);
 if (openMenu === '1') { await page.locator('.lang-btn').click(); await page.waitForTimeout(500); }
 await page.screenshot({ path: out, timeout: 120000 }).catch((e) => console.log('shot failed', e.message.split('\n')[0]));

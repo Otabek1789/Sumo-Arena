@@ -35,8 +35,8 @@
         const R = RINGS[cls];
         w.R = R.D / 2; w.border = R.border; w.over = false; w.t = 0; w.started = false;
         const sz = R.robot / 2;
-        const A = Sim.robot({ name: 'Синий', color: '#5B8CFF', half: sz, strategy: 'charge', attackDist: R.D * 0.6 });
-        const B = Sim.robot({ name: 'Оранжевый', color: '#FF7A45', half: sz, strategy: 'dodge', attackDist: R.D * 0.6, speed: 7 });
+        const A = Sim.robot({ name: 'Белый', color: UI.viz.P.ice, half: sz, strategy: 'charge', attackDist: R.D * 0.6 });
+        const B = Sim.robot({ name: 'Оранжевый', color: UI.viz.P.accent, half: sz, strategy: 'dodge', attackDist: R.D * 0.6, speed: 7 });
         if (cls === 'std') { A.mass = B.mass = 3; [A, B].forEach(r => { r.grip = 0.9 * r.mass * 981; r.motorF = r.grip; r.maxV *= 1.3; }); }
         w.robots = [A, B];
         A.x = -(R.gap / 2 + R.lineW + sz + 1); B.x = -A.x; A.y = B.y = 0; A.a = 0; B.a = Math.PI;
@@ -46,46 +46,58 @@
         const { ctx } = cv; ctx.clearRect(0, 0, cv.w, cv.h);
         const R = RINGS[cls];
         w.R = R.D / 2; w.border = R.border;
-        const sc = Math.max(0.01, (Math.min(cv.w, cv.h) / 2 - 46) / w.R); const cx = cv.w / 2, cy = cv.h / 2 + 6; const v = { cx, cy, sc };
+        const sc = Math.max(0.01, (Math.min(cv.w, cv.h) / 2 - 56) / w.R); const cx = cv.w / 2, cy = cv.h / 2 + 4; const v = { cx, cy, sc };
         if (anim) {
           anim.t += dt;
           if (anim.phase === 'count' && anim.t >= 5) { anim.phase = 'fight'; w.started = true; }
           if (anim.phase === 'fight') { let k = Math.ceil(dt / Sim.DT); while (k-- > 0 && !w.over) Sim.step(w); if (w.over) { anim.phase = 'end'; anim.t = 0; } }
           if (anim.phase === 'end' && anim.t > 3) anim = null;
         }
-        const pulse = 0.5 + 0.5 * Math.sin(time * 5);
+        const V = UI.viz, P = V.P, pulse = 0.5 + 0.5 * Math.sin(time * 5), Rp = w.R * sc;
         Sim.drawRing(ctx, w, v);
-        const hlc = `rgba(249,115,22,${0.35 + 0.5 * pulse})`;
-        ctx.lineWidth = 3; ctx.strokeStyle = hlc;
-        if (hl === 'ring') { ctx.beginPath(); ctx.arc(cx, cy, w.R * sc, 0, 7); ctx.stroke(); }
-        if (hl === 'border') { ctx.lineWidth = Math.max(3, w.border * sc); ctx.beginPath(); ctx.arc(cx, cy, (w.R - w.border / 2) * sc, 0, 7); ctx.stroke(); }
-        if (hl === 'lines') { for (const s of [-1, 1]) { const x = cx + s * (R.gap / 2) * sc; ctx.strokeRect(x - (s < 0 ? R.lineW * sc : 0) - 3, cy - R.lineL / 2 * sc - 3, R.lineW * sc + 6, R.lineL * sc + 6); } }
-        // o'lcham chiziqlari
-        ctx.font = '12px Segoe UI'; ctx.textAlign = 'center';
-        const ay = cy + w.R * sc + 22;
-        arrow(ctx, cx - w.R * sc, ay, cx + w.R * sc, ay, hl === 'ring' ? '#fb923c' : '#94a3b8', true);
-        ctx.fillStyle = '#0b1220'; ctx.fillRect(cx - 40, ay - 9, 80, 18); ctx.fillStyle = '#e2e8f0'; ctx.fillText('Ø ' + R.D + ' см', cx, ay + 4);
-        const ly = cy - R.lineL / 2 * sc - 14;
-        arrow(ctx, cx - R.gap / 2 * sc, ly, cx + R.gap / 2 * sc, ly, hl === 'lines' ? '#fb923c' : '#94a3b8', true, 5);
-        ctx.fillStyle = '#e2e8f0'; ctx.fillText(R.gap + ' см', cx, ly - 6);
-        const bx = cx + Math.cos(-0.6) * w.R * sc, by = cy + Math.sin(-0.6) * w.R * sc;
-        ctx.strokeStyle = hl === 'border' ? '#fb923c' : '#94a3b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 40, by - 40); ctx.lineTo(bx + 110, by - 40); ctx.stroke();
-        ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText('белая граница ' + R.border + ' см', bx + 44, by - 46);
+        const hlc = V.rgba(P.accent, 0.45 + 0.5 * pulse), col = k => hl === k ? P.accent : P.muted;
+        /* burchak qavslari — tanlangan element atrofida */
+        const brackets = (x, y, ww, hh2, c) => { const q = Math.min(8, ww / 3, hh2 / 3); ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath(); for (const [sx, sy] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const px = x + sx * ww, py = y + sy * hh2, dx = sx ? -q : q, dy = sy ? -q : q; ctx.moveTo(px + dx, py); ctx.lineTo(px, py); ctx.lineTo(px, py + dy); } ctx.stroke(); };
+        if (hl === 'ring') { ctx.strokeStyle = hlc; ctx.lineWidth = 2; ctx.setLineDash([10, 6]); ctx.lineDashOffset = -time * 14; ctx.beginPath(); ctx.arc(cx, cy, Rp + 5, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
+        if (hl === 'border') { ctx.strokeStyle = hlc; ctx.lineWidth = Math.max(3, w.border * sc); ctx.beginPath(); ctx.arc(cx, cy, (w.R - w.border / 2) * sc, 0, 7); ctx.stroke(); }
+        if (hl === 'lines') for (const s of [-1, 1]) { const x = cx + s * (R.gap / 2) * sc; brackets(x - (s < 0 ? R.lineW * sc : 0) - 5, cy - R.lineL / 2 * sc - 5, R.lineW * sc + 10, R.lineL * sc + 10, hlc); }
+        /* o'lcham chiziqlari: diametr (pastda), start chiziqlari oralig'i (tepada), chegara kengligi (chiqarma chiziq bilan) */
+        const ay = cy + Rp + 30;
+        ctx.strokeStyle = V.rgba(col('ring'), 0.45); ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.beginPath();
+        for (const sx of [-1, 1]) { ctx.moveTo(cx + sx * Rp, cy); ctx.lineTo(cx + sx * Rp, ay + 4); } ctx.stroke(); ctx.setLineDash([]);
+        V.dim(ctx, cx - Rp, ay, cx + Rp, ay, 'Ø ' + R.D + ' см', { color: col('ring') });
+        const ly = cy - R.lineL / 2 * sc - 16;
+        ctx.strokeStyle = V.rgba(col('lines'), 0.45); ctx.setLineDash([2, 4]); ctx.beginPath();
+        for (const sx of [-1, 1]) { ctx.moveTo(cx + sx * R.gap / 2 * sc, cy - R.lineL / 2 * sc - 2); ctx.lineTo(cx + sx * R.gap / 2 * sc, ly - 3); } ctx.stroke(); ctx.setLineDash([]);
+        V.dim(ctx, cx - R.gap / 2 * sc, ly, cx + R.gap / 2 * sc, ly, R.gap + ' см', { color: col('lines'), tick: 4, dy: -15 });
+        const ba = -0.62, bx = cx + Math.cos(ba) * (w.R - w.border / 2) * sc, by = cy + Math.sin(ba) * (w.R - w.border / 2) * sc, ex = Math.min(cv.w - 12, cx + Rp + 34), ey = by - 34;
+        ctx.strokeStyle = col('border'); ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(ex - 22, ey); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = col('border'); ctx.beginPath(); ctx.arc(bx, by, 2.5, 0, 7); ctx.fill();
+        V.chip(ctx, 'белая граница ' + R.border + ' см', ex, ey - 13, { align: 'right', mono: true, border: V.rgba(col('border'), 0.5) });
         if (hl === 'height') {
-          const hx = 20, hy = cv.h - 60, hw = 160;
-          ctx.fillStyle = '#0b0d12'; ctx.fillRect(hx, hy - R.hgt * 4, hw, R.hgt * 4); ctx.fillStyle = '#f1f5f9'; ctx.fillRect(hx + hw - 10, hy - R.hgt * 4, 10, R.hgt * 4);
-          ctx.fillStyle = '#334155'; ctx.fillRect(0, hy, hx + hw + 60, 2);
-          ctx.fillStyle = '#fb923c'; ctx.fillText('Вид сбоку: высота ' + R.hgt + ' см', hx, hy + 18);
+          /* yon kesim: pol chizig'i, dohyo plitasi (oq chekka bilan) va balandlik o'lchami */
+          const hx = 54, hy = cv.h - 54, hw = 170, hh2 = Math.max(8, R.hgt * 4);
+          ctx.strokeStyle = P.line2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx - 40, hy + 0.5); ctx.lineTo(hx + hw + 26, hy + 0.5); ctx.stroke();
+          V.hatch(ctx, hx - 40, hy + 1, hw + 66, 7, P.line2, 5);
+          ctx.fillStyle = '#050608'; ctx.fillRect(hx, hy - hh2, hw, hh2); ctx.fillStyle = '#F4F6FA'; ctx.fillRect(hx, hy - hh2, 9, hh2); ctx.fillRect(hx + hw - 9, hy - hh2, 9, hh2);
+          ctx.strokeStyle = hlc; ctx.lineWidth = 2; ctx.strokeRect(hx, hy - hh2, hw, hh2);
+          V.dim(ctx, hx - 16, hy - hh2, hx - 16, hy, '', { color: P.accent, tick: 4 });
+          V.chip(ctx, 'Вид сбоку: высота ' + R.hgt + ' см', hx - 40, hy + 24, { align: 'left', border: V.rgba(P.accent, 0.5) });
         }
         if (anim || hl === 'robot') w.robots.forEach(r => Sim.drawРобот(ctx, r, v, { cone: false, labels: false }));
         if (hl === 'robot' && !anim) {
-          const r = w.robots[0]; if (r) { ctx.strokeStyle = hlc; ctx.lineWidth = 2; ctx.strokeRect(cx + r.x * sc - r.half * sc - 4, cy - r.half * sc - 4, r.half * 2 * sc + 8, r.half * 2 * sc + 8); }
+          const r = w.robots[0]; if (r) brackets(cx + r.x * sc - r.half * sc - 6, cy - r.half * sc - 6, r.half * 2 * sc + 12, r.half * 2 * sc + 12, hlc);
         }
         if (anim) {
-          ctx.textAlign = 'center'; ctx.font = 'bold 26px Segoe UI';
-          if (anim.phase === 'count') { ctx.fillStyle = '#facc15'; ctx.fillText('Старт! Ожидание: ' + Math.ceil(5 - anim.t) + ' s', cx, 34); }
-          else if (anim.phase === 'fight') { ctx.fillStyle = '#4ade80'; ctx.fillText('Бой!', cx, 34); }
-          else { ctx.fillStyle = '#fb923c'; ctx.fillText(w.winner ? `Юко! ${w.winner.name} получает 1 очко` : 'Ничья', cx, 34); }
+          if (anim.phase === 'count') {
+            /* kutish: ring atrofida qisqarib boruvchi yoy va sanoq */
+            const left = Math.max(0, 5 - anim.t) / 5;
+            ctx.strokeStyle = P.line2; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, Rp + 12, 0, 7); ctx.stroke();
+            ctx.strokeStyle = P.warn; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, Rp + 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); ctx.stroke(); ctx.lineCap = 'butt';
+            V.chip(ctx, 'Старт! Ожидание: ' + Math.ceil(5 - anim.t) + ' s', cx, 22, { size: 14, weight: 700, color: P.warn, border: V.rgba(P.warn, 0.5), pad: 12 });
+          }
+          else if (anim.phase === 'fight') V.chip(ctx, 'Бой!', cx, 22, { size: 14, weight: 700, color: P.ok, border: V.rgba(P.ok, 0.5), pad: 12 });
+          else V.chip(ctx, w.winner ? `Юко! ${w.winner.name} получает 1 очко` : 'Ничья', cx, 22, { size: 14, weight: 700, color: P.accent2, border: V.rgba(P.accent, 0.55), pad: 12, marker: w.winner ? w.winner.color : null });
         }
       });
       // robotlarni ko'rsatish uchun boshlang'ich holat
@@ -117,15 +129,15 @@
   /* ===================== 2. Тактические схемы ===================== */
   Lessons.add({
     section: 'strategy', id: 'tactics', title: 'Тактические схемы', short: "Сравнение трёх стратегий в поединке",
-    intro: "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для синего и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
+    intro: "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
     mount(body) {
-      const { viz, side, below } = layout(body, { hint: 'Жёлтый конус показывает область обнаружения соперника' });
+      const { viz, side, below } = layout(body, { hint: 'Сектор перед роботом показывает область обнаружения соперника' });
       const cv = UI.canvas(viz);
       const cfg = { A: { strategy: 'charge', speed: 6 }, B: { strategy: 'dodge', speed: 6 }, start: 'face', simSpeed: 1 };
       const score = { A: 0, B: 0, D: 0 };
-      const sA = stat('Ko\'k g\'alabalari'), sB = stat("To'q sariq g'alabalari"), sD = stat('Ничья'), sRes = stat('Oxirgi natija', 'wide');
+      const sA = stat("Oq g'alabalari"), sB = stat("To'q sariq g'alabalari"), sD = stat('Ничья'), sRes = stat('Oxirgi natija', 'wide');
       let run = null, seed = 1;
-      function cfgOf(k) { return { name: k === 'A' ? "Ko'k" : 'Оранжевый', color: k === 'A' ? '#5B8CFF' : '#FF7A45', strategy: cfg[k].strategy, speed: cfg[k].speed, attackDist: 50 }; }
+      function cfgOf(k) { return { name: k === 'A' ? 'Белый' : 'Оранжевый', color: k === 'A' ? UI.viz.P.ice : UI.viz.P.accent, strategy: cfg[k].strategy, speed: cfg[k].speed, attackDist: 50 }; }
       function start() {
         if (run) run.stop();
         const w = Sim.world({ seed: seed++, trails: true });
@@ -134,19 +146,19 @@
         run = Sim.runner(cv, w, {
           speed: cfg.simSpeed, onEnd(w) {
             if (w.winner === A) score.A++; else if (w.winner === B) score.B++; else score.D++;
-            upd(); sRes.set(w.winner ? `${w.winner.name} победил (${w.t.toFixed(1)} s) — ${w.reason}` : w.reason, w.winner ? w.winner.color : '#94a3b8');
+            upd(); sRes.set(w.winner ? `${w.winner.name} победил (${w.t.toFixed(1)} s) — ${w.reason}` : w.reason, w.winner ? w.winner.color : UI.viz.P.muted);
             if (auto.value) setTimeout(() => { if (run && run.w === w) start(); }, 1200);
           },
         });
         run.w = w;
       }
-      function upd() { sA.set(score.A, '#60a5fa'); sB.set(score.B, '#f87171'); sD.set(score.D); }
+      function upd() { sA.set(score.A, UI.viz.P.ice); sB.set(score.B, UI.viz.P.accent2); sD.set(score.D); }
       const opts = Object.entries(Sim.STRATS).map(([k, v]) => [k, v.name]);
       const descA = h('p', { style: 'font-size:12px;color:var(--muted);margin:2px 0 0' }), descB = h('p', { style: 'font-size:12px;color:var(--muted);margin:2px 0 0' });
       const setDesc = () => { descA.textContent = Sim.STRATS[cfg.A.strategy].desc; descB.textContent = Sim.STRATS[cfg.B.strategy].desc; };
       const auto = check({ label: 'Avtomatik keyingi raund', value: true });
       side.append(
-        card("Ko'k robot", select({ value: cfg.A.strategy, options: opts, onChange: x => { cfg.A.strategy = x; setDesc(); } }).el, descA,
+        card("Oq robot", select({ value: cfg.A.strategy, options: opts, onChange: x => { cfg.A.strategy = x; setDesc(); } }).el, descA,
           slider({ label: 'Скорость (yuqori — kuch kamroq)', min: 1, max: 10, value: cfg.A.speed, onInput: x => cfg.A.speed = x }).el),
         card("To'q sariq robot", select({ value: cfg.B.strategy, options: opts, onChange: x => { cfg.B.strategy = x; setDesc(); } }).el, descB,
           slider({ label: 'Скорость (yuqori — kuch kamroq)', min: 1, max: 10, value: cfg.B.speed, onInput: x => cfg.B.speed = x }).el),
@@ -170,11 +182,11 @@
         }
         statOut.innerHTML = '';
         const mk = (n, v, c) => { const bb = UI.bar(n, c); bb.set(v / N, `${v} (${Math.round(v / N * 100)}%)`); return bb.el; };
-        statOut.append(mk("Ko'k: " + Sim.STRATS[cfg.A.strategy].name, a, '#3b82f6'), mk("To'q sariq: " + Sim.STRATS[cfg.B.strategy].name, b, '#ef4444'), mk('Ничья', d, '#64748b'));
+        statOut.append(mk("Oq: " + Sim.STRATS[cfg.A.strategy].name, a, UI.viz.P.ice), mk("To'q sariq: " + Sim.STRATS[cfg.B.strategy].name, b, UI.viz.P.accent), mk('Ничья', d, UI.viz.P.dim));
       }
       function matrix() {
         const keys = Object.keys(Sim.STRATS); const N = 80;
-        const tbl = h('table', { class: 't matrix' }, h('tr', null, h('th', null, 'Ko\'k \\ To\'q sariq'), keys.map(k => h('th', { class: 'c' }, Sim.STRATS[k].name))));
+        const tbl = h('table', { class: 't matrix' }, h('tr', null, h('th', null, 'Oq \\ To\'q sariq'), keys.map(k => h('th', { class: 'c' }, Sim.STRATS[k].name))));
         for (const ka of keys) {
           const tr = h('tr', null, h('th', null, Sim.STRATS[ka].name));
           for (const kb of keys) {
@@ -184,11 +196,11 @@
               if (r.winner === 0) a++; else if (r.winner === 1) b++;
             }
             const pct = Math.round(a / N * 100);
-            tr.append(h('td', { class: 'c', style: `background:rgba(${pct > 50 ? '59,130,246' : '239,68,68'},${Math.abs(pct - 50) / 120})` }, `${pct}% / ${Math.round(b / N * 100)}%`));
+            tr.append(h('td', { class: 'c', style: `background:rgba(${pct > 50 ? '232,238,247' : '255,106,61'},${Math.abs(pct - 50) / (pct > 50 ? 190 : 120)})` }, `${pct}% / ${Math.round(b / N * 100)}%`));
           }
           tbl.append(tr);
         }
-        matrixOut.innerHTML = ''; matrixOut.append(h('div', { class: 'tbl-wrap' }, tbl), h('p', { style: 'font-size:12px;color:var(--muted)' }, `Har katakda: ko'k g'alabasi / to'q sariq g'alabasi (${N} tadan jang, tezlik 6, "${{ face: 'yuzma-yuz', side: 'yonma-yon', back: 'orqama-orqa' }[cfg.start]}" start). Qolgani — ничья.`));
+        matrixOut.innerHTML = ''; matrixOut.append(h('div', { class: 'tbl-wrap' }, tbl), h('p', { style: 'font-size:12px;color:var(--muted)' }, `Har katakda: oq g'alabasi / to'q sariq g'alabasi (${N} tadan jang, tezlik 6, "${{ face: 'yuzma-yuz', side: 'yonma-yon', back: 'orqama-orqa' }[cfg.start]}" start). Qolgani — ничья.`));
       }
       below.append(
         card('200 ta jang (joriy sozlamalar)', UI.btn('Hisoblash', batch, 'primary'), statOut),
@@ -254,9 +266,9 @@
   }
   function setupMistake(key, fixed) {
     const w = Sim.world({ seed: 3, trails: true, limit: 14 });
-    const me = Sim.robot({ name: 'Робот', color: '#FF7A45', attackDist: key === 'wall' ? 200 : 60, speed: 5 });
+    const me = Sim.robot({ name: 'Робот', color: UI.viz.P.accent, attackDist: key === 'wall' ? 200 : 60, speed: 5 });
     me.brain = brainFor(key, fixed);
-    const dummy = Sim.robot({ name: 'Соперник', color: '#64748b', strategy: 'idle', dummy: true });
+    const dummy = Sim.robot({ name: 'Соперник', color: UI.viz.P.iron, strategy: 'idle', dummy: true });
     w.robots = [me, dummy];
     if (key === 'edge') { me.x = -20; me.y = 10; me.a = -2.6; dummy.x = 15; dummy.y = 18; dummy.a = 2; }
     if (key === 'spin') { me.x = -12; me.y = 0; me.a = Math.PI; dummy.x = 22; dummy.y = 4; dummy.a = Math.PI; me.attackDist = 60; }
@@ -289,21 +301,34 @@
         if (run) run.stop();
         code();
         const { w, me, dummy } = setupMistake(key, fixed);
-        status.set('Kuzatilmoqda...', '#94a3b8');
+        status.set('Kuzatilmoqda...', UI.viz.P.muted);
         run = Sim.runner(cv, w, {
           opt: { cone: true, labels: true, trail: true, lineSensors: true },
           extra: {
             before(ctx, v) {
+              const V = UI.viz, P = V.P;
               for (const ob of w.obstacles) {
-                if (ob.type === 'seg') { ctx.fillStyle = '#475569'; ctx.fillRect(v.cx + ob.x1 * v.sc, v.cy + ob.y1 * v.sc, 8, (ob.y2 - ob.y1) * v.sc); ctx.fillStyle = '#cbd5e1'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('Devor', v.cx + ob.x1 * v.sc + 4, v.cy + ob.y1 * v.sc - 6); }
-                else { ctx.fillStyle = '#7c3aed'; ctx.beginPath(); ctx.arc(v.cx + ob.x * v.sc, v.cy + ob.y * v.sc, ob.r * v.sc, 0, 7); ctx.fill(); ctx.fillStyle = '#e9d5ff'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('Tomoshabin', v.cx + ob.x * v.sc, v.cy + (ob.y + ob.r) * v.sc + 14); }
+                if (ob.type === 'seg') {
+                  /* devor: shtrixlangan po'lat to'siq */
+                  const x = v.cx + ob.x1 * v.sc, y = v.cy + ob.y1 * v.sc, hh = (ob.y2 - ob.y1) * v.sc;
+                  ctx.fillStyle = P.panel2; ctx.fillRect(x, y, 10, hh); V.hatch(ctx, x, y, 10, hh, V.rgba(P.steel, 0.55), 6);
+                  ctx.strokeStyle = P.steel; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + hh); ctx.stroke();
+                  V.chip(ctx, 'Devor', x + 5, y - 14, { color: P.muted });
+                } else {
+                  /* tomoshabin: ring tashqarisidagi begona obyekt — punktir halqali doira */
+                  const x = v.cx + ob.x * v.sc, y = v.cy + ob.y * v.sc, r = ob.r * v.sc;
+                  ctx.fillStyle = P.panel2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = P.steel; ctx.lineWidth = 1.5; ctx.stroke();
+                  ctx.fillStyle = P.steel; ctx.beginPath(); ctx.arc(x, y - r * 0.2, r * 0.3, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y + r * 0.75, r * 0.55, Math.PI, 0); ctx.fill();
+                  ctx.strokeStyle = V.rgba(P.steel, 0.5); ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+                  V.chip(ctx, 'Tomoshabin', x, y + r + 18, { color: P.muted });
+                }
               }
             },
           },
           onEnd(w) {
-            if (me.out) status.set("✗ Робот o'zi ringdan chiqib ketdi!", '#f87171');
-            else if (dummy.out) status.set('✓ Raqib ringdan chiqarildi!', '#4ade80');
-            else status.set(key === 'spin' && !fixed ? '✗ 14 soniya aylandi — hech narsa qilmadi' : 'Vaqt tugadi', key === 'spin' && !fixed ? '#f87171' : '#facc15');
+            if (me.out) status.set("✗ Робот o'zi ringdan chiqib ketdi!", UI.viz.P.bad);
+            else if (dummy.out) status.set('✓ Raqib ringdan chiqarildi!', UI.viz.P.ok);
+            else status.set(key === 'spin' && !fixed ? '✗ 14 soniya aylandi — hech narsa qilmadi' : 'Vaqt tugadi', key === 'spin' && !fixed ? UI.viz.P.bad : UI.viz.P.warn);
           },
         });
       }

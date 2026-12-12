@@ -1,0 +1,108 @@
+/* css/arena.css — 3D arena: jang sahnasi ustidagi panel (hisob, burchak plitalari, e'lonlar),
+   sahna ostidagi boshqaruv paneli va jang oldi ekrani. Burchak ranglari: Sharq — olovrang, G'arb — oq. */
+.ar-page .arena.ar2{height:min(76vh,740px);min-height:500px;border-radius:20px 20px 0 0;border-bottom:0;background:#06070B}
+.ar-page.is-pre .arena.ar2{border-radius:20px;border-bottom:1px solid var(--line2)}
+
+/* --- boshqaruv paneli (sahna ostida) --- */
+.ar-deck{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 14px;margin-bottom:22px;border:1px solid var(--line2);border-top-color:var(--line);border-radius:0 0 20px 20px;background:var(--surf)}
+.ar-deck[hidden]{display:none}
+.ar-deck .dk-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ar-deck .chk{margin:0 0 0 auto;font-size:13px}
+.ar-deck .seg button{min-height:32px}
+.ar-page.is-pre .arena.ar2{margin-bottom:22px}
+
+/* --- hisob va vaqt (tepada, o'rtada) --- */
+.ar-top{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2px 18px}
+.ar-top[hidden]{display:none}
+.arena .hud > .ar-top,.arena .hud > .ar-call,.arena .hud > .ar-plate{pointer-events:none}
+.ar-pts{min-width:1.3ch;font:800 38px/1 var(--display);letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.ar-pts.e{color:#FF6A3D;text-align:right}
+.ar-pts.w{color:#E8EEF7;text-align:left}
+.ar-clock{position:relative;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:rgba(6,7,11,.84)}
+.ar-clock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ar-clock circle{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2.6}
+.ar-clock circle.p{stroke:#F2F4F8;stroke-linecap:round;stroke-dasharray:119.4;transition:stroke-dashoffset .2s linear}
+.ar-clock.low circle.p{stroke:#FF4D4D}
+.ar-clock b{position:relative;font:600 18px var(--mono);color:#fff}
+.ar-round{grid-column:1/-1;text-align:center;font:600 10.5px var(--mono);letter-spacing:.18em;color:var(--muted);text-shadow:0 2px 8px #000}
+
+/* --- burchak plitalari (pastda, ikki chetda) --- */
+.ar-plate{position:absolute;bottom:14px;width:min(264px,36%);padding:11px 14px 12px 18px;border-radius:14px;background:rgba(9,11,17,.9);border:1px solid var(--line);font-size:13px;overflow:hidden}
+.ar-plate[hidden]{display:none}
+.ar-plate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.ar-plate.e{left:14px;--c:#FF6A3D}
+.ar-plate.w{right:14px;--c:#E8EEF7;padding:11px 18px 12px 14px}
+.ar-plate.w::before{left:auto;right:0}
+.pl-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pl-pips{display:flex;gap:5px}
+.pl-pips i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);opacity:.5}
+.pl-pips i.on{background:var(--c);opacity:1}
+.pl-name{margin:6px 0 1px;font:700 15px/1.25 var(--display);letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-name small{font:600 12px var(--sans);color:var(--muted)}
+.pl-state{min-height:19px;font-weight:600;font-size:13px;color:var(--muted)}
+.pl-hp{margin-top:7px}
+.pl-hpt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
+.pl-hpb{height:5px;margin-top:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.pl-hpb i{display:block;height:100%;width:100%;border-radius:3px;background:var(--ok);transition:width .25s}
+.pl-stats{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+.pl-stats span:nth-child(even){color:var(--text);text-align:right}
+.pl-abil{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pl-abil .pill{height:20px;font-size:11px}
+
+/* --- e'lon tasmasi va sanoq --- */
+.ar-call{position:absolute;left:0;right:0;top:19%;display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 20px 14px;text-align:center;opacity:0;transform:translateX(-30px);transition:opacity .2s,transform .32s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,transparent,rgba(6,7,11,.88) 24%,rgba(6,7,11,.88) 76%,transparent)}
+.ar-call::before,.ar-call::after{content:"";position:absolute;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#FF5A3C,#FF8A4A,transparent)}
+.ar-call::before{top:0}.ar-call::after{bottom:0}
+.ar-call.on{opacity:1;transform:none}
+.ar-call b{font:800 clamp(24px,4.2vw,52px)/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.ar-call small{font:600 14px var(--sans);color:var(--muted)}
+/* start oldidan sanoq: soatning o'zi kattalashadi */
+.ar-clock{transition:width .25s,height .25s}
+.ar-top.count .ar-clock{width:104px;height:104px}
+.ar-top.count .ar-clock circle.p{stroke:#FF6A3D;transition:none}
+.ar-top.count .ar-clock b{font:800 46px/1 var(--display);animation:arCount .6s cubic-bezier(.2,.8,.2,1) both}
+.ar-top.count .ar-round{justify-self:center;margin-top:6px;padding:6px 14px;border-radius:999px;background:rgba(6,7,11,.84);font:600 13px var(--sans);letter-spacing:0;text-shadow:none}
+.ar-top.count .ar-pts{opacity:.55}
+@keyframes arCount{from{transform:scale(1.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* --- jang oldi ekrani: robotlar ringda, tanlov yon panellarda --- */
+.prematch.pm2{display:grid;grid-template-columns:minmax(220px,286px) 1fr minmax(220px,286px);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;align-items:start;justify-content:stretch;padding:14px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(6,7,11,.78),rgba(6,7,11,0) 30%,rgba(6,7,11,0) 70%,rgba(6,7,11,.78)),linear-gradient(0deg,rgba(6,7,11,.7),rgba(6,7,11,0) 34%)}
+.prematch.pm2[hidden]{display:none}
+.pm-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pm-head h2{margin:0;font:800 clamp(18px,2.1vw,26px)/1.15 var(--display);letter-spacing:-.02em;text-shadow:0 4px 18px #000}
+.pm-side{grid-row:2;min-height:0;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:16px;background:rgba(9,11,17,.92);border:1px solid var(--line);border-top:3px solid var(--c)}
+.pm-side.e{grid-column:1;--c:#FF6A3D}
+.pm-side.w{grid-column:3;--c:#E8EEF7}
+.pm-bot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pm-bot.mate{padding-top:12px;border-top:1px solid var(--line)}
+.pm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-side .lbl{color:var(--c)}
+.pm-side select{width:100%}
+.pm-mini{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:11.5px;color:var(--dim)}
+.pm-mini span:nth-child(even){color:var(--text);text-align:right}
+.pm-opts{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;padding:12px 14px;border-radius:16px;background:rgba(9,11,17,.94);border:1px solid var(--line)}
+.pm-g{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pm-note{font-size:11.5px;color:var(--muted)}
+.pm-opts .chk{margin:0 0 6px}
+.pm-opts .go{margin-left:auto;min-height:46px;padding:0 26px;font-size:15px}
+.pm-hint{flex-basis:100%;margin:0}
+
+@media (max-width:1100px){
+  .pl-stats{display:none}
+  .ar-plate{width:min(230px,40%)}
+}
+@media (max-width:860px){
+  .prematch.pm2{display:flex;flex-direction:column;align-items:stretch;overflow:auto;background:rgba(6,7,11,.9)}
+  .pm-side{max-height:none;overflow:visible;flex:none}
+  .pm-opts .go{margin-left:0;width:100%}
+  .ar-pts{font-size:28px}
+  .ar-clock{width:48px;height:48px}
+  .ar-clock b{font-size:15px}
+  .ar-top.count .ar-clock{width:80px;height:80px}
+  .ar-top.count .ar-clock b{font-size:34px}
+  .ar-plate{bottom:8px;padding:8px 10px 8px 14px}
+  .ar-plate.e{left:8px}.ar-plate.w{right:8px}
+  .pl-abil{display:none}
+  .ar-deck .chk{margin-left:0}
+}

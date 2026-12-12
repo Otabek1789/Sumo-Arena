@@ -31,12 +31,13 @@ test('bosh sahifa ochiladi va til almashadi', async ({ page }) => {
 
 test('til almashtirilganda ochiq dars joyida qoladi', async ({ page }) => {
   await open(page, 'uz');
-  await page.evaluate(() => (location.hash = '#/sonar/blind'));
+  await page.evaluate(() => (window as any).SumoNav.go('/sonar/blind'));
   await expect(page.locator('#lessonTitle')).toBeVisible();
   await page.locator('.lang-btn').click();
   await page.locator('.lang-item[data-lang="ru"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru', { timeout: 30_000 });
-  expect(page.url()).toContain('#/sonar/blind');
+  expect(new URL(page.url()).pathname).toBe('/sonar/blind');
+  expect(page.url()).not.toContain('#');
 });
 
 test('barcha bo\'lim va darslar xatosiz ochiladi', async ({ page }) => {
@@ -47,7 +48,7 @@ test('barcha bo\'lim va darslar xatosiz ochiladi', async ({ page }) => {
   const list = await routes(page);
   expect(list.length).toBeGreaterThan(20);
   for (const r of list) {
-    await page.evaluate((x) => (location.hash = `#/${x}`), r);
+    await page.evaluate((x) => (window as any).SumoNav.go(`/${x}`), r);
     await page.waitForTimeout(500);
     expect(errors, r).toEqual([]);
   }
@@ -59,7 +60,7 @@ for (const lang of ['uz', 'en'] as const) {
     await open(page, lang);
     const leaks: string[] = [];
     for (const r of await routes(page)) {
-      await page.evaluate((x) => (location.hash = `#/${x}`), r);
+      await page.evaluate((x) => (window as any).SumoNav.go(`/${x}`), r);
       await page.waitForTimeout(600);
       const found = await page.evaluate(() => {
         const out: string[] = [];
@@ -83,7 +84,7 @@ test('sinf turniri: kodlar orqali robot qo\'shiladi va chempion aniqlanadi', asy
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await open(page, 'uz');
-  await page.evaluate(() => (location.hash = '#/strategy/tournament'));
+  await page.evaluate(() => (window as any).SumoNav.go('/strategy/tournament'));
   await expect(page.locator('#lessonTitle')).toContainText('Sinf turniri');
   // Shablonlardan 5 ta robot kodi: ikkitasiga ism qo'yilgan, bittasi buzilgan
   const codes = await page.evaluate<string[]>(
@@ -113,7 +114,7 @@ test('sinf turniri: chekka holatlar (bo\'lingan kod, takror, qurolli robot, buzi
     if (m.type() === 'error') errors.push(m.text());
   });
   await open(page, 'uz');
-  await page.evaluate(() => (location.hash = '#/strategy/tournament'));
+  await page.evaluate(() => (window as any).SumoNav.go('/strategy/tournament'));
   await expect(page.locator('#lessonTitle')).toContainText('Sinf turniri');
   const data = await page.evaluate<{ legal: string[]; armed: string }>(
     '(() => { const all = Garage.TEMPLATES.filter((t) => t.key !== "empty").map((t) => t.make()); return { legal: all.filter((s) => !s.slots.weapon).slice(0, 2).map((s) => Garage.exportCode(s)), armed: Garage.exportCode(all.find((s) => s.slots.weapon)) }; })()',
@@ -162,12 +163,12 @@ test('til: qidiruv tanlangan tilda ishlaydi, saqlangan nom har tilda tarjima bo\
   };
   await open(page, 'uz');
   // 1) Detallar qidiruvi o'zbekcha so'z bilan ham topadi
-  await page.evaluate(() => (location.hash = '#/lab/library'));
+  await page.evaluate(() => (window as any).SumoNav.go('/lab/library'));
   const search = page.locator('#lessonBody input[type=search]');
   await search.fill('kondensator');
   await expect(page.locator('#lessonBody .side')).toContainText('Kondensator 470');
   // 2) Ustaxonada saqlanmagan o'zgarish til almashganda yo'qolmaydi
-  await page.evaluate(() => (location.hash = '#/build/garage'));
+  await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
   await page.locator('.gcards').last().locator('.gcard a.btn').nth(1).click();
   await expect(page.locator('#rName')).toHaveValue('Burgut');
   await page.locator('.sw').nth(6).click();
@@ -176,9 +177,33 @@ test('til: qidiruv tanlangan tilda ishlaydi, saqlangan nom har tilda tarjima bo\
   await expect(page.locator('.sw').nth(6)).toHaveClass(/on/);
   // 3) Saqlangan robot nomi har tilda o'z tilida ko'rinadi
   await page.locator('button', { hasText: 'Сохранить' }).first().click();
-  await page.evaluate(() => (location.hash = '#/build/garage'));
+  await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
   await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Орёл');
   await setLang('en');
   await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Eagle');
   expect(errors).toEqual([]);
+});
+
+test('manzil # belgisiz: to\'g\'ridan-to\'g\'ri ochish, havola, orqaga tugmasi va eski #-havola', async ({ page }) => {
+  // Dars manzili to'g'ridan-to'g'ri ochiladi (F5 yoki ulashilgan havola)
+  await page.goto('/sonar/blind');
+  await expect(page.locator('#lessonTitle')).toBeVisible({ timeout: 30_000 });
+  const title = await page.locator('#lessonTitle').innerText();
+  expect(new URL(page.url()).pathname).toBe('/sonar/blind');
+  // Logotip bosh sahifaga olib boradi — sahifa qayta yuklanmaydi
+  await page.evaluate(() => ((window as any).__same = true));
+  await page.locator('a.brand').click();
+  await expect(page.locator('.h-copy h1')).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/');
+  expect(page.url()).not.toContain('#');
+  expect(await page.evaluate(() => (window as any).__same)).toBe(true);
+  // Brauzerning "orqaga" tugmasi darsga qaytaradi
+  await page.goBack();
+  await expect(page.locator('#lessonTitle')).toHaveText(title);
+  expect(new URL(page.url()).pathname).toBe('/sonar/blind');
+  // Eski ko'rinishdagi havola (#/bo'lim/dars) ham ochiladi va toza manzilga aylanadi
+  await page.goto('/#/strategy/tournament');
+  await expect(page.locator('#lessonTitle')).toBeVisible();
+  await expect.poll(() => new URL(page.url()).pathname).toBe('/strategy/tournament');
+  expect(page.url()).not.toContain('#');
 });

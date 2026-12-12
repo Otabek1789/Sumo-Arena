@@ -35,7 +35,7 @@
       };
       const MAT = { metal: ['Металл / пластик', 1, 1], wood: ['Дерево / картон', 0.95, 0.9], foam: ['Поролон / ткань', 0.15, 0.95], black: ['Чёрная матовая', 0.9, 0.45], white: ['Белая', 1, 1] };
       const st = { s: 'hcsr04', mat: 'metal', tilt: 0, aim: 0, sun: false, tx: 38, ty: 6, hist: [], val: null, why: '' };
-      const Q = Math.min(3, Math.ceil((window.devicePixelRatio || 1) * 1.25)); const cv = document.createElement('canvas'); cv.width = 640 * Q; cv.height = 420 * Q; cv.style.cssText = 'width:100%;max-width:760px;display:block;margin:auto;touch-action:none;background:#10131B;border-radius:12px'; viz.append(cv);
+      const Q = Math.min(3, Math.ceil((window.devicePixelRatio || 1) * 1.25)); const cv = document.createElement('canvas'); cv.width = 640 * Q; cv.height = 420 * Q; cv.style.cssText = 'width:auto;height:auto;max-width:100%;max-height:100%;display:block;margin:auto;position:relative;top:50%;transform:translateY(-50%);touch-action:none;background:#0D1017;border-radius:12px'; viz.append(cv); /* nisbat saqlanadi — yoylar cho'zilmaydi */
       const K = 6, OX = 50, OY = 190;
       const seg2 = (a, b, c, d, e, f, g, hh) => { /* пересечение луча (0,0)->(cos,sin) с отрезком */ };
       function measure() {
@@ -60,18 +60,38 @@
       }
       const out = h('div', { class: 'mono', style: 'font-size:26px;margin:6px 0' }, '—'), why = h('div', { style: 'color:var(--muted);min-height:20px' }, ''), note = h('p', null, SENS.hcsr04.note);
       function draw() {
-        const x = cv.getContext('2d'), S = SENS[st.s]; x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 640, 420);
-        x.strokeStyle = 'rgba(255,255,255,0.05)'; x.lineWidth = 1; for (let i = 0; i < 640; i += K * 10) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 380); x.stroke(); } for (let j = 0; j < 380; j += K * 10) { x.beginPath(); x.moveTo(0, j); x.lineTo(640, j); x.stroke(); }
-        const half = S.half * Math.PI / 180, a0 = st.aim * Math.PI / 180, r = out.dataset.on ? 1 : 0;
-        x.fillStyle = out.dataset.on ? 'rgba(34,197,94,0.18)' : 'rgba(148,163,184,0.12)'; x.beginPath(); x.moveTo(OX, OY); x.arc(OX, OY, S.max * K, -(a0 + half), -(a0 - half)); x.closePath(); x.fill();
-        x.strokeStyle = out.dataset.on ? '#22c55e' : '#64748b'; x.lineWidth = 1.5; x.stroke();
-        x.fillStyle = '#60a5fa'; x.fillRect(OX - 24, OY - 14, 28, 28); x.fillStyle = '#e5e7eb'; x.fillRect(OX + 2, OY - 6, 6, 12);
+        const x = cv.getContext('2d'), S = SENS[st.s], VZ = UI.viz, P = VZ.P; x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 640, 420);
+        const on = !!out.dataset.on, c = on ? P.ok : P.steel, half = S.half * Math.PI / 180, a0 = st.aim * Math.PI / 180;
+        /* masofa yoylari (sensor markazidan) va pastdagi chizg'ich */
+        x.strokeStyle = P.line; x.lineWidth = 1; x.setLineDash([2, 5]);
+        for (let d = 10; d <= 90; d += 10) { x.beginPath(); x.arc(OX, OY, d * K, -0.82, 0.82); x.stroke(); }
+        x.setLineDash([]);
+        VZ.beam(x, OX, OY, S.max * K, -(a0 + half), -(a0 - half), c, { r0: Math.max(5, S.min * K), fill: on ? 0.26 : 0.1, edge: on ? 0.85 : 0.4, arcs: [], phase: on ? performance.now() / 800 : null });
+        x.strokeStyle = VZ.rgba(c, 0.5); x.setLineDash([3, 4]); x.beginPath(); x.moveTo(OX, OY); x.lineTo(OX + Math.cos(a0) * S.max * K, OY - Math.sin(a0) * S.max * K); x.stroke(); x.setLineDash([]);
+        VZ.bot(x, OX - 24, OY, 0, 20, P.accent, { eyes: false });
+        x.save(); x.translate(OX, OY); x.rotate(-a0); VZ.sonar(x, -3, 0, 0, 0.45); x.restore();
+        /* nishon plitasi — material ko'rinishida */
         const nrm = Math.PI + st.tilt * Math.PI / 180, dx = -Math.sin(nrm), dy = Math.cos(nrm), w = 7;
-        x.strokeStyle = { metal: '#cbd5e1', wood: '#b45309', foam: '#f9a8d4', black: '#111827', white: '#ffffff' }[st.mat]; x.lineWidth = 7; x.lineCap = 'round';
-        x.beginPath(); x.moveTo(OX + (st.tx - dx * w) * K, OY - (st.ty - dy * w) * K); x.lineTo(OX + (st.tx + dx * w) * K, OY - (st.ty + dy * w) * K); x.stroke();
-        x.strokeStyle = '#475569'; x.lineWidth = 1; x.stroke();
-        x.fillStyle = '#94a3b8'; x.font = '11px sans-serif'; for (let d = 10; d <= 90; d += 10) x.fillText(d + ' см', OX + d * K - 12, 405);
-        x.strokeStyle = '#22c55e'; x.lineWidth = 1.5; x.beginPath(); const hs = st.hist.slice(-120); hs.forEach((v, i) => { const px = 20 + i * 5, py = 380 - clamp(v == null ? 0 : v, 0, 100) * 0.55; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+        const x1 = OX + (st.tx - dx * w) * K, y1 = OY - (st.ty - dy * w) * K, x2 = OX + (st.tx + dx * w) * K, y2 = OY - (st.ty + dy * w) * K;
+        const line = (col, lw, dash) => { x.strokeStyle = col; x.lineWidth = lw; x.setLineDash(dash || []); x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); x.setLineDash([]); };
+        x.lineCap = 'round';
+        if (st.mat === 'foam') { line(VZ.rgba('#C7B48E', 0.35), 13); line('#C7B48E', 7, [1, 7]); }
+        else if (st.mat === 'black') { line(P.steel, 9); line('#050608', 6.5); }
+        else if (st.mat === 'wood') { line('#8A6238', 9); line('#C9995F', 5); }
+        else if (st.mat === 'white') { line(P.iron, 9); line('#FFFFFF', 6); }
+        else { line(P.iron, 9); line('#C9D2E0', 6); line('#FFFFFF', 1.5); }
+        x.lineCap = 'butt';
+        x.strokeStyle = VZ.rgba(P.text, 0.35); x.lineWidth = 1; x.setLineDash([2, 3]); x.beginPath(); x.arc(OX + st.tx * K, OY - st.ty * K, 9 * K, 0, 7); x.stroke(); x.setLineDash([]);
+        /* o'lchovlar tarixi: asos chizig'idan to'ldirilgan maydon; topilmagan o'lchov — qizil belgi */
+        const hs = st.hist.slice(-120), by = 380, py = v => by - clamp(v == null ? 0 : v, 0, 100) * 0.55;
+        x.strokeStyle = P.line2; x.beginPath(); x.moveTo(20, by + 0.5); x.lineTo(620, by + 0.5); for (let d = 0; d <= 90; d += 10) { x.moveTo(OX + d * K + 0.5, by); x.lineTo(OX + d * K + 0.5, by + 5); } x.stroke();
+        if (hs.length > 1) {
+          x.beginPath(); x.moveTo(20, by); hs.forEach((v, i) => x.lineTo(20 + i * 5, py(v))); x.lineTo(20 + (hs.length - 1) * 5, by); x.closePath();
+          const g = x.createLinearGradient(0, by - 55, 0, by); g.addColorStop(0, VZ.rgba(P.ok, 0.3)); g.addColorStop(1, VZ.rgba(P.ok, 0.02)); x.fillStyle = g; x.fill();
+          x.strokeStyle = P.ok; x.lineWidth = 1.5; x.beginPath(); hs.forEach((v, i) => { i ? x.lineTo(20 + i * 5, py(v)) : x.moveTo(20 + i * 5, py(v)); }); x.stroke();
+          x.fillStyle = P.bad; hs.forEach((v, i) => { if (v == null) x.fillRect(20 + i * 5 - 1, by - 3, 2, 3); });
+        }
+        x.fillStyle = P.dim; x.font = VZ.mono(10, 500); x.textAlign = 'center'; for (let d = 10; d <= 90; d += 10) x.fillText(d + ' см', OX + d * K, 403); x.textAlign = 'left';
       }
       function tick() {
         const m = measure();
@@ -110,18 +130,27 @@
       try { const d = JSON.parse(sessionStorage.getItem(DK)); if (d && isFinite(d.R) && [d.obst, d.ramps, d.vents].every(Array.isArray)) Object.assign(M, { id: d.id || M.id, name: String(d.name || M.name).slice(0, 24), R: Math.max(70, Math.min(160, +d.R)), obst: d.obst, ramps: d.ramps, vents: d.vents }); } catch (e) { /* qoralama yo'q yoki buzilgan */ }
       const keep = () => { try { sessionStorage.setItem(DK, JSON.stringify(M)); } catch (e) { /* e'tiborsiz */ } };
       const ed = { tool: 'pillar', dir: 0, sel: null };
-      const Q = Math.min(3, Math.ceil((window.devicePixelRatio || 1) * 1.25)); const cv = document.createElement('canvas'); cv.width = cv.height = 560 * Q; cv.style.cssText = 'width:100%;max-width:560px;display:block;margin:auto;touch-action:none;background:#10131B;border-radius:12px'; viz.append(cv);
-      const k = () => 270 / M.R, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+      const Q = Math.min(3, Math.ceil((window.devicePixelRatio || 1) * 1.25)); const cv = document.createElement('canvas'); cv.width = cv.height = 560 * Q; cv.style.cssText = 'width:auto;height:auto;max-width:100%;max-height:100%;display:block;margin:auto;position:relative;top:50%;transform:translateY(-50%);touch-action:none;background:transparent;border-radius:12px'; viz.append(cv); /* kvadrat nisbat — maydon aylana bo'lib ko'rinadi */
+      const k = () => 262 / M.R, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
       const items = () => [...M.obst.map(o => ({ t: 'pillar', o, r: o.r })), ...M.ramps.map(o => ({ t: 'ramp', o, r: Math.max(o.len, o.wid) / 2 })), ...M.vents.map(o => ({ t: 'vent', o, r: o.r }))];
       function draw() {
         keep();
-        const x = cv.getContext('2d'), c = 280, K = k(); x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 560, 560);
-        x.fillStyle = '#1B202C'; x.beginPath(); x.arc(c, c, M.R * K, 0, 7); x.fill(); x.strokeStyle = '#eab308'; x.lineWidth = 5; x.setLineDash([10, 8]); x.stroke(); x.setLineDash([]);
-        x.strokeStyle = 'rgba(255,255,255,0.07)'; x.lineWidth = 1; for (const f of [0.25, 0.5, 0.75]) { x.beginPath(); x.arc(c, c, M.R * K * f, 0, 7); x.stroke(); }
-        for (const o of M.obst) { x.fillStyle = '#374151'; x.strokeStyle = o === ed.sel ? '#fff' : '#facc15'; x.lineWidth = 3; x.beginPath(); x.arc(c + o.x * K, c + o.y * K, o.r * K, 0, 7); x.fill(); x.stroke(); }
-        for (const o of M.ramps) { x.save(); x.translate(c + o.x * K, c + o.y * K); x.rotate(Math.atan2(o.dy, o.dx)); x.fillStyle = '#f59e0b'; x.fillRect(-o.len / 2 * K, -o.wid / 2 * K, o.len * K, o.wid * K); if (o === ed.sel) { x.strokeStyle = '#fff'; x.lineWidth = 3; x.strokeRect(-o.len / 2 * K, -o.wid / 2 * K, o.len * K, o.wid * K); } x.strokeStyle = '#7c2d12'; x.lineWidth = 3; x.beginPath(); x.moveTo(-5 * K, 0); x.lineTo(6 * K, 0); x.lineTo(1 * K, -5 * K); x.moveTo(6 * K, 0); x.lineTo(1 * K, 5 * K); x.stroke(); x.restore(); }
-        for (const o of M.vents) { x.fillStyle = '#7c2d12'; x.strokeStyle = o === ed.sel ? '#fff' : '#ef4444'; x.lineWidth = 4; x.beginPath(); x.arc(c + o.x * K, c + o.y * K, o.r * K, 0, 7); x.fill(); x.stroke(); }
-        x.fillStyle = '#60a5fa'; x.beginPath(); x.arc(c - 34 * K, c - 14 * K, 6, 0, 7); x.arc(c - 34 * K, c + 14 * K, 6, 0, 7); x.fill(); x.fillStyle = '#fb923c'; x.beginPath(); x.arc(c + 34 * K, c - 14 * K, 6, 0, 7); x.arc(c + 34 * K, c + 14 * K, 6, 0, 7); x.fill();
+        const x = cv.getContext('2d'), c = 280, K = k(), VZ = UI.viz, P = VZ.P; x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 560, 560);
+        /* maydon: mat qora disk, po'lat chegara, masofa halqalari va tashqi shkala */
+        const RR = M.R * K, g = x.createRadialGradient(c, c, 0, c, c, RR); g.addColorStop(0, '#12151D'); g.addColorStop(1, '#07080B');
+        x.fillStyle = g; x.beginPath(); x.arc(c, c, RR, 0, 7); x.fill(); x.strokeStyle = P.ice; x.lineWidth = 3; x.stroke();
+        VZ.ticks(x, c, c, RR + 3, 0, Math.PI * 2, Math.PI / 36, { len: 3, major: 3, color: 'rgba(255,255,255,0.22)' });
+        x.strokeStyle = 'rgba(255,255,255,0.07)'; x.lineWidth = 1; for (const f of [0.25, 0.5, 0.75]) { x.beginPath(); x.arc(c, c, RR * f, 0, 7); x.stroke(); }
+        x.setLineDash([2, 5]); x.beginPath(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.moveTo(c + Math.cos(a) * RR * 0.12, c + Math.sin(a) * RR * 0.12); x.lineTo(c + Math.cos(a) * RR, c + Math.sin(a) * RR); } x.stroke(); x.setLineDash([]);
+        const selRing = (px, py, r) => { x.strokeStyle = P.accent; x.lineWidth = 2; x.setLineDash([5, 4]); x.beginPath(); x.arc(px, py, r + 5, 0, 7); x.stroke(); x.setLineDash([]); };
+        /* kolonna: karbon silindr, ichki halqa bilan */
+        for (const o of M.obst) { const px = c + o.x * K, py = c + o.y * K, r = o.r * K; x.fillStyle = P.panel2; x.strokeStyle = P.steel; x.lineWidth = 2; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.stroke(); x.strokeStyle = VZ.rgba(P.steel, 0.45); x.lineWidth = 1; x.beginPath(); x.arc(px, py, r * 0.55, 0, 7); x.stroke(); VZ.hatch(x, px - r * 0.36, py - r * 0.36, r * 0.72, r * 0.72, VZ.rgba(P.steel, 0.4), 4); if (o === ed.sel) selRing(px, py, r); }
+        /* rampa: po'lat plita, ko'tarilish yo'nalishini ko'rsatuvchi uchburchak belgilar */
+        for (const o of M.ramps) { x.save(); x.translate(c + o.x * K, c + o.y * K); x.rotate(Math.atan2(o.dy, o.dx)); const L = o.len * K, W = o.wid * K; const rg = x.createLinearGradient(-L / 2, 0, L / 2, 0); rg.addColorStop(0, '#2A303D'); rg.addColorStop(1, '#9AA8BD'); x.fillStyle = rg; UI.roundRect(x, -L / 2, -W / 2, L, W, 3); x.fill(); x.strokeStyle = o === ed.sel ? P.accent : 'rgba(255,255,255,0.3)'; x.lineWidth = o === ed.sel ? 2.5 : 1; x.stroke(); x.strokeStyle = P.accent; x.lineWidth = 2; x.lineJoin = 'round'; x.beginPath(); for (const u of [-0.25, 0.05, 0.35]) { x.moveTo(L * u - 3, -W * 0.28); x.lineTo(L * u + 4, 0); x.lineTo(L * u - 3, W * 0.28); } x.stroke(); x.lineJoin = 'miter'; x.restore(); }
+        /* olov forsunkasi: qizil halqa va nursimon chiziqlar */
+        for (const o of M.vents) { const px = c + o.x * K, py = c + o.y * K, r = o.r * K; x.fillStyle = 'rgba(255,77,77,0.12)'; x.strokeStyle = P.bad; x.lineWidth = 2; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.stroke(); x.lineWidth = 1.5; x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; x.moveTo(px + Math.cos(a) * r * 0.35, py + Math.sin(a) * r * 0.35); x.lineTo(px + Math.cos(a) * r * 0.72, py + Math.sin(a) * r * 0.72); } x.stroke(); x.fillStyle = P.accent2; x.beginPath(); x.arc(px, py, Math.max(2, r * 0.16), 0, 7); x.fill(); if (o === ed.sel) selRing(px, py, r); }
+        /* start joylari: chapda oq jamoa, o'ngda to'q sariq jamoa */
+        for (const sy of [-14, 14]) { VZ.bot(x, c - 34 * K, c + sy * K, 0, 9, P.ice, { eyes: false, shadow: false }); VZ.bot(x, c + 34 * K, c + sy * K, Math.PI, 9, P.accent, { eyes: false, shadow: false }); }
       }
       const pos = e => { const b = cv.getBoundingClientRect(), K = k(); return { x: ((e.clientX - b.left) * 560 / b.width - 280) / K, y: ((e.clientY - b.top) * 560 / b.height - 280) / K }; };
       const hit = p => { const its = items(); for (let i = its.length - 1; i >= 0; i--) if (Math.hypot(its[i].o.x - p.x, its[i].o.y - p.y) < its[i].r) return its[i]; return null; };
@@ -150,14 +179,15 @@
         l.forEach(m => saved.append(h('div', { style: 'display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap' }, h('b', { style: 'flex:1;min-width:110px' }, m.name + ' · R ' + m.R), btn('Открыть', () => { Object.assign(M, JSON.parse(JSON.stringify(m))); nameIn.value = M.name; rS.value = M.R; ed.sel = null; syncSel(); draw(); }), btn('Играть', () => play(m.id)), btn('Удалить', () => { SumoMaps.remove(m.id); renderSaved(); }))));
       }
       function save() { const copy = JSON.parse(JSON.stringify(M)); if (!copy.obst.length && !copy.ramps.length && !copy.vents.length) { msg.textContent = 'Добавьте хотя бы один объект.'; return null; } SumoMaps.save(copy); msg.textContent = 'Карта сохранена: «' + copy.name + '».'; renderSaved(); return copy; }
-      function play(id) { try { localStorage.setItem('sumolab.pickMap', id); } catch (e) { } location.hash = '#/build/arena'; }
+      function play(id) { try { localStorage.setItem('sumolab.pickMap', id); } catch (e) { } SumoNav.go('/build/arena'); }
       const rS = slider({ label: 'Радиус арены', min: 70, max: 160, step: 5, value: M.R, unit: ' см', onInput: v => { M.R = v; for (const l of [M.obst, M.ramps, M.vents]) for (const o of l) { const m = Math.hypot(o.x, o.y); if (m > M.R - 8) { o.x *= (M.R - 8) / m; o.y *= (M.R - 8) / m; } } draw(); } });
       side.append(card('Инструменты', seg({ options: [['pillar', 'Колонна'], ['ramp', 'Рампа'], ['vent', 'Огонь'], ['erase', 'Ластик']], value: ed.tool, onChange: v => { ed.tool = v; } }).el,
         h('div', { style: 'margin-top:8px' }, h('b', null, 'Направление новой рампы')), seg({ options: [['0', '→'], ['1', '↓'], ['2', '←'], ['3', '↑']], value: '0', onChange: v => { ed.dir = +v; } }).el, rS.el, sizeBox,
         h('div', { style: 'margin-top:10px' }, h('b', null, 'Название')), nameIn,
         h('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' }, btn('Сохранить', save, 'sm'), btn('Сохранить и играть', () => { const m = save(); if (m) play(m.id); }, 'sm'), btn('Очистить', () => { M.obst = []; M.ramps = []; M.vents = []; ed.sel = null; syncSel(); draw(); }, 'sm')), msg));
-      below.append(card('Мои арены', saved), card('Подсказки', h('ul', null, h('li', null, 'Старт: синие точки слева, оранжевые справа. Не загораживайте их.'), h('li', null, 'Колонны закрывают обзор датчикам и заставляют роботов объезжать препятствия.'), h('li', null, 'Рампа подбрасывает робота, если он въедет на неё быстрее 12 см/с.'), h('li', null, 'Форсунки горят 2,2 с каждые 5 с и наносят 8 урона/с.'), h('li', null, 'Максимум 30 объектов на арену.'))));
+      below.append(card('Мои арены', saved), card('Подсказки', h('ul', null, h('li', null, 'Старт: белые роботы слева, оранжевые справа. Не загораживайте их.'), h('li', null, 'Колонны закрывают обзор датчикам и заставляют роботов объезжать препятствия.'), h('li', null, 'Рампа подбрасывает робота, если он въедет на неё быстрее 12 см/с.'), h('li', null, 'Форсунки горят 2,2 с каждые 5 с и наносят 8 урона/с.'), h('li', null, 'Максимум 30 объектов на арену.'))));
       renderSaved(); draw();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cv.isConnected) draw(); });
     },
   });
 
@@ -173,24 +203,46 @@
       const T = THREE; let list = lsGet('sumolab.replays', []), rp = null, root = null, bots = [], fx = [], idx = 0;
       const P = { t: 0, play: true, speed: 1, cam: 'free', theta: 0.9 };
       const v = Viewer(viz, { view: [0.9, 0.95, 150], target: [0, 0, 0], grid: 0, onFrame: onFrame });
-      function lab(text, color) { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.fillStyle = 'rgba(15,23,42,0.8)'; x.fillRect(0, 0, 256, 64); x.fillStyle = color; x.fillRect(0, 0, 8, 64); x.fillStyle = '#fff'; x.font = 'bold 28px sans-serif'; x.fillText(text.slice(0, 14), 18, 42); const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthTest: false })); s.scale.set(16, 4, 1); return s; }
+      const VZ = UI.viz, PZ = VZ.P, hex = c => new T.Color(c);
+      const std = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6, metalness: 0.1 }, o));
+      /* ism yorlig'i: to'q plashka, chapda jamoa rangidagi kvadrat belgi */
+      function lab(text, color) {
+        const c = document.createElement('canvas'); c.width = 320; c.height = 72; const x = c.getContext('2d');
+        x.fillStyle = 'rgba(9,11,17,0.9)'; UI.roundRect(x, 2, 2, 316, 68, 10); x.fill(); x.strokeStyle = 'rgba(255,255,255,0.22)'; x.lineWidth = 2; x.stroke();
+        x.fillStyle = color; x.fillRect(20, 26, 20, 20); x.fillStyle = '#E8EEF7'; x.font = VZ.sans(30, 700); x.textBaseline = 'middle'; x.fillText(text.slice(0, 14), 54, 38);
+        const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthTest: false })); s.scale.set(11.6, 2.6, 1); return s;
+      }
+      const ringMesh = (r0, r1, c, y) => { const m = new T.Mesh(new T.RingGeometry(r0, r1, 96), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
       function load(i) {
         if (root) { v.scene.remove(root); root = null; } bots = []; fx = []; idx = 0; P.t = 0; rp = list[i] || null; if (!rp) return;
         root = new T.Group(); v.scene.add(root); const R = rp.R;
-        const floor = new T.Mesh(new T.CylinderGeometry(R, R, 2, 96), new T.MeshStandardMaterial({ color: 0x2a2f38, roughness: 0.7 })); floor.position.y = -1; root.add(floor);
-        const wall = new T.Mesh(new T.CylinderGeometry(R + 1, R + 1, 6, 96, 1, true), new T.MeshStandardMaterial({ color: 0x3a404b, side: T.DoubleSide })); wall.position.y = 3; root.add(wall);
-        const rim = new T.Mesh(new T.TorusGeometry(R + 1, 0.8, 8, 120), new T.MeshStandardMaterial({ color: 0xeab308 })); rim.rotation.x = Math.PI / 2; rim.position.y = 6; root.add(rim);
-        for (const o of rp.obst) { const m = new T.Mesh(new T.CylinderGeometry(o.r, o.r, o.r * 1.6, 24), new T.MeshStandardMaterial({ color: 0x1f2937 })); m.position.set(o.x, o.r * 0.8, o.y); root.add(m); const c = new T.Mesh(new T.CylinderGeometry(o.r * 1.02, o.r * 1.02, 0.6, 24), new T.MeshStandardMaterial({ color: 0xfacc15 })); c.position.set(o.x, o.r * 1.0, o.y); root.add(c); }
-        for (const o of rp.ramps) { const sh = new T.Shape(); sh.moveTo(-o.len / 2, 0); sh.lineTo(o.len / 2, 0); sh.lineTo(o.len / 2, 3.4); sh.lineTo(-o.len / 2, 0); const g = new T.ExtrudeGeometry(sh, { depth: o.wid, bevelEnabled: false }); g.translate(0, 0, -o.wid / 2); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xf59e0b })); m.position.set(o.x, 0, o.y); m.rotation.y = -Math.atan2(o.dy, o.dx); root.add(m); }
-        for (const o of rp.vents) { const m = new T.Mesh(new T.CylinderGeometry(o.r, o.r, 0.4, 32), new T.MeshStandardMaterial({ color: 0x7c2d12, emissive: 0xef4444, emissiveIntensity: 0.4 })); m.position.set(o.x, 0.2, o.y); root.add(m); }
+        /* maydon: mat qora disk; sumoda — oq chegara va to'q sariq start chiziqlari, jangda — po'lat to'siq */
+        const floor = new T.Mesh(new T.CylinderGeometry(R, R + 0.4, 2.5, 96), std(0x08090c, { roughness: 0.75 })); floor.position.y = -1.25; floor.receiveShadow = true; root.add(floor);
+        for (const f of [0.26, 0.52, 0.78]) root.add(ringMesh(R * f - 0.12, R * f + 0.12, 0x232833, 0.02));
+        if (rp.battle) {
+          const wall = new T.Mesh(new T.CylinderGeometry(R + 1, R + 1, 6, 96, 1, true), std(0x2a303d, { side: T.DoubleSide, metalness: 0.5, roughness: 0.45 })); wall.position.y = 3; root.add(wall);
+          const rim = new T.Mesh(new T.TorusGeometry(R + 1, 0.6, 8, 120), std(0xe8eef7, { metalness: 0.6, roughness: 0.3 })); rim.rotation.x = Math.PI / 2; rim.position.y = 6; root.add(rim);
+        } else {
+          root.add(ringMesh(R - 2.5, R, 0xf4f6fa, 0.03));
+          for (const sx of [-1, 1]) { const ln = new T.Mesh(new T.PlaneGeometry(1, 10), new T.MeshBasicMaterial({ color: hex(PZ.accent) })); ln.rotation.x = -Math.PI / 2; ln.position.set(sx * 5.5, 0.03, 0); root.add(ln); }
+        }
+        const accentM = std(hex(PZ.accent), { roughness: 0.45 }), carbon = std(0x171b24, { roughness: 0.7, metalness: 0.3 }), steel = std(0xc9d2e0, { metalness: 0.75, roughness: 0.3 });
+        for (const o of rp.obst) { const m = new T.Mesh(new T.CylinderGeometry(o.r, o.r * 1.06, o.r * 1.6, 28), carbon); m.position.set(o.x, o.r * 0.8, o.y); m.castShadow = true; root.add(m); const c = new T.Mesh(new T.CylinderGeometry(o.r * 1.02, o.r * 1.02, 0.5, 28), accentM); c.position.set(o.x, o.r * 1.35, o.y); root.add(c); const cap = new T.Mesh(new T.CylinderGeometry(o.r * 0.7, o.r * 0.9, 0.5, 28), steel); cap.position.set(o.x, o.r * 1.6 + 0.2, o.y); root.add(cap); }
+        for (const o of rp.ramps) { const sh = new T.Shape(); sh.moveTo(-o.len / 2, 0); sh.lineTo(o.len / 2, 0); sh.lineTo(o.len / 2, 3.4); sh.lineTo(-o.len / 2, 0); const g = new T.ExtrudeGeometry(sh, { depth: o.wid, bevelEnabled: false }); g.translate(0, 0, -o.wid / 2); const m = new T.Mesh(g, steel); m.position.set(o.x, 0, o.y); m.rotation.y = -Math.atan2(o.dy, o.dx); m.castShadow = true; root.add(m); }
+        for (const o of rp.vents) { const m = new T.Mesh(new T.CylinderGeometry(o.r, o.r, 0.4, 32), std(0x1a0d0c, { emissive: hex(PZ.bad), emissiveIntensity: 0.25 })); m.position.set(o.x, 0.2, o.y); root.add(m); root.add(ringMesh(o.r * 0.78, o.r * 0.92, hex(PZ.bad), 0.45).translateX(o.x).translateY(-o.y)); }
         rp.robots.forEach((r, n) => {
-          const g = new T.Group(), col = new T.Color(r.color || '#888'); g.add(new T.Mesh(new T.BoxGeometry(10, 3.4, 10), new T.MeshStandardMaterial({ color: col, roughness: 0.5 })));
-          const wd = new T.Mesh(new T.BoxGeometry(2.4, 0.5, 9.6), new T.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.7, roughness: 0.3 })); wd.position.set(5.6, -0.8, 0); wd.rotation.z = -0.5; g.add(wd);
-          g.children[0].position.y = 2.2; wd.position.y = 1.3; const tcol = r.team === 1 ? '#fb923c' : '#60a5fa'; const nm = lab(r.name, tcol); nm.position.y = 11; g.add(nm);
-          const hp = new T.Sprite(new T.SpriteMaterial({ color: 0x22c55e, depthTest: false })); hp.center.set(0, 0.5); hp.scale.set(10, 0.9, 1); hp.position.set(-5, 8.4, 0); g.add(hp); root.add(g); bots.push({ g, hp, dead: false, mat: g.children[0].material });
+          /* robot: karbon shassi, g'ildiraklar, rangli qobiq va old pona */
+          const g = new T.Group(), shell = std(new T.Color(r.color || '#888'), { roughness: 0.45 });
+          const base = new T.Mesh(new T.BoxGeometry(9.6, 1.1, 8), carbon); base.position.y = 1.1; base.castShadow = true; g.add(base);
+          const body = new T.Mesh(new T.BoxGeometry(7.6, 2.3, 6.8), shell); body.position.set(-0.6, 2.8, 0); body.castShadow = true; g.add(body);
+          for (const sz of [-1, 1]) { const wh = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, 1.4, 20), std(0x07080b, { roughness: 0.9 })); wh.rotation.x = Math.PI / 2; wh.position.set(-1.2, 1.5, sz * 4.5); wh.castShadow = true; g.add(wh); }
+          const wd = new T.Mesh(new T.BoxGeometry(3, 0.4, 9.8), steel); wd.position.set(5.2, 1.0, 0); wd.rotation.z = -0.5; g.add(wd);
+          const tcol = r.team === 1 ? PZ.accent : r.team === 0 ? PZ.ice : (r.color || PZ.steel); const nm = lab(r.name, tcol); nm.position.y = 9.6; g.add(nm);
+          const hp = new T.Sprite(new T.SpriteMaterial({ color: hex(PZ.ok), depthTest: false })); hp.center.set(0, 0.5); hp.scale.set(10, 0.6, 1); hp.position.set(-5, 7.4, 0); hp.visible = r.maxHp > 0; g.add(hp); root.add(g); bots.push({ g, hp, dead: false, mat: shell });
         });
         scrub.max = rp.frames[rp.frames.length - 1][0]; scrub.value = 0; info();
       }
+      const camR = () => Math.max(96, (rp ? rp.R : 38.5) * 1.35);
       function pose(t) {
         const F = rp.frames; while (idx < F.length - 2 && F[idx + 1][0] <= t) idx++; while (idx > 0 && F[idx][0] > t) idx--;
         const a = F[idx], b = F[Math.min(idx + 1, F.length - 1)], u = b[0] > a[0] ? clamp((t - a[0]) / (b[0] - a[0]), 0, 1) : 0;
@@ -201,8 +253,8 @@
         const ps = pose(P.t); let mx = 0, mz = 0;
         ps.forEach((p, i) => {
           const b = bots[i], r = rp.robots[i], ko = p.hp <= 0.5 && r.maxHp > 0;
-          b.g.position.set(p.x, 0, p.y); b.g.rotation.set(0, -p.a, 0); if (p.flip) { b.g.position.y = 6; b.g.rotateZ(-0.6); } if (ko) { b.g.rotation.z = 0.5; b.mat.color.setHex(0x1f2937); b.hp.visible = false; if (!b.dead) { b.dead = true; const e = new T.Mesh(new T.SphereGeometry(3, 14, 10), new T.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.9, depthWrite: false })); e.position.set(p.x, 4, p.y); root.add(e); fx.push({ m: e, t: 0 }); } } else { b.dead = false; b.hp.visible = true; b.mat.color.set(r.color || '#888'); }
-          const f = r.maxHp ? clamp(p.hp / r.maxHp, 0, 1) : 1; b.hp.scale.x = 10 * f; b.hp.material.color.setHex(f > 0.5 ? 0x22c55e : f > 0.25 ? 0xf59e0b : 0xef4444); mx += p.x; mz += p.y;
+          b.g.position.set(p.x, 0, p.y); b.g.rotation.set(0, -p.a, 0); if (p.flip) { b.g.position.y = 6; b.g.rotateZ(-0.6); } if (ko) { b.g.rotation.z = 0.5; b.mat.color.setHex(0x2a303d); b.hp.visible = false; if (!b.dead) { b.dead = true; const e = new T.Mesh(new T.SphereGeometry(3, 14, 10), new T.MeshBasicMaterial({ color: hex(PZ.accent), transparent: true, opacity: 0.9, depthWrite: false })); e.position.set(p.x, 4, p.y); root.add(e); fx.push({ m: e, t: 0 }); } } else { b.dead = false; b.hp.visible = r.maxHp > 0; b.mat.color.set(r.color || '#888'); }
+          const f = r.maxHp ? clamp(p.hp / r.maxHp, 0, 1) : 1; b.hp.scale.x = 10 * f; b.hp.material.color.set(f > 0.5 ? PZ.ok : f > 0.25 ? PZ.warn : PZ.bad); mx += p.x; mz += p.y;
         });
         for (const e of fx) { e.t += dt * Math.max(P.speed, 0.3); e.m.scale.setScalar(1 + e.t * 12); e.m.material.opacity = Math.max(0, 0.9 - e.t * 1.6); e.m.visible = e.t < 0.6; }
         mx /= Math.max(1, ps.length); mz /= Math.max(1, ps.length);
@@ -212,16 +264,16 @@
       }
       const scrub = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: 0, style: 'width:100%', oninput: e => { P.t = +e.target.value; idx = 0; } });
       const timeTxt = h('div', { class: 'mono' }, '0.0 / 0.0 с'), playBtn = btn('⏸ Пауза', () => { P.play = !P.play; if (P.play && rp && P.t >= rp.frames[rp.frames.length - 1][0] - 0.05) P.t = 0; playBtn.textContent = P.play ? '⏸ Пауза' : '▶ Играть'; }, 'sm');
-      const sel = h('select', { style: 'width:100%;padding:6px 8px;border-radius:8px;background:transparent;color:inherit', onchange: e => { load(+e.target.value); camBox(); } });
+      const sel = h('select', { style: 'width:100%;padding:6px 8px;border-radius:8px;background:transparent;color:inherit', onchange: e => { load(+e.target.value); camBox(); if (rp) { P.cam = 'free'; camBox(); v.focus([0, 0, 0], camR(), P.theta, 0.95); } } });
       const infoEl = h('div', { style: 'color:var(--muted);margin:6px 0' }, ''), camHost = h('div', null);
       function info() { if (!rp) return; infoEl.textContent = (rp.battle ? 'Бой роботов' : 'Сумо') + ' · ' + (rp.winner ? 'победил ' + rp.winner : 'ничья') + ' · ' + rp.reason; }
       function camBox() {
         camHost.innerHTML = ''; if (!rp) return; const opts = [['free', 'Свободная'], ['top', 'Сверху'], ['side', 'Сбоку'], ['cinema', 'Кино']].concat(rp.robots.map((r, i) => ['f' + i, '→ ' + r.name.slice(0, 10)]));
-        camHost.append(seg({ options: opts, value: P.cam, onChange: m => { P.cam = m; if (m === 'top') v.focus([0, 0, 0], rp.R * 1.8, 0.01, 0.13); else if (m === 'side') v.focus([0, 3, 0], rp.R * 1.3, 0.9, 1.35); else if (m === 'free') v.focus([0, 0, 0], rp.R * 1.2, P.theta, 0.95); } }).el);
+        camHost.append(seg({ options: opts, value: P.cam, onChange: m => { P.cam = m; if (m === 'top') v.focus([0, 0, 0], rp.R * 1.8, 0.01, 0.13); else if (m === 'side') v.focus([0, 3, 0], rp.R * 1.3, 0.9, 1.35); else if (m === 'free') v.focus([0, 0, 0], camR(), P.theta, 0.95); } }).el);
       }
       function refresh() {
         list = lsGet('sumolab.replays', []); sel.innerHTML = ''; list.forEach((r, i) => sel.append(h('option', { value: String(i) }, new Date(r.date).toLocaleString({ uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' }[(window.SumoI18n && SumoI18n.lang) || 'uz'], { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.robots.map(x => x.name).join(' vs ').slice(0, 40))));
-        if (list.length) { load(0); camBox(); v.focus([0, 0, 0], list[0].R * 1.2, 0.9, 0.95); } else { rp = null; infoEl.textContent = 'Записей пока нет: проведите бой в 3D-арене, и он появится здесь.'; }
+        if (list.length) { load(0); camBox(); v.focus([0, 0, 0], camR(), 0.9, 0.95); } else { rp = null; infoEl.textContent = 'Записей пока нет: проведите бой в 3D-арене, и он появится здесь.'; }
       }
       const speeds = seg({ options: [['0.25', '0,25×'], ['0.5', '0,5×'], ['1', '1×'], ['2', '2×'], ['4', '4×']], value: '1', onChange: s => { P.speed = +s; } }).el;
       const photo = btn('📷 Фото кадра', () => { const a = document.createElement('a'); a.href = v.snapshot(); a.download = 'sumolab-replay.png'; a.click(); }, 'sm');
@@ -241,14 +293,19 @@
     intro: 'Все детали конструктора с массой, размерами, прочностью, питанием и 3D-моделью. Любую модель можно сфотографировать.',
     mount(body) {
       if (!has3D()) { body.append(h('div', { class: 'warn' }, 'Для библиотеки нужен WebGL и библиотека three.js.')); return; }
+      if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false; /* ranglar har doim bir xil (sRGB) o'qilsin */
       Parts3D.init(); const T = THREE, ALL = Parts3D.PARTS.slice();
       const CAT = { asos: 'Корпуса, клинья, оружие', harakat: 'Моторы, колёса, привод', quvvat: 'Питание', miya: 'Мозг и драйверы', sensor: 'Датчики', boshqa: 'Прочее' };
       const { viz, side, below } = layout(body, { hint: 'Вращайте деталь мышью' });
       let cur = null, spin = true;
-      const v = Viewer(viz, { view: [0.8, 1.0, 24], target: [0, 1.5, 0], grid: 30, onFrame(dt) { if (cur && spin) cur.rotation.y += dt * 0.6; } });
+      let pop = 1, baseY = 0; const easeOut = (k) => 1 - Math.pow(1 - Math.min(1, k), 3);
+      /* detal aylanma stol markazida turadi; yangi detal yuqoridan "tushib" joylashadi */
+      const v = Viewer(viz, { view: [0.8, 1.0, 24], target: [0, 1.7, 0], grid: 30, turntable: true, onFrame(dt) { if (cur && pop < 1) { pop = Math.min(1, pop + dt / 0.45); const e = easeOut(pop); cur.scale.setScalar(2.2 * (0.8 + 0.2 * e)); cur.position.y = baseY + (1 - e) * 1.4; } } });
       const nm = h('h3', null, ''), box = h('div', null), lst = h('div', { style: 'max-height:340px;overflow:auto' });
       function show(p) {
-        if (cur) v.scene.remove(cur); cur = p.build(); cur.scale.setScalar(2.2); cur.position.set(-2, 0, 0); v.scene.add(cur); nm.textContent = p.name; box.innerHTML = '';
+        if (cur) v.platter.remove(cur); cur = p.build(); cur.scale.setScalar(2.2);
+        { const bb = new T.Box3().setFromObject(cur), cc = bb.getCenter(new T.Vector3()); baseY = -bb.min.y; cur.position.set(-cc.x, baseY, -cc.z); pop = 0; v.platter.add(cur); const sz = bb.getSize(new T.Vector3()); v.focus([0, sz.y * 0.45, 0], Math.max(16, Math.min(80, sz.length() * 1.75))); }
+        nm.textContent = p.name; box.innerHTML = '';
         const rows = [['Масса', p.mass + ' г'], ['Размер', p.size || '—'], ['Прочность', (p.hp || '—') + ' ед.'], ['Питание', p.volt || '—'], ['Цена', p.price || '—'], ['Категория', CAT[p.cat] || p.cat]]; if (p.dmgTxt) rows.push(['Оружие', p.dmgTxt]);
         box.append(h('table', { style: 'width:100%;border-collapse:collapse' }, h('tbody', null, ...rows.map(r => h('tr', null, h('td', { style: 'color:var(--muted);padding:2px 8px 2px 0;vertical-align:top' }, r[0]), h('td', null, r[1]))))), h('p', null, p.desc || ''), h('p', { style: 'color:var(--muted)' }, p.why || ''), p.pins && p.pins.length ? h('p', { style: 'font-size:12px' }, 'Выводы: ' + p.pins.join('; ')) : null);
       }
@@ -263,7 +320,7 @@
       const cats = [...new Set(ALL.map(p => p.cat))];
       const search = h('input', { type: 'search', placeholder: 'Поиск детали…', style: 'width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#444);background:transparent;color:inherit;margin-bottom:6px', oninput: e => { q = e.target.value.toLowerCase(); renderList(); } });
       side.append(card('Каталог (' + ALL.length + ')', search, seg({ options: [['all', 'Все']].concat(cats.map(c => [c, (CAT[c] || c).split(',')[0]])), value: 'all', onChange: c => { cat = c; renderList(); } }).el, lst));
-      below.append(card('Деталь', nm, box, h('div', { style: 'display:flex;gap:8px;margin-top:8px' }, btn('📷 Фото', () => { const a = document.createElement('a'); a.href = v.snapshot(); a.download = 'sumolab-' + nm.textContent.replace(/\s+/g, '_') + '.png'; a.click(); }, 'sm'), btn('Вращение', () => { spin = !spin; }, 'sm'))));
+      below.append(card('Деталь', nm, box, h('div', { style: 'display:flex;gap:8px;margin-top:8px' }, btn('📷 Фото', () => { const a = document.createElement('a'); a.href = v.snapshot(); a.download = 'sumolab-' + nm.textContent.replace(/\s+/g, '_') + '.png'; a.click(); }, 'sm'), btn('Вращение', () => { spin = !spin; v.spin = spin; }, 'sm'))));
       renderList(); show(ALL[0]);
       return () => v.dispose();
     },

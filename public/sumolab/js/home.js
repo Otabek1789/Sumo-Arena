@@ -50,17 +50,17 @@
     foot: { uz: "Brauzerda ishlaydi · o'rnatish shart emas", ru: 'Работает в браузере · установка не нужна', en: 'Runs in the browser · nothing to install' },
   };
   const SECS = [
-    ['robots', '#/robots/sizes', { uz: '3D robotlar', ru: '3D-роботы', en: '3D robots' },
+    ['robots', '/robots/sizes', { uz: '3D robotlar', ru: '3D-роботы', en: '3D robots' },
       { uz: "Mini, mikro va nano sinflar, gusenitsali va 4WD shassi, pichoq shakllari, og'ir robotlar.", ru: 'Классы мини, микро и нано, гусеницы и 4WD, формы отвала, тяжёлые роботы.', en: 'Mini, micro and nano classes, tracks and 4WD, blade shapes, heavy robots.' }],
-    ['battle', '#/battle/battle', { uz: 'Robot janglari', ru: 'Бои роботов', en: 'Robot battles' },
+    ['battle', '/battle/battle', { uz: 'Robot janglari', ru: 'Бои роботов', en: 'Robot battles' },
       { uz: "Qurollar, arenadagi to'siqlar va jang taktikasi — natijani darhol simulyatsiyada ko'ring.", ru: 'Оружие, препятствия арены и тактика боя — результат сразу виден в симуляции.', en: 'Weapons, arena hazards and fight tactics — see the result instantly in the simulation.' }],
-    ['lab', '#/lab/sensors', { uz: 'Laboratoriya', ru: 'Лаборатория', en: 'Lab' },
+    ['lab', '/lab/sensors', { uz: 'Laboratoriya', ru: 'Лаборатория', en: 'Lab' },
       { uz: "Sensorlar laboratoriyasi, arena muharriri, janglar takrori va detallar kutubxonasi.", ru: 'Лаборатория датчиков, редактор арены, повторы боёв и библиотека деталей.', en: 'Sensor lab, arena editor, fight replays and the parts library.' }],
-    ['sonar', '#/sonar/radar', { uz: 'Ultratovush', ru: 'Ультразвук', en: 'Ultrasound' },
+    ['sonar', '/sonar/radar', { uz: 'Ultratovush', ru: 'Ультразвук', en: 'Ultrasound' },
       { uz: "Radar, o'lchash masofasi, ko'rinmas jismlar va sensorlarning o'zaro xalaqiti.", ru: 'Радар, дальность, невидимые объекты и взаимные помехи датчиков.', en: 'Radar, range, invisible objects and sensor crosstalk.' }],
-    ['strategy', '#/strategy/dohyo', { uz: 'Strategiya', ru: 'Стратегия', en: 'Strategy' },
+    ['strategy', '/strategy/dohyo', { uz: 'Strategiya', ru: 'Стратегия', en: 'Strategy' },
       { uz: "Dohyo qoidalari, uch asosiy taktika, xatolar tahlili va sinf turniri.", ru: 'Правила дохё, три тактики, разбор ошибок и турнир класса.', en: 'Dohyo rules, three tactics, mistake analysis and a class tournament.' }],
-    ['build', '#/build/garage', { uz: "Robot yig'ish", ru: 'Сборка робота', en: 'Robot builder' },
+    ['build', '/build/garage', { uz: "Robot yig'ish", ru: 'Сборка робота', en: 'Robot builder' },
       { uz: "Detallarni tanlang, massani nazorat qiling, saqlang va 3D arenada sinab ko'ring.", ru: 'Подбирайте детали, следите за массой, сохраняйте и испытывайте на 3D-арене.', en: 'Pick parts, watch the mass, save and test on the 3D arena.' }],
   ];
   const STEPS = [
@@ -108,8 +108,8 @@
           h('h1', null, tx(TXT.h1a), ' ', h('em', null, tx(TXT.h1b))),
           h('p', { class: 'lead' }, tx(TXT.lead)),
           h('div', { class: 'btns' },
-            h('a', { class: 'btn pri', href: '#/robots/sizes' }, tx(TXT.start), h('span', { class: 'arr', 'aria-hidden': 'true' }, '→')),
-            h('a', { class: 'btn', href: '#/build/workshop/new-empty' }, tx(TXT.build))),
+            h('a', { class: 'btn pri', href: '/robots/sizes' }, tx(TXT.start), h('span', { class: 'arr', 'aria-hidden': 'true' }, '→')),
+            h('a', { class: 'btn', href: '/build/workshop/new-empty' }, tx(TXT.build))),
           h('div', { class: 'h-nums' },
             ...[[lessonCount, TXT.nLessons], [partCount + '+', TXT.nParts], [secCount, TXT.nSecs], ['3D', TXT.n3d]].map(([v, t]) => h('div', null, h('b', null, String(v)), h('span', null, tx(t)))))),
         h('div', { class: 'h-stage-wrap' },
@@ -134,7 +134,7 @@
       const ticker = h('div', { class: 'h-ticker', 'aria-hidden': 'true', 'data-no-i18n': '' }, h('div', { class: 'track' }, tickRow(), tickRow()));
       const cta = h('section', { class: 'h-cta rv', 'data-no-i18n': '' },
         h('div', null, h('h2', null, tx(TXT.ctaH)), h('p', null, tx(TXT.ctaP))),
-        h('div', { class: 'btns' }, h('a', { class: 'btn pri', href: '#/build/workshop/new-empty' }, tx(TXT.ctaB), h('span', { class: 'arr', 'aria-hidden': 'true' }, '→')), h('a', { class: 'btn', href: '#/build/arena' }, tx(TXT.ctaA))));
+        h('div', { class: 'btns' }, h('a', { class: 'btn pri', href: '/build/workshop/new-empty' }, tx(TXT.ctaB), h('span', { class: 'arr', 'aria-hidden': 'true' }, '→')), h('a', { class: 'btn', href: '/build/arena' }, tx(TXT.ctaA))));
       body.append(h('div', { class: 'home' }, hero, ticker,
         h('section', null, head(TXT.secKick, TXT.secH, TXT.secP), bento),
         h('section', null, head(TXT.pathKick, TXT.pathH, TXT.pathP), steps), cta,

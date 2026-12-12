@@ -1,0 +1,98 @@
+[
+ {
+  "src": "Белый",
+  "ru": "Белый",
+  "uz": "Oq",
+  "en": "White"
+ },
+ {
+  "src": "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
+  "ru": "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
+  "uz": "Uchta strategiya mavjud: to'g'ridan-to'g'ri hujum, aylanib o'tib yondan zarba berish, kutish va qarshi hujum. Oq va to'q sariq robotlar uchun strategiya tanlang, jangni boshlang, so'ng yuzlab jangdan iborat seriya o'tkazib, statistikani o'rganing.",
+  "en": "Three strategies are available: direct attack, flanking with a side hit, and waiting to counterattack. Choose a strategy for the white and orange robots, start the match, then run a series of hundreds of matches and study the statistics."
+ },
+ {
+  "src": "Сектор перед роботом показывает область обнаружения соперника",
+  "ru": "Сектор перед роботом показывает область обнаружения соперника",
+  "uz": "Robot oldidagi sektor raqibni aniqlash hududini ko'rsatadi",
+  "en": "The sector in front of the robot shows the opponent detection area"
+ },
+ {
+  "src": "Oq g'alabalari",
+  "ru": "Победы белого",
+  "uz": "Oq g'alabalari",
+  "en": "White wins"
+ },
+ {
+  "src": "Oq robot",
+  "ru": "Белый робот",
+  "uz": "Oq robot",
+  "en": "White robot"
+ },
+ {
+  "src": "Oq: {0}",
+  "ru": "Белый: {0}",
+  "uz": "Oq: {0}",
+  "en": "White: {0}"
+ },
+ {
+  "src": "Oq \\ To'q sariq",
+  "ru": "Белый \\ Оранжевый",
+  "uz": "Oq \\ To'q sariq",
+  "en": "White \\ Orange"
+ },
+ {
+  "src": "Har katakda: oq g'alabasi / to'q sariq g'alabasi ({0} tadan jang, tezlik 6, \"{1}\" start). Qolgani — ничья.",
+  "ru": "В каждой ячейке: победы белого / победы оранжевого (по {0} поединков, скорость 6, старт \"{1}\"). Остальное — ничьи.",
+  "uz": "Har katakda: oq g'alabasi / to'q sariq g'alabasi ({0} tadan jang, tezlik 6, \"{1}\" start). Qolgani — durang.",
+  "en": "In each cell: white wins / orange wins ({0} matches each, speed 6, \"{1}\" start). The rest — draws."
+ },
+ {
+  "src": "chiqqan nur",
+  "ru": "исходящий луч",
+  "uz": "chiqqan nur",
+  "en": "outgoing ray"
+ },
+ {
+  "src": "qaytgan nur",
+  "ru": "отражённый луч",
+  "uz": "qaytgan nur",
+  "en": "reflected ray"
+ },
+ {
+  "src": "sensorga yetib kelgan nur",
+  "ru": "луч, вернувшийся в датчик",
+  "uz": "sensorga yetib kelgan nur",
+  "en": "ray that reached the sensor"
+ },
+ {
+  "src": "A signali",
+  "ru": "сигнал A",
+  "uz": "A signali",
+  "en": "A's signal"
+ },
+ {
+  "src": "A ning aks-sadosi",
+  "ru": "эхо A",
+  "uz": "A ning aks-sadosi",
+  "en": "A's echo"
+ },
+ {
+  "src": "B ning signali",
+  "ru": "сигнал B",
+  "uz": "B ning signali",
+  "en": "B's signal"
+ },
+ {
+  "src": "Qizil nuqtalar — begona signal tufayli noto'g'ri o'lchov. To'q sariq chiziq — filtrdan keyingi qiymat.",
+  "ru": "Красные точки — неверные измерения из-за чужого сигнала. Оранжевая линия — значение после фильтра.",
+  "uz": "Qizil nuqtalar — begona signal tufayli noto'g'ri o'lchov. To'q sariq chiziq — filtrdan keyingi qiymat.",
+  "en": "Red dots — wrong measurements caused by the other robot's signal. Orange line — the value after filtering."
+ },
+ {
+  "src": "Старт: белые роботы слева, оранжевые справа. Не загораживайте их.",
+  "ru": "Старт: белые роботы слева, оранжевые справа. Не загораживайте их.",
+  "uz": "Start: oq robotlar chapda, to'q sariq robotlar o'ngda. Ularni to'sib qo'ymang.",
+  "en": "Start: white robots on the left, orange robots on the right. Don't block them."
+ }
+]

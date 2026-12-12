@@ -19,13 +19,28 @@ const csp = [
   "form-action 'self'",
 ].join('; ');
 
+// Sumo Lab bo'limlari: manzil "/bo'lim/dars" ko'rinishida (# belgisiz). Ro'yxat public/sumolab/js dagi Lessons.sections
+// bilan va src/proxy.ts dagi matcher bilan bir xil bo'lishi kerak.
+const LAB_SECTIONS = 'robots|battle|lab|sonar|strategy|build';
+
 const config: NextConfig = {
   // Bosh sahifa — Sumo Lab ilovasining o'zi (public/sumolab). Eski til-prefiksli bosh sahifalar ham shu yerga keladi.
+  // Har bir dars manzili ham shu bitta sahifani ochadi; qaysi darsni ko'rsatishni js/main.js manzildan aniqlaydi.
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/sumolab/index.html' }], afterFiles: [], fallback: [] };
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/sumolab/index.html' },
+        { source: `/:section(${LAB_SECTIONS})/:path*`, destination: '/sumolab/index.html' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
-    return ['uz', 'ru', 'en'].map((l) => ({ source: `/${l}`, destination: '/', permanent: false }));
+    return [
+      ...['uz', 'ru', 'en'].map((l) => ({ source: `/${l}`, destination: '/', permanent: false })),
+      { source: '/home/:path*', destination: '/', permanent: false },
+    ];
   },
   async headers() {
     return [

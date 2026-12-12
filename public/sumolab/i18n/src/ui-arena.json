@@ -1,0 +1,14 @@
+[
+ { "src": "Восточный угол", "ru": "Восточный угол", "uz": "Sharq burchagi", "en": "East corner" },
+ { "src": "Западный угол", "ru": "Западный угол", "uz": "G'arb burchagi", "en": "West corner" },
+ { "src": "Восточный угол — выбор робота", "ru": "Восточный угол — выбор робота", "uz": "Sharq burchagi — robot tanlash", "en": "East corner — choose a robot" },
+ { "src": "Западный угол — выбор робота", "ru": "Западный угол — выбор робота", "uz": "G'arb burchagi — robot tanlash", "en": "West corner — choose a robot" },
+ { "src": "Напарник", "ru": "Напарник", "uz": "Sherik", "en": "Teammate" },
+ { "src": "Камера", "ru": "Камера", "uz": "Kamera", "en": "Camera" },
+ { "src": "Команда Востока", "ru": "Команда Востока", "uz": "Sharq jamoasi", "en": "East team" },
+ { "src": "Команда Запада", "ru": "Команда Запада", "uz": "G'arb jamoasi", "en": "West team" },
+ { "src": "Команда Востока получил очко · {0} с", "ru": "Команда Востока получает очко · {0} с", "uz": "Sharq jamoasi ochko oldi · {0} s", "en": "East team scores · {0} s" },
+ { "src": "Команда Запада получил очко · {0} с", "ru": "Команда Запада получает очко · {0} с", "uz": "G'arb jamoasi ochko oldi · {0} s", "en": "West team scores · {0} s" },
+ { "src": "Команда Востока победил!", "ru": "Команда Востока победила!", "uz": "Sharq jamoasi g'olib!", "en": "East team wins!" },
+ { "src": "Команда Запада победил!", "ru": "Команда Запада победила!", "uz": "G'arb jamoasi g'olib!", "en": "West team wins!" }
+]

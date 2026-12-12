@@ -16,7 +16,7 @@ console.log('lessons:', routes.length);
 let n = 0;
 for (const r of routes) {
   current = r;
-  await page.evaluate((h) => { location.hash = '#/' + h; }, r);
+  await page.evaluate((h) => { SumoNav.go('/' + h); }, r);
   await page.waitForTimeout(1400);
   const warn = await page.locator('.warn').first().innerText().catch(() => '');
   const title = await page.title();

@@ -5,7 +5,8 @@
   const { h, slider, select, check, card, stat, layout } = UI;
   const KEY = 'sumo-turnir-v1';
   const MAX = 32;
-  const COLORS = ['#3b82f6', '#ef4444', '#22c55e', '#eab308', '#a855f7', '#f97316', '#06b6d4', '#ec4899', '#84cc16', '#f43f5e', '#14b8a6', '#8b5cf6', '#fb923c', '#38bdf8', '#facc15', '#d946ef'];
+  /* Ishtirokchi ranglari: sayt palitrasidagi iliq va neytral tuslar (to'q sariq, oq, po'lat, qum) */
+  const COLORS = ['#FF6A3D', '#E8EEF7', '#F5B942', '#9AA8BD', '#FF9B6B', '#C7B48E', '#6F7D93', '#FFD08A', '#D9482B', '#B8C4D6', '#A8672F', '#F0E6D2', '#7A8597', '#FFB199', '#5E6B80', '#E0A040'];
   const SAMPLE = [
     ['Орёл', 8, 45, 'charge', true], ['Сталь', 3, 35, 'counter', true], ['Молния', 10, 60, 'charge', false], ['Tulpor', 6, 50, 'dodge', true],
     ['Lochin', 7, 40, 'dodge', true], ['Qoya', 2, 30, 'counter', true], ['Bo\'ron', 9, 55, 'dodge', false], ['Sher', 5, 50, 'charge', true],
@@ -328,8 +329,7 @@
       function drawIdle() {
         const { ctx } = cv; ctx.clearRect(0, 0, cv.w, cv.h);
         const w = Sim.world({}); Sim.drawRing(ctx, w, Sim.view(cv, w));
-        ctx.fillStyle = '#94a3b8'; ctx.font = '14px Segoe UI'; ctx.textAlign = 'center';
-        ctx.fillText('Jadvaldan "▶ Ko\'rish" ni bosing', cv.w / 2, cv.h / 2 + 5);
+        UI.viz.chip(ctx, 'Jadvaldan "▶ Ko\'rish" ni bosing', cv.w / 2, cv.h / 2 + 34, { size: 13, color: UI.viz.P.muted, pad: 12 });
         liveInfo.set('—');
       }
       cv.onResize = () => { if (!live) drawIdle(); };
@@ -346,12 +346,19 @@
         const m = live.m, A = T.players[m.a], B = T.players[m.b], k = live.k;
         const w = Sim.world({ seed: m.seed + k * 31, trails: true });
         const ra = mk(A), rb = mk(B);
-        if (ra.color === rb.color) rb.color = ra.color.toLowerCase() === '#3b82f6' ? '#f97316' : '#3b82f6'; /* ekranda farqlash uchun */
+        if (ra.color === rb.color) rb.color = ra.color.toLowerCase() === '#e8eef7' ? '#FF6A3D' : '#E8EEF7'; /* ekranda farqlash uchun */
         w.robots = [ra, rb]; Sim.place(w, ra, rb, STARTS[k]);
         liveInfo.set(`${tn(A.name)} ${m.sa} : ${m.sb} ${tn(B.name)} — ${k + 1}-raund`);
         live.run = Sim.runner(cv, w, {
           speed: 1.5,
-          extra: { after(ctx) { ctx.fillStyle = '#e2e8f0'; ctx.font = '600 13px Segoe UI'; ctx.textAlign = 'right'; ctx.fillText(`${tn(A.name)} ${m.sa} : ${m.sb} ${tn(B.name)}`, cv.w - 10, 18); } },
+          extra: { after(ctx) { const V = UI.viz; ctx.save();
+            /* hisob tablosi: ikki ism, o'rtada mono hisob, ostida g'alaba belgilari */
+            ctx.font = V.mono(16, 600); const sc = `${m.sa} : ${m.sb}`, sw = ctx.measureText(sc).width, x = cv.w - 14;
+            ctx.font = V.sans(12, 600); const nb = tn(B.name), na = tn(A.name), wb = ctx.measureText(nb).width;
+            ctx.textAlign = 'right'; ctx.fillStyle = V.P.text; ctx.fillText(nb, x, 21); ctx.fillStyle = rb.color; ctx.fillRect(x - wb - 12, 13, 7, 7);
+            ctx.font = V.mono(16, 600); ctx.fillStyle = V.P.accent2; ctx.fillText(sc, x - wb - 22, 22);
+            ctx.font = V.sans(12, 600); ctx.fillStyle = V.P.text; ctx.fillText(na, x - wb - 32 - sw, 21); ctx.fillStyle = ra.color; ctx.fillRect(x - wb - 44 - sw - ctx.measureText(na).width, 13, 7, 7);
+            ctx.restore(); } },
           onEnd(w) {
             const r = w.winner === ra ? 0 : w.winner === rb ? 1 : -1;
             m.log.push(r); if (r === 0) m.sa++; else if (r === 1) m.sb++;

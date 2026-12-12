@@ -1442,25 +1442,29 @@ window.Parts3D = (function () {
 
   /* ---------- Studiya: yorug'lik va muhit ---------- */
   function studio(renderer, scene) {
+    /* avval rang rejimi, keyin materiallar: aks holda detal ranglari qaysi sahifa birinchi ochilganiga bog'liq bo'lib qoladi */
+    window.THREE && THREE.ColorManagement && (THREE.ColorManagement.legacyMode = false);
     init();
-    T.ColorManagement && (T.ColorManagement.legacyMode = false);
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = !SumoPerf.low; renderer.shadowMap.type = T.PCFSoftShadowMap;
-    const env = new T.Scene(); env.background = new T.Color(0x0c0e12);
-    const room = new T.Mesh(new T.BoxGeometry(60, 30, 60), new T.MeshBasicMaterial({ color: 0x15181d, side: T.BackSide })); env.add(room);
+    /* Muhit: tepadan katta yumshoq panel, o'ngdan iliq asosiy yorug'lik, chap-orqadan sovuq kontur yorug'ligi */
+    const env = new T.Scene(); env.background = new T.Color(0x0a0c11);
+    const room = new T.Mesh(new T.BoxGeometry(60, 30, 60), new T.MeshBasicMaterial({ color: 0x12151b, side: T.BackSide })); env.add(room);
     const panel = (w, h, c, x, y, z, rx, ry) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m); };
-    panel(30, 12, new T.Color(5, 5, 5), 0, 14.5, 0, Math.PI / 2, 0);
-    panel(16, 10, new T.Color(3.2, 3.2, 3.4), -26, 6, 8, 0, Math.PI / 2);
-    panel(10, 10, new T.Color(1.6, 1.8, 2.4), 24, 5, -12, 0, -Math.PI / 2);
-    panel(20, 3, new T.Color(2.2, 2.0, 1.8), 0, 2, 29, 0, Math.PI);
+    panel(26, 12, new T.Color(4.4, 4.3, 4.2), 0, 14.5, 0, Math.PI / 2, 0);
+    panel(14, 9, new T.Color(3.4, 2.7, 2.2), 26, 6, 8, 0, -Math.PI / 2);
+    panel(10, 10, new T.Color(1.4, 1.75, 2.6), -24, 6, -12, 0, Math.PI / 2);
+    panel(20, 3, new T.Color(1.7, 1.7, 1.8), 0, 2, -29, 0, 0);
     const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.04).texture; pm.dispose();
-    const key = new T.DirectionalLight(0xffffff, 1.6); key.position.set(12, 22, 14); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 }); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+    env.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    const key = new T.DirectionalLight(0xfff4e8, 1.5); key.position.set(14, 22, 12); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 }); key.shadow.camera.updateProjectionMatrix(); key.shadow.bias = -0.0004; key.shadow.radius = 4;
     scene.add(key);
-    scene.add(new T.HemisphereLight(0xdde6ff, 0x101216, 0.35));
-    const ground = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.42 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-    return { key, ground };
+    const rim = new T.DirectionalLight(0xbcd0f0, 0.45); rim.position.set(-16, 10, -14); scene.add(rim);
+    scene.add(new T.HemisphereLight(0xdde6ff, 0x101216, 0.3));
+    const ground = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.46 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    return { key, ground, rim };
   }
 
   const CATS = { asos: 'Корпус и основание', harakat: 'Движение', miya: 'Управление', sensor: 'Датчики', quvvat: 'Питание', boshqa: 'Другие детали' };

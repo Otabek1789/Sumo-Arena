@@ -21,7 +21,7 @@
       wrap.append(
         h('div', { style: 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px' },
           h('div', null, h('div', { class: 'lbl' }, 'Мои роботы'), h('h2', { style: 'margin:4px 0 0;font-size:26px;letter-spacing:-.02em' }, 'Сохранённые роботы')),
-          h('div', { class: 'btns' }, h('a', { class: 'btn pri', href: '#/build/workshop/new-empty' }, icon(ICON.plus), 'Создать робота с нуля'), h('a', { class: 'btn', href: '#/build/arena' }, icon(ICON.play), 'На арену'))),
+          h('div', { class: 'btns' }, h('a', { class: 'btn pri', href: '/build/workshop/new-empty' }, icon(ICON.plus), 'Создать робота с нуля'), h('a', { class: 'btn', href: '/build/arena' }, icon(ICON.play), 'На арену'))),
         grid,
         h('div', null, h('div', { class: 'lbl', style: 'margin-top:12px' }, 'Начать с шаблона'), h('h2', { style: 'margin:4px 0 12px;font-size:22px;letter-spacing:-.02em' }, 'Готовые шаблоны')),
         tpl,
@@ -37,7 +37,7 @@
         const s = t.make(); const img = h('img', { alt: t.name + ' shabloni' });
         tpl.append(h('article', { class: 'gcard' }, h('div', { class: 'thumb' }, img),
           h('div', { class: 'body' }, h('b', { style: 'font-size:15px' }, t.name), h('p', { style: 'margin:0;font-size:13px;color:var(--muted)' }, t.desc),
-            h('div', { class: 'acts' }, h('a', { class: 'btn sm pri', href: '#/build/workshop/new-' + t.key }, t.key === 'empty' ? 'Начать с инструкцией' : 'Использовать шаблон')))));
+            h('div', { class: 'acts' }, h('a', { class: 'btn sm pri', href: '/build/workshop/new-' + t.key }, t.key === 'empty' ? 'Начать с инструкцией' : 'Использовать шаблон')))));
         setTimeout(() => { const u = G().thumb(s); if (u) img.src = u; else img.replaceWith(h('span', { class: 'lbl' }, 'Пустая платформа')); }, 30);
       });
 
@@ -58,8 +58,8 @@
               h('div', { style: 'display:flex;justify-content:space-between;gap:8px;align-items:center' }, h('b', { style: 'font-size:16px' }, s.name), h('span', { class: 'pill ' + (a.ready ? 'ok' : a.stats.canMove ? 'mid' : 'no') }, a.ready ? 'Готов к бою' : a.stats.canMove ? 'Нарушение правил' : 'Не может двигаться')),
               h('div', { class: 'mono', style: 'font-size:12px;color:var(--dim)' }, `${a.mass} g · baho ${a.score} · ${G().fmtDate(s.updated)}`),
               h('div', { class: 'acts' },
-                h('a', { class: 'btn sm pri', href: '#/build/workshop/' + s.id }, icon(ICON.edit), 'Tahrirlash'),
-                h('a', { class: 'btn sm', href: '#/build/arena/' + s.id }, icon(ICON.play), 'На арену'),
+                h('a', { class: 'btn sm pri', href: '/build/workshop/' + s.id }, icon(ICON.edit), 'Tahrirlash'),
+                h('a', { class: 'btn sm', href: '/build/arena/' + s.id }, icon(ICON.play), 'На арену'),
                 UI.btn('Копия', () => { const c = G().duplicate(s.id); G().toast(`"${c.name}" создан`); render(); }, 'sm'),
                 UI.btn('Код', () => copyCode(s), 'sm'),
                 del))));
@@ -100,11 +100,11 @@
       const sw = h('div', { class: 'swatches', role: 'group', 'aria-label': 'Цвет корпуса' });
       const tutBtn = UI.btn('', () => { tut.on = !tut.on; if (tut.on) gotoStep(firstUndone()); renderAll(); }, 'sm');
       const top = h('div', { class: 'card glass', style: 'display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px' },
-        h('a', { href: '#/build/garage', class: 'btn sm', 'aria-label': 'Вернуться в гараж' }, icon(ICON.back), 'Гараж'),
+        h('a', { href: '/build/garage', class: 'btn sm', 'aria-label': 'Вернуться в гараж' }, icon(ICON.back), 'Гараж'),
         h('div', { style: 'flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px' }, h('label', { for: 'rName', class: 'lbl' }, 'Название робота'), nameIn),
         h('div', { style: 'display:flex;flex-direction:column;gap:4px' }, h('span', { class: 'lbl' }, 'Цвет корпуса'), sw),
         h('div', { style: 'display:flex;flex-direction:column;gap:6px;align-items:flex-end;margin-left:auto' }, status,
-          h('div', { class: 'btns' }, tutBtn, UI.btn('', () => doSave(), 'sm primary'), h('a', { class: 'btn sm', href: '#', onclick: (e) => { e.preventDefault(); doSave(true); location.hash = '#/build/arena/' + spec.id; } }, icon(ICON.play), 'Испытать на арене'))));
+          h('div', { class: 'btns' }, tutBtn, UI.btn('', () => doSave(), 'sm primary'), h('a', { class: 'btn sm', href: '#', onclick: (e) => { e.preventDefault(); doSave(true); SumoNav.go('/build/arena/' + spec.id); } }, icon(ICON.play), 'Испытать на арене'))));
       top.querySelector('.btn.primary').append(icon(ICON.save), 'Сохранить');
       Gx.COLORS.forEach(c => sw.append(h('button', { type: 'button', class: 'sw', style: `background:${c}`, 'aria-label': 'Цвет ' + c, 'data-c': c, onclick: () => { spec.color = c; change(true); } })));
 
@@ -341,7 +341,7 @@
           st.range && spec.brain.attack > st.range ? h('p', { style: 'margin:0;font-size:12.5px;color:var(--mid-t)' }, `Ваш датчик обнаруживает объекты только до ${st.range} см.`) : '');
         renderAbil();
         saveEl.innerHTML = '';
-        saveEl.append(h('div', { class: 'btns' }, UI.btn('Сохранить', () => doSave(), 'sm primary'), UI.btn('Сохранить копию', () => { doSave(true); const c = Gx.duplicate(spec.id); if (c) { Gx.toast(`"${c.name}" создан`); location.hash = '#/build/workshop/' + c.id; } }, 'sm'), UI.btn('Кодni nusxalash', () => copyCode(spec), 'sm')));
+        saveEl.append(h('div', { class: 'btns' }, UI.btn('Сохранить', () => doSave(), 'sm primary'), UI.btn('Сохранить копию', () => { doSave(true); const c = Gx.duplicate(spec.id); if (c) { Gx.toast(`"${c.name}" создан`); SumoNav.go('/build/workshop/' + c.id); } }, 'sm'), UI.btn('Кодni nusxalash', () => copyCode(spec), 'sm')));
         saveEl.append(h('p', { style: 'margin:8px 0 4px;font-size:12.5px;color:var(--muted)' }, "Har bir o'zgarish avtomatik qoralamaga yoziladi. \"Saqlash\" garajga versiya sifatida yozadi (oxirgi 10 tasi)."));
         if (spec.history && spec.history.length) {
           const l = h('div', { style: 'display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto' });
@@ -412,7 +412,7 @@
         if (tut.fb) guide.append(h('p', { style: 'margin-top:8px;color:var(--text)' }, tut.fb));
         guide.append(h('div', { class: 'btns', style: 'margin-top:12px' },
           UI.btn('', () => gotoStep(tut.idx - 1), 'sm'),
-          tut.idx < STEPS.length - 1 ? UI.btn(done ? 'Следующий шаг' : optional ? "Пропустить" : 'Сначала выберите', () => gotoStep(tut.idx + 1), 'sm' + (done ? ' primary' : '')) : UI.btn('На арену!', () => { doSave(true); location.hash = '#/build/arena/' + spec.id; }, 'sm primary')));
+          tut.idx < STEPS.length - 1 ? UI.btn(done ? 'Следующий шаг' : optional ? "Пропустить" : 'Сначала выберите', () => gotoStep(tut.idx + 1), 'sm' + (done ? ' primary' : '')) : UI.btn('На арену!', () => { doSave(true); SumoNav.go('/build/arena/' + spec.id); }, 'sm primary')));
         const back = guide.querySelector('.btns .btn'); back.append(icon(ICON.back)); back.setAttribute('aria-label', 'Предыдущий шаг'); back.disabled = tut.idx === 0;
         const nx = guide.querySelectorAll('.btns .btn')[1]; if (nx && !done && !optional) nx.disabled = true;
       }
@@ -424,7 +424,7 @@
         dirty = true; Gx.saveDraft(spec); if (checked) stale = true;
         /* Saqlanmagan ish yo'qolmasin: manzil qoralama rejimiga o'tadi. Sahifa qayta yuklansa (til almashtirish, F5),
            ustaxona shablonni qaytadan ochmaydi, shu qoralamani tiklaydi. */
-        if (location.hash !== '#/build/workshop') { try { history.replaceState(null, '', '#/build/workshop'); } catch (e) { /* e'tiborsiz */ } }
+        if (location.pathname !== '/build/workshop') { try { history.replaceState(null, '', '/build/workshop'); } catch (e) { /* e'tiborsiz */ } }
         if (geom) rebuild(); /* darhol: tekshiruv har doim yangi o'lcham bilan ishlaydi */
         renderSlots(); renderStatus(); renderRight(); renderGuide();
       }

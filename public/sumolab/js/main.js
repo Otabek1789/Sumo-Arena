@@ -1,5 +1,5 @@
 /* js/main.js */
-/* Navigatsiya: #/bo'lim/dars. "full" darslar (bosh sahifa, ustaxona, arena) dars tablarisiz, butun kenglikda ochiladi.
+/* Navigatsiya: /bo'lim/dars (toza manzil, History API; eski "#/bo'lim/dars" havolalari ham ochiladi). "full" darslar (bosh sahifa, ustaxona, arena) dars tablarisiz, butun kenglikda ochiladi.
    Qo'shimcha: o'tilgan darslar hisobi (localStorage), dars hisoblagichi va "oldingi / keyingi dars" tugmalari. */
 (() => {
   const { h } = UI;
@@ -50,15 +50,26 @@
     const b = h('button', { type: 'button', 'data-id': s.id, html: (s.svg || '') + '<span>' + s.title + '</span>' });
     b.addEventListener('click', () => {
       const first = Lessons.list.find(l => l.section === s.id);
-      location.hash = `#/${s.id}/${first.id}`;
+      go(`/${s.id}/${first.id}`);
     });
     secEl.append(b);
   });
 
+  /* Manzilni almashtirish: sahifa qayta yuklanmaydi, brauzerning "orqaga" tugmasi ishlaydi. */
+  function go(path, replace) {
+    if (path !== location.pathname) { try { history[replace ? 'replaceState' : 'pushState'](null, '', path + location.search); } catch (e) { location.href = path; return; } }
+    route();
+  }
+  window.SumoNav = { go };
+
   function route() {
-    const [, sec, id, arg] = (location.hash || '').split('/');
+    /* Eski havola (#/bo'lim/dars) ochilsa — toza manzilga almashtiramiz */
+    if ((location.hash || '').startsWith('#/')) { try { history.replaceState(null, '', location.hash.slice(1) + location.search); } catch (e) { /* e'tiborsiz */ } }
+    const [, sec, id, arg] = location.pathname.split('/');
     let lesson = Lessons.list.find(l => l.section === sec && l.id === id);
     if (!lesson) lesson = Lessons.list.find(l => l.section === sec) || Lessons.list.find(l => l.section === 'home') || Lessons.list[0];
+    /* Bosh sahifaning manzili har doim "/" */
+    if (lesson.section === 'home' && location.pathname !== '/') { try { history.replaceState(null, '', '/' + location.search); } catch (e) { /* e'tiborsiz */ } }
     if (lesson === current && arg === currentArg) return;
     current = lesson; currentArg = arg;
     const section = Lessons.sections.find(s => s.id === lesson.section);
@@ -76,7 +87,7 @@
     if (!lesson.full) {
       inSec.forEach((l, i) => {
         const seen = visited.has(keyOf(l)) && l !== lesson;
-        lesEl.append(h('a', { href: `#/${l.section}/${l.id}`, class: (l === lesson ? 'on' : '') + (seen ? ' seen' : '') },
+        lesEl.append(h('a', { href: `/${l.section}/${l.id}`, class: (l === lesson ? 'on' : '') + (seen ? ' seen' : '') },
           h('span', { class: 'n' }, seen ? '✓' : String(i + 1).padStart(2, '0')), h('span', null, l.title)));
       });
       const on = lesEl.querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -92,7 +103,7 @@
     if (artEl) artEl.innerHTML = section.svg || '';
     if (dotsEl) {
       dotsEl.innerHTML = '';
-      if (!lesson.full) inSec.forEach((l, i) => dotsEl.append(h('a', { href: `#/${l.section}/${l.id}`, class: l === lesson ? 'on' : visited.has(keyOf(l)) ? 'seen' : '', title: l.title, 'aria-label': l.title })));
+      if (!lesson.full) inSec.forEach((l, i) => dotsEl.append(h('a', { href: `/${l.section}/${l.id}`, class: l === lesson ? 'on' : visited.has(keyOf(l)) ? 'seen' : '', title: l.title, 'aria-label': l.title })));
     }
     titleEl.textContent = lesson.title;
     introEl.innerHTML = lesson.intro || '';
@@ -105,14 +116,25 @@
       pagerEl.innerHTML = ''; pagerEl.hidden = !!lesson.full;
       if (!lesson.full) {
         const seq = flow(), k = seq.indexOf(lesson), prev = seq[k - 1], next = seq[k + 1];
-        const link = (l, label, cls) => h('a', { class: 'pg ' + cls, href: `#/${l.section}/${l.id}` }, h('small', { 'data-no-i18n': '' }, label), h('b', null, l.title));
+        const link = (l, label, cls) => h('a', { class: 'pg ' + cls, href: `/${l.section}/${l.id}` }, h('small', { 'data-no-i18n': '' }, label), h('b', null, l.title));
         pagerEl.append(prev ? link(prev, t('prev'), 'prev') : h('span'));
-        pagerEl.append(next ? link(next, t('next'), 'next') : h('a', { class: 'pg next', href: '#/build/garage' }, h('small', { 'data-no-i18n': '' }, t('next')), h('b', { 'data-no-i18n': '' }, t('build'))));
+        pagerEl.append(next ? link(next, t('next'), 'next') : h('a', { class: 'pg next', href: '/build/garage' }, h('small', { 'data-no-i18n': '' }, t('next')), h('b', { 'data-no-i18n': '' }, t('build'))));
       }
     }
     window.scrollTo(0, 0);
   }
 
+  /* Ichki havolalar: sahifani qayta yuklamasdan ochiladi (Ctrl/o'rta tugma bilan yangi oynada ochish saqlanadi) */
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const href = a.getAttribute('href');
+    if (!href || href[0] !== '/' || href[1] === '/' || href.startsWith('/sumolab/')) return;
+    e.preventDefault();
+    go(href);
+  });
+  window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   route();
 })();

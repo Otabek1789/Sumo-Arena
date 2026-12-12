@@ -386,69 +386,104 @@ const Sim = (() => {
     const sc = Math.max(0.01, (Math.min(cv.w, cv.h) / 2 - pad) / (w.viewR || w.R + 6));
     return { cx: cv.w / 2, cy: cv.h / 2, sc };
   }
+  /* Dohyo (yuqoridan): mat qora doira, aniq oq chegara, to'q sariq start chiziqlari, masofa halqalari va tashqi shkala */
   function drawRing(ctx, w, v, opt = {}) {
-    const { cx, cy, sc } = v;
-    ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.arc(cx, cy, (w.R + 4) * sc, 0, 7); ctx.fill();
-    ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.arc(cx, cy, w.R * sc, 0, 7); ctx.fill();
-    ctx.fillStyle = '#0b0d12'; ctx.beginPath(); ctx.arc(cx, cy, (w.R - w.border) * sc, 0, 7); ctx.fill();
+    const { cx, cy, sc } = v, V = UI.viz, P = V.P, R = w.R * sc, big = w.R > 60;
+    ctx.fillStyle = P.bg2; ctx.beginPath(); ctx.arc(cx, cy, (w.R + 4.4) * sc, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.line; ctx.lineWidth = 1; ctx.stroke();
+    if (opt.ticks !== false) V.ticks(ctx, cx, cy, R + 1.2 * sc, 0, Math.PI * 2, Math.PI / 36, { len: Math.max(2, 0.9 * sc), major: 3, color: 'rgba(255,255,255,0.2)' });
+    ctx.fillStyle = '#F4F6FA'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    const ri = (w.R - w.border) * sc, g = ctx.createRadialGradient(cx, cy, 0, cx, cy, ri); g.addColorStop(0, '#10131A'); g.addColorStop(1, '#050608');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, ri, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.055)'; ctx.lineWidth = 1;
+    for (let d = big ? 20 : 10; d < w.R - w.border - 1; d += big ? 20 : 10) { ctx.beginPath(); ctx.arc(cx, cy, d * sc, 0, 7); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(cx - 4, cy); ctx.lineTo(cx + 4, cy); ctx.moveTo(cx, cy - 4); ctx.lineTo(cx, cy + 4); ctx.stroke();
     if (opt.lines !== false) {
-      const gap = w.R > 60 ? 10 : 5, ln = w.R > 60 ? 20 : 10, lw = w.R > 60 ? 2 : 1;
-      ctx.fillStyle = '#8b5a2b';
+      const gap = big ? 10 : 5, ln = big ? 20 : 10, lw = big ? 2 : 1;
+      ctx.fillStyle = P.accent;
       for (const s of [-1, 1]) ctx.fillRect(cx + s * gap * sc - (s < 0 ? lw * sc : 0), cy - ln / 2 * sc, lw * sc, ln * sc);
     }
   }
+  /* Robot: so'nib boruvchi iz, sensor sektori (yoylar bilan), yuqoridan siluet va ism plashkasi */
   function drawРобот(ctx, r, v, opt = {}) {
-    const { cx, cy, sc } = v;
+    const { cx, cy, sc } = v, V = UI.viz, P = V.P;
     const X = cx + r.x * sc, Y = cy + r.y * sc;
-    if (opt.trail && r.trail.length > 1) {
-      ctx.strokeStyle = r.color + '55'; ctx.lineWidth = 2; ctx.beginPath();
-      r.trail.forEach(([x, y], i) => { const px = cx + x * sc, py = cy + y * sc; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
+    const under = opt.pass !== 'over', over = opt.pass !== 'under'; /* pass: 'under' — iz va sektor, 'over' — robot va yozuv; ko'rsatilmasa — hammasi */
+    if (under && opt.trail && r.trail.length > 1) {
+      const n = r.trail.length; ctx.lineCap = 'round'; ctx.setLineDash([2, 5]);
+      for (let k = 0; k < 3; k++) {
+        const i0 = Math.floor(n * k / 3), i1 = Math.min(n - 1, Math.floor(n * (k + 1) / 3)); if (i1 <= i0) continue;
+        ctx.strokeStyle = V.rgba(r.color, 0.14 + k * 0.2); ctx.lineWidth = 1.4 + k * 0.4; ctx.beginPath();
+        for (let i = i0; i <= i1; i++) { const px = cx + r.trail[i][0] * sc, py = cy + r.trail[i][1] * sc; i === i0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.lineCap = 'butt';
     }
-    if (opt.cone && !r.out && !r.dummy) {
+    if (under && opt.cone && !r.out && !r.dummy) {
       const seen = r.sensors && r.sensors.seen;
-      ctx.fillStyle = seen ? 'rgba(250,204,21,0.18)' : 'rgba(148,163,184,0.08)';
-      ctx.beginPath(); ctx.moveTo(X, Y); ctx.arc(X, Y, (r.attackDist + r.half) * sc, r.a - r.cone, r.a + r.cone); ctx.closePath(); ctx.fill();
+      V.beam(ctx, X, Y, (r.attackDist + r.half) * sc, r.a - r.cone, r.a + r.cone, r.color, { r0: r.half * sc * 0.6, fill: seen ? 0.3 : 0.1, edge: seen ? 0.75 : 0.28, phase: seen ? (opt.time || 0) * 1.6 : null });
     }
-    ctx.save(); ctx.translate(X, Y); ctx.rotate(r.a);
-    const k = 1 - r.fall * 0.45; ctx.scale(k, k); ctx.globalAlpha = 1 - r.fall * 0.5;
-    const hs = r.half * sc;
-    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-hs + 2, -hs + 2, hs * 2, hs * 2);
-    ctx.fillStyle = r.color; roundRect(ctx, -hs, -hs, hs * 2, hs * 2, hs * 0.2); ctx.fill();
-    ctx.fillStyle = '#111827'; ctx.fillRect(-hs * 0.55, -hs * 1.02, hs * 0.7, hs * 0.28); ctx.fillRect(-hs * 0.55, hs * 0.74, hs * 0.7, hs * 0.28);
-    if (r.wedge) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(hs * 0.55, -hs, hs * 0.45, hs * 2); }
-    else { ctx.fillStyle = '#94a3b8'; ctx.fillRect(hs * 0.85, -hs, hs * 0.15, hs * 2); }
-    ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(hs * 0.25, -hs * 0.35, hs * 0.16, 0, 7); ctx.arc(hs * 0.25, hs * 0.35, hs * 0.16, 0, 7); ctx.fill();
-    if (opt.lineSensors && r.sensors) {
-      for (const [sy, on] of [[1, r.sensors.line1], [-1, r.sensors.line2]]) { ctx.fillStyle = on ? '#ef4444' : '#22c55e'; ctx.beginPath(); ctx.arc(hs * 0.95, sy * hs * 0.8, Math.max(2, hs * 0.13), 0, 7); ctx.fill(); }
-    }
+    if (!over) return;
+    const k = 1 - r.fall * 0.45; ctx.save(); ctx.translate(X, Y); ctx.scale(k, k); ctx.globalAlpha = 1 - r.fall * 0.5;
+    V.bot(ctx, 0, 0, r.a, r.half * sc, r.color, { wedge: !!r.wedge, eyes: !r.dummy, leds: opt.lineSensors && r.sensors ? [r.sensors.line1, r.sensors.line2] : null });
     ctx.restore();
     if (opt.names !== false) {
-      ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'center';
       const txt = r.name + (opt.labels && r.label && !r.out ? ' · ' + r.label : '');
-      const tw = ctx.measureText(txt).width + 10;
-      ctx.fillStyle = 'rgba(10,19,34,0.8)'; roundRect(ctx, X - tw / 2, Y - r.half * sc - 24, tw, 17, 5); ctx.fill();
-      ctx.fillStyle = r.out ? '#94a3b8' : '#fff'; ctx.fillText(txt, X, Y - r.half * sc - 11);
+      V.chip(ctx, txt, X, Y - r.half * sc - 17, { marker: r.color, color: r.out ? P.dim : P.text, size: 11 });
     }
   }
   function roundRect(ctx, x, y, w, h, r) { UI.roundRect(ctx, x, y, w, h, r); }
 
+  /* To'qnashuv va ringdan chiqish paytidagi kengayuvchi halqalar (faqat tasvir — fizikaga ta'sir qilmaydi) */
+  function fxWatch(w, st) {
+    const rs = w.robots;
+    for (let i = 0; i < rs.length; i++) {
+      const a = rs[i];
+      if (a.out && !st.outs.has(a)) { st.outs.add(a); st.rings.push({ x: a.x, y: a.y, t: 0, c: a.color, big: true }); }
+      for (let j = i + 1; j < rs.length; j++) {
+        const b = rs[j]; if (a.out || b.out) continue;
+        const touch = Math.hypot(b.x - a.x, b.y - a.y) < a.rad + b.rad + 0.4, key = i + ':' + j, was = st.touch.has(key);
+        if (touch && !was) { st.touch.add(key); st.rings.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: 0, c: '#F4F6FA' }); }
+        else if (!touch && was && Math.hypot(b.x - a.x, b.y - a.y) > a.rad + b.rad + 2) st.touch.delete(key);
+      }
+    }
+  }
+  function fxDraw(ctx, v, st, dt) {
+    for (const f of st.rings) {
+      f.t += dt; const life = f.big ? 0.9 : 0.5, u = f.t / life; if (u >= 1) continue;
+      ctx.strokeStyle = UI.viz.rgba(f.c, (1 - u) * 0.8); ctx.lineWidth = f.big ? 2 : 1.5;
+      ctx.beginPath(); ctx.arc(v.cx + f.x * v.sc, v.cy + f.y * v.sc, (2 + UI.viz.ease(u) * (f.big ? 16 : 8)) * v.sc, 0, 7); ctx.stroke();
+    }
+    if (st.rings.length > 24) st.rings = st.rings.filter(f => f.t < 0.9);
+  }
+
   /* Jonli o'yin: sobit qadam, tezlikni o'zgartirish mumkin */
   function runner(cv, w, { speed = 1, onEnd, extra, opt = { cone: true, labels: true, trail: true, lineSensors: true } } = {}) {
-    let acc = 0, ended = false;
-    const state = { speed, paused: false };
-    const stop = UI.loop(dt => {
+    let acc = 0, ended = false, age = 0;
+    const state = { speed, paused: false }, fx = { rings: [], touch: new Set(), outs: new Set() };
+    const stop = UI.loop((dt, time) => {
       if (!state.paused && !w.over) {
         acc += dt * state.speed;
         while (acc >= DT && !w.over) { step(w); acc -= DT; }
       }
-      const { ctx } = cv; ctx.clearRect(0, 0, cv.w, cv.h);
-      const v = view(cv, w);
+      age += dt; fxWatch(w, fx);
+      const { ctx } = cv, V = UI.viz; ctx.clearRect(0, 0, cv.w, cv.h);
+      const v = view(cv, w), k = V.ease(age / 0.45);
+      /* qisqa "ochilish": ring markazdan kattalashib, robotlar ravshanlashib chiqadi */
+      ctx.save(); if (k < 1) { ctx.translate(v.cx, v.cy); ctx.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); ctx.translate(-v.cx, -v.cy); ctx.globalAlpha = k; }
       extra && extra.before && extra.before(ctx, v);
       drawRing(ctx, w, v);
-      w.robots.forEach(r => drawРобот(ctx, r, v, opt));
+      /* avval hamma iz va sektorlar, keyin robotlar — raqib sektori robot ustini bo'yab qo'ymasin */
+      const oU = Object.assign({ time, pass: 'under' }, opt), oO = Object.assign({ pass: 'over' }, opt);
+      w.robots.forEach(r => drawРобот(ctx, r, v, oU));
+      w.robots.forEach(r => drawРобот(ctx, r, v, oO));
+      fxDraw(ctx, v, fx, dt);
       extra && extra.after && extra.after(ctx, v);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'left';
-      ctx.fillText(`Время: ${w.t.toFixed(1)} s`, 10, 18);
+      ctx.restore();
+      /* vaqt: yozuv va raund chegarasigacha to'lib boruvchi ingichka chiziq */
+      ctx.fillStyle = V.P.muted; ctx.font = V.mono(11, 500); ctx.textAlign = 'left';
+      ctx.fillText(`Время: ${w.t.toFixed(1)} s`, 12, 20);
+      if (w.limit > 0) { ctx.fillStyle = V.P.line2; ctx.fillRect(12, 27, 96, 2); ctx.fillStyle = w.over ? V.P.dim : V.P.accent; ctx.fillRect(12, 27, 96 * Math.min(1, w.t / w.limit), 2); }
       if (w.over && !ended) { ended = true; onEnd && onEnd(w); }
     });
     state.stop = stop;

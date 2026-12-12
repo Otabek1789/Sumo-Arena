@@ -1,0 +1,9 @@
+/* css/viz.css — dars ichidagi 3D va 2D sahnalar ustidagi qo'shimcha elementlar */
+
+/* ---------- 3D darslar (robots3d.js, detallar kutubxonasi) ---------- */
+/* Sahna foni: kvadrat to'r o'rniga markazdagi yumshoq yorug'lik dog'i, chetlari qorong'i */
+.viz.v3-stage{background:radial-gradient(62% 58% at 50% 46%,#1C212E 0%,#10131B 58%,#090B11 100%)}
+/* Rang belgilari (solishtirish kartasi) */
+.v3-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:2px}
+.v3-legend span{display:inline-flex;align-items:center;gap:6px}
+.v3-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
