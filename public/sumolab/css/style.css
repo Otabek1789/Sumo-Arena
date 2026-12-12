@@ -124,6 +124,30 @@ select:focus,input[type=text]:focus,textarea:focus{outline:0;border-color:var(--
 ::placeholder{color:var(--dim)}
 select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 L6 8 L9.5 4.5' fill='none' stroke='%23F3F1FF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select option{background:#181C27;color:#F2F4F8}
+/* ---------- O'ziga xos ochiladigan ro'yxat (js/select.js) ---------- */
+.sx{position:relative;display:block;width:100%;min-width:0}
+.sx > select{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;pointer-events:none}
+.sx-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:8px 12px;text-align:left;cursor:pointer;background:rgba(6,5,14,.55);border:1px solid var(--line2);border-radius:11px;color:var(--text);font-weight:600;transition:border-color .2s,box-shadow .2s,background .2s}
+.sx-btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
+.sx-btn:focus-visible,.sx.open .sx-btn{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,60,.22)}
+.sx-btn[disabled]{opacity:.45;cursor:not-allowed}
+.sx-val{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-chev{flex:none;color:var(--muted);transition:transform .2s,color .2s}
+.sx.open .sx-chev{transform:rotate(180deg);color:var(--accent2)}
+.sx-pop{position:fixed;z-index:80;overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:14px;background:#141823;border:1px solid var(--line2);box-shadow:0 26px 54px -18px #000,0 0 0 1px rgba(0,0,0,.45);animation:sxIn .14s ease-out;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sx-pop.up{animation-name:sxUp}
+@keyframes sxIn{from{opacity:0;transform:translateY(-6px)}}
+@keyframes sxUp{from{opacity:0;transform:translateY(6px)}}
+.sx-grp{padding:9px 10px 5px;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sx-grp:not(:first-child){margin-top:5px;border-top:1px solid var(--line)}
+.sx-opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:7px 10px 7px 14px;border-radius:9px;font-size:14px;font-weight:600;line-height:1.3;color:var(--muted);cursor:pointer}
+.sx-opt.act{background:rgba(255,255,255,.07);color:#fff}
+.sx-opt.sel{color:#fff}
+.sx-opt.sel::before{content:"";position:absolute;left:4px;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--grad)}
+.sx-opt.dis{opacity:.4;cursor:not-allowed}
+.sx-tick{flex:none;opacity:0;color:var(--accent2)}
+.sx-opt.sel .sx-tick{opacity:1}
+
 .seg{display:flex;background:rgba(6,5,14,.55);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
 .seg button{flex:1;border:0;background:transparent;min-height:34px;padding:0 10px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
 .seg button:hover{color:#fff;background:rgba(255,255,255,.07)}

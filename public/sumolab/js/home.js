@@ -72,6 +72,74 @@
       { uz: "O'z robotingizni yig'ing, qoidalarga mosligini tekshiring va virtual dohyoda raqib bilan kurashing.", ru: 'Соберите робота, проверьте соответствие правилам и сразитесь с соперником на виртуальном дохё.', en: 'Build your robot, check it against the rules and fight an opponent on the virtual dohyo.' }],
   ];
 
+  /* ---------- Bosh sahifa roboti: o'ziga xos korpus ----------
+     Ichki detallar (motor, batareya, plata, datchik) o'sha-o'sha; korpus esa "soyabonli" poyga uslubida:
+     qora karbon gavda, datchik ustiga chiqqan tom, ikki yonda olovrang old qanotlar, g'ildirak ustida yoylar.
+     O'lchamlar robot koordinatasida (sm): uzunlik x bo'ylab, old tomon +x. */
+  function heroDress(asm) {
+    const T = THREE, U = Parts3D.util;
+    const carbon = () => new T.MeshStandardMaterial({ color: 0x14161b, roughness: 0.58, metalness: 0.2, envMapIntensity: 0.55 });
+    const flame = () => new T.MeshStandardMaterial({ color: 0xFF5A3C, roughness: 0.4, metalness: 0.12 });
+    const lit = (c) => new T.MeshBasicMaterial({ color: c, toneMapped: false });
+    const prism = (pts, depth, mat, z = 0, bevel = 0.07) => {
+      const sh = new T.Shape(); pts.forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y))); sh.closePath();
+      const geo = new T.ExtrudeGeometry(sh, { depth: depth - bevel * 2, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2 }); geo.translate(0, 0, -(depth - bevel * 2) / 2 + z);
+      const m = new T.Mesh(geo, mat); m.castShadow = true; return m;
+    };
+    const slab = (w, hh, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, hh, d), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
+    const g = new T.Group();
+    /* gavda: pastki tor qism (g'ildiraklar orasida) va tepadagi keng qism */
+    g.add(prism([[-4.7, 1.05], [2.7, 1.05], [2.7, 3.5], [-4.7, 3.5]], 7.4, carbon()));
+    g.add(prism([[-4.9, 3.5], [2.75, 3.5], [2.75, 5.0], [-4.2, 5.0], [-4.9, 4.3]], 9.86, carbon()));
+    /* tom: datchik ustiga soyabon bo'lib chiqadi; ustida raqam va belgi */
+    g.add(prism([[-4.2, 5.0], [4.62, 5.0], [4.62, 5.08], [4.3, 5.2], [-4.0, 5.2]], 9.86, carbon(), 0, 0.04));
+    const dc = U.canvas(1024, 1152), dx = dc.getContext('2d'), dt = U.tex(dc); dt.anisotropy = 8;
+    const drawRoof = () => {
+      dx.fillStyle = '#15171c'; dx.fillRect(0, 0, 1024, 1152);
+      dx.strokeStyle = 'rgba(255,255,255,0.09)'; dx.lineWidth = 3; dx.strokeRect(26, 26, 972, 1100); dx.beginPath(); dx.moveTo(26, 400); dx.lineTo(998, 400); dx.moveTo(26, 752); dx.lineTo(998, 752); dx.stroke();
+      dx.fillStyle = '#F2F4F8'; dx.fillRect(0, 548, 1024, 56); dx.fillStyle = '#FF5A3C'; dx.fillRect(0, 516, 1024, 12); dx.fillRect(0, 624, 1024, 12);
+      dx.fillStyle = '#F2F4F8'; dx.font = '800 250px Unbounded, Manrope, sans-serif'; dx.textBaseline = 'alphabetic'; dx.fillText('01', 70, 330);
+      dx.strokeStyle = '#F2F4F8'; dx.lineWidth = 16; dx.beginPath(); dx.arc(790, 940, 96, 0, 7); dx.stroke(); dx.fillRect(758, 892, 18, 96); dx.fillRect(804, 892, 18, 96);
+      dx.fillStyle = 'rgba(242,244,248,0.6)'; dx.font = '600 34px JetBrains Mono, monospace'; dx.fillText('MINI-SUMO · Ø 77 SM · 500 G', 70, 1070);
+      dx.fillStyle = 'rgba(255,255,255,0.35)'; for (const [px, py] of [[60, 60], [964, 60], [60, 1092], [964, 1092]]) { dx.beginPath(); dx.arc(px, py, 9, 0, 7); dx.fill(); }
+      dt.needsUpdate = true;
+    };
+    drawRoof(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRoof);
+    const roof = new T.Mesh(new T.PlaneGeometry(8.1, 9.6), new T.MeshStandardMaterial({ map: dt, roughness: 0.55, metalness: 0.15, envMapIntensity: 0.5 })); roof.rotation.x = -Math.PI / 2; roof.position.set(0.1, 5.252, 0); g.add(roof);
+    /* orqa suzgich */
+    g.add(prism([[-4.0, 5.2], [-2.2, 5.2], [-3.4, 6.0], [-4.0, 6.0]], 0.16, flame(), 0, 0.03));
+    for (const sd of [-1, 1]) {
+      /* old qanotlar (datchikning ikki yonida) va ulardagi chiroq */
+      g.add(prism([[2.75, 2.95], [4.55, 2.95], [4.55, 3.7], [3.7, 5.0], [2.75, 5.0]], 2.3, flame(), sd * 3.78));
+      g.add(slab(0.06, 0.2, 1.6, lit(0xffffff), 4.58, 3.3, sd * 3.78));
+      /* yon chiziq, orqa chiroq */
+      g.add(slab(6.6, 0.2, 0.05, flame(), -0.75, 4.25, sd * 4.95));
+      g.add(slab(0.05, 0.24, 1.7, lit(0xFF3B2F), -4.93, 3.95, sd * 2.7));
+      /* g'ildirak ustidagi yoy */
+      const arc = new T.Mesh(new T.CylinderGeometry(1.76, 1.76, 1.02, 22, 1, true, Math.PI * 0.62, Math.PI * 0.76), Object.assign(flame(), { side: T.DoubleSide })); arc.rotation.x = Math.PI / 2; arc.position.set(-2, 1.5, sd * 4.4); arc.castShadow = true; g.add(arc);
+    }
+    /* orqa panjara */
+    for (let i = 0; i < 4; i++) g.add(slab(0.05, 0.1, 2.6, lit(0x2c313b), -4.92, 3.0 - i * 0.3, 0));
+    /* eski quti-korpus o'rniga qo'yiladi (shaffoflik va "portlatish" shu guruh orqali ishlaydi) */
+    const holder = asm.items.shell, old = holder.children[0];
+    old.traverse(o => { if (o.geometry) o.geometry.dispose(); }); while (old.children.length) old.remove(old.children[0]);
+    old.scale.set(1, 1, 1); g.position.set(-holder.userData.base[0], -holder.userData.base[1], -holder.userData.base[2]); old.add(g);
+    /* pona chetidagi chiziq va g'ildirak qopqoqlari */
+    const edge = slab(0.22, 0.22, 9.9, flame(), -1.12, 2.62, 0); asm.items.wedge.add(edge);
+    for (const [k, sd] of [['wheelL', 1], ['wheelR', -1]]) { const cap = new T.Mesh(new T.CylinderGeometry(0.6, 0.6, 0.07, 24), flame()); cap.rotation.x = Math.PI / 2; cap.position.set(0, 1.5, sd * 0.6); asm.items[k].add(cap); }
+  }
+  /* Datchik nuri: masofa yoylari chizilgan sektor (gorizontal va vertikal kesim) */
+  function heroBeam(color) {
+    const T = THREE, N = 512, c = Parts3D.util.canvas(N, N), x = c.getContext('2d'), m = N / 2;
+    const gr = x.createRadialGradient(m, m, 0, m, m, m); gr.addColorStop(0, 'rgba(255,255,255,0.05)'); gr.addColorStop(1, 'rgba(255,255,255,0.22)'); x.fillStyle = gr; x.beginPath(); x.arc(m, m, m, 0, 7); x.fill();
+    for (const [f, a, w] of [[0.25, 0.5, 2], [0.5, 0.6, 2], [0.75, 0.7, 2], [0.985, 1, 4]]) { x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w; x.beginPath(); x.arc(m, m, m * f, 0, 7); x.stroke(); }
+    const mat = new T.MeshBasicMaterial({ map: Parts3D.util.tex(c), color, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false, toneMapped: false, blending: T.AdditiveBlending });
+    const g = new T.Group(), half = 0.13;
+    const flat = new T.Mesh(new T.CircleGeometry(30, 24, -half, half * 2), mat); flat.rotation.x = -Math.PI / 2; g.add(flat);
+    g.add(new T.Mesh(new T.CircleGeometry(30, 24, -half, half * 2), mat));
+    return { g, mat };
+  }
+
   Lessons.add({
     section: 'home', id: 'start', title: 'Главная', short: '', full: true, noHead: true,
     mount(body) {
@@ -143,17 +211,17 @@
       /* --- 3D-сцена --- */
       const v = Garage.viewer(canvas, { th: 0.75, ph: 1.02, r: 30, ty: 3.2, auto: 0.06, minR: 14, maxR: 90 });
       const T = THREE, asm = Parts3D.assemble();
+      heroDress(asm);
       v.scene.add(asm.root); asm.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
       asm.root.position.x = -4;
       const U = Parts3D.util, dc = U.canvas(1024, 1024), dx = dc.getContext('2d');
       dx.fillStyle = '#0d0e10'; dx.fillRect(0, 0, 1024, 1024); dx.strokeStyle = '#ECEEF1'; dx.lineWidth = 30; dx.beginPath(); dx.arc(512, 512, 497, 0, 7); dx.stroke();
-      dx.fillStyle = '#8A5A34'; dx.fillRect(512 - 80, 512 - 66, 13, 132); dx.fillRect(512 + 67, 512 - 66, 13, 132);
+      dx.fillStyle = '#E8703A'; dx.fillRect(512 - 80, 512 - 66, 13, 132); dx.fillRect(512 + 67, 512 - 66, 13, 132);
+      dx.strokeStyle = 'rgba(255,255,255,0.05)'; dx.lineWidth = 2; for (let rr = 51; rr < 470; rr += 51) { dx.beginPath(); dx.arc(512, 512, rr, 0, 7); dx.stroke(); }
       const ring = new T.Mesh(new T.CylinderGeometry(38.5, 38.5, 2.5, 96), [new T.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 0.5 }), new T.MeshStandardMaterial({ map: U.tex(dc), roughness: 0.82, metalness: 0, envMapIntensity: 0.25 }), new T.MeshStandardMaterial({ color: 0x0b0c0e })]);
       ring.position.set(0, -1.25, 0); ring.receiveShadow = true; v.scene.add(ring);
       v.studio.ground.position.y = -2.5;
-      const coneMat = new T.MeshBasicMaterial({ color: 0xffc861, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false });
-      const cone = new T.Group(); const tri = () => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 30, 0, -6, 30, 0, 6], 3)); return new T.Mesh(g, coneMat); };
-      const t2 = tri(); t2.rotation.x = Math.PI / 2; cone.add(tri(), t2); cone.position.set(0.6, 4.0, 0); v.scene.add(cone);
+      const beam = heroBeam(0xFF6A3D), coneMat = beam.mat, cone = beam.g; cone.position.set(0.4, 3.9, 0); v.scene.add(cone);
       /* Интерактивные метки деталей: нажмите, чтобы открыть описание и изображение */
       const order = Parts3D.ASSEMBLY.filter(a => a.part || a.key === 'deck');
       const nameOf = (a) => a.label || (a.part ? Parts3D.byId(a.part).name : 'Верхняя площадка (акрил)');
@@ -172,7 +240,8 @@
         infoBox.append(close, h('div', { class: 'lbl' }, `Деталь ${i + 1} / ${order.length}`));
         if (a.part) {
           const p = Parts3D.byId(a.part);
-          infoBox.append(h('img', { src: Garage.partThumb(a.part), alt: p.name, style: 'width:100%;aspect-ratio:4/3;max-width:100%;object-fit:contain;border-radius:12px;background:var(--thumb);margin:8px 0' }),
+          /* korpus bu yerda o'ziga xos — katalogdagi oddiy quti surati ko'rsatilmaydi */
+          infoBox.append(key === 'shell' ? h('div', { style: 'height:6px' }) : h('img', { src: Garage.partThumb(a.part), alt: p.name, style: 'width:100%;aspect-ratio:4/3;max-width:100%;object-fit:contain;border-radius:12px;background:var(--thumb);margin:8px 0' }),
             h('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, h('b', { style: 'font-size:17px' }, nameOf(a)), h('span', { class: 'pill ' + ({ требуетсяli: 'ok', foydali: 'info', 'mos-emas': 'mid', taqiqlangan: 'no' }[p.tag]) }, Parts3D.TAGS[p.tag])),
             h('div', { class: 'mono', style: 'display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0;font-size:12.5px' }, [['Масса', p.mass + ' г'], ['Прочность', (p.hp || '—') + ' ед.'], ["Размер", p.size], ...(p.dmgTxt ? [['Оружие', p.dmgTxt]] : []), ['Напряжение', p.volt], ['Цена', p.price]].map(([k, val]) => [h('span', { style: 'color:var(--dim)' }, k), h('span', null, val)])),
             h('p', { style: 'margin:0 0 6px;color:var(--muted);font-size:14px' }, p.desc), h('p', { style: 'margin:0;font-size:14px' }, h('b', null, 'Для сумо: '), p.why));
@@ -193,7 +262,7 @@
         }
         if (selHelper && selKey && exT !== exGoal) { selHelper.box.setFromObject(asm.items[selKey]).expandByScalar(0.15); }
         if (Math.abs(exGoal - exT) > 0.001) { exT += (exGoal - exT) * (1 - Math.exp(-dt * 3.5)); if (Math.abs(exGoal - exT) < 0.002) exT = exGoal; asm.setExplode(exT); }
-        const target = BEATS[bi].cone ? 0.3 + Math.sin(performance.now() / 300) * 0.06 : 0; coneMat.opacity += (target - coneMat.opacity) * Math.min(1, dt * 4);
+        const target = BEATS[bi].cone ? 0.62 + Math.sin(performance.now() / 300) * 0.12 : 0; coneMat.opacity += (target - coneMat.opacity) * Math.min(1, dt * 4);
       };
       function go(i) {
         bi = i; const b = BEATS[i];
