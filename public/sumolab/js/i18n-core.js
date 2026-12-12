@@ -19,14 +19,21 @@
         if (/^\{\d+\}$/.test(src)) continue;
         const order = [];
         /* e.num — o'rinbosar faqat songa mos keladi (masalan, "{0} sm" butun jumlani ushlab qolmasin) */
-        const slot = e.num ? '([-+±≈~<>≤≥]?\\s?\\d[\\d\\s.,–-]*)' : '(.+?)';
+        const slot = e.num ? '([-−+±≈~<>≤≥]?\\s?\\d[\\d\\s.,–-]*)' : '(.+?)';
         const re = new RegExp('^' + esc(src).replace(/\\\{(\d+)\\\}/g, (_, n) => { order.push(Number(n)); return slot; }) + '$');
         const lit = src.replace(/\{\d+\}/g, '');
         const needle = src.split(/\{\d+\}/).reduce((a, b) => (b.length > a.length ? b : a), '');
-        patterns.push({ re, target, order, needle, weight: lit.length, generic: !e.num && !/[A-Za-zА-Яа-яЁё]{2,}/.test(lit) });
+        patterns.push({ re, target, order, needle, dec: !!e.dec && lang === 'en', weight: lit.length, generic: !e.num && !/[A-Za-zА-Яа-яЁё]{2,}/.test(lit) });
       } else if (!exact.has(src)) {
         exact.set(src, target);
       }
+    }
+    /* Teskari indeks: saqlangan matn boshqa tilda yozilgan bo'lsa ham topiladi. Masalan, o'zbek tilida saqlangan
+       "Burgut" rus tilida "Орёл", ingliz tilida "Eagle" bo'lib chiqadi. Asl (src) kalitlar ustun turadi. */
+    for (const e of entries) {
+      if (!e || typeof e.src !== 'string' || /\{\d+\}/.test(e.src)) continue;
+      const target = typeof e[lang] === 'string' && e[lang] ? e[lang] : e.src;
+      for (const l of ['ru', 'uz', 'en']) { const k = typeof e[l] === 'string' ? norm(e[l]) : ''; if (k && !exact.has(k)) exact.set(k, target); }
     }
     patterns.sort((a, b) => b.weight - a.weight);
     const cache = new Map();
@@ -46,7 +53,9 @@
           if (!m) continue;
           out = p.target.replace(/\{(\d+)\}/g, (_, n) => {
             const i = p.order.indexOf(Number(n));
-            return i < 0 ? '' : translate(m[i + 1], (depth || 0) + 1);
+            if (i < 0) return '';
+            const part = translate(m[i + 1], (depth || 0) + 1);
+            return p.dec ? part.replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2') : part; /* 4,5 → 4.5 (inglizcha yozuv) */
           });
           break;
         }

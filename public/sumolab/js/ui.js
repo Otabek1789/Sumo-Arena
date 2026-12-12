@@ -116,7 +116,9 @@ const UI = (() => {
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-  const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  /* Sonlar tanlangan til qoidasi bo'yicha: uz/ru — 352,5 · en — 352.5 */
+  const LOCALE = { uz: 'ru-RU', ru: 'ru-RU', en: 'en-US' }[(window.SumoI18n && window.SumoI18n.lang) || 'uz'] || 'ru-RU';
+  const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
 
   function roundRect(ctx, x, y, w, hh, r) {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + hh, r); ctx.arcTo(x + w, y + hh, x, y + hh, r);

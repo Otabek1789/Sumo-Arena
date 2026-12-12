@@ -104,3 +104,81 @@ test('sinf turniri: kodlar orqali robot qo\'shiladi va chempion aniqlanadi', asy
   await expect(page.locator('.podium .champ')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('sinf turniri: chekka holatlar (bo\'lingan kod, takror, qurolli robot, buzilgan saqlangan ma\'lumot)', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
+  });
+  await open(page, 'uz');
+  await page.evaluate(() => (location.hash = '#/strategy/tournament'));
+  await expect(page.locator('#lessonTitle')).toContainText('Sinf turniri');
+  const data = await page.evaluate<{ legal: string[]; armed: string }>(
+    '(() => { const all = Garage.TEMPLATES.filter((t) => t.key !== "empty").map((t) => t.make()); return { legal: all.filter((s) => !s.slots.weapon).slice(0, 2).map((s) => Garage.exportCode(s)), armed: Garage.exportCode(all.find((s) => s.slots.weapon)) }; })()',
+  );
+  const wrap = (s: string) => (s.match(/.{1,60}/g) ?? []).join('\n');
+  const first = `Ali: ${wrap(data.legal[0])}\n\nVali Karimov\n${data.legal[1]}`;
+  const box = page.locator('.side textarea');
+  const addBtn = page.locator('.side .btn.primary').first();
+  const msg = page.locator('.side .card').first();
+  // Qatorlarga bo'lingan kod va alohida qatordagi ism to'g'ri o'qiladi
+  await box.fill(first);
+  await addBtn.click();
+  await expect(page.locator('.side .plist .prow')).toHaveCount(2);
+  await expect(page.locator('.side .plist')).toContainText('Ali ·');
+  await expect(page.locator('.side .plist')).toContainText('Vali Karimov ·');
+  // Xuddi shu ro'yxat ikkinchi marta joylansa, nusxa qo'shilmaydi
+  await box.fill(first);
+  await addBtn.click();
+  await expect(msg).toContainText("allaqachon qo'shilgan");
+  await expect(page.locator('.side .plist .prow')).toHaveCount(2);
+  // Qurolli robot sumo turniriga qabul qilinmaydi
+  await box.fill(`Jasur: ${data.armed}`);
+  await addBtn.click();
+  await expect(msg).toContainText('qurol sumoda taqiqlangan');
+  await expect(page.locator('.side .plist .prow')).toHaveCount(2);
+  // Buzilgan saqlangan ma'lumot sahifani ishdan chiqarmaydi: yaroqsiz ishtirokchi tashlab yuboriladi
+  await page.evaluate(() => {
+    const T = JSON.parse(localStorage.getItem('sumo-turnir-v1') ?? '{}');
+    T.players.push({ name: 'Buzuq', color: '#fff', code: 'SUMO1:abc' });
+    localStorage.setItem('sumo-turnir-v1', JSON.stringify(T));
+  });
+  await page.reload({ waitUntil: 'load' });
+  await expect(page.locator('.side .plist .prow')).toHaveCount(2);
+  await expect(page.locator('button', { hasText: 'Turnirni boshlash' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('til: qidiruv tanlangan tilda ishlaydi, saqlangan nom har tilda tarjima bo\'ladi, saqlanmagan ish yo\'qolmaydi', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const setLang = async (l: 'uz' | 'ru' | 'en') => {
+    await page.locator('.lang-btn').click();
+    await page.locator(`.lang-item[data-lang="${l}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', l, { timeout: 30_000 });
+  };
+  await open(page, 'uz');
+  // 1) Detallar qidiruvi o'zbekcha so'z bilan ham topadi
+  await page.evaluate(() => (location.hash = '#/lab/library'));
+  const search = page.locator('#lessonBody input[type=search]');
+  await search.fill('kondensator');
+  await expect(page.locator('#lessonBody .side')).toContainText('Kondensator 470');
+  // 2) Ustaxonada saqlanmagan o'zgarish til almashganda yo'qolmaydi
+  await page.evaluate(() => (location.hash = '#/build/garage'));
+  await page.locator('.gcards').last().locator('.gcard a.btn').nth(1).click();
+  await expect(page.locator('#rName')).toHaveValue('Burgut');
+  await page.locator('.sw').nth(6).click();
+  await setLang('ru');
+  await expect(page.locator('#rName')).toHaveValue('Орёл');
+  await expect(page.locator('.sw').nth(6)).toHaveClass(/on/);
+  // 3) Saqlangan robot nomi har tilda o'z tilida ko'rinadi
+  await page.locator('button', { hasText: 'Сохранить' }).first().click();
+  await page.evaluate(() => (location.hash = '#/build/garage'));
+  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Орёл');
+  await setLang('en');
+  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Eagle');
+  expect(errors).toEqual([]);
+});

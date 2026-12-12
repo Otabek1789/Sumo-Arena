@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "lab:registry": "node scripts/gen-lab-registry.mjs",
     "sumolab:i18n": "node scripts/build-sumolab-i18n.mjs",
-    "sumolab:check": "node scripts/check-sumolab-i18n.mjs"
+    "sumolab:check": "node scripts/check-sumolab-i18n.mjs",
+    "sumolab:strings": "node scripts/check-sumolab-strings.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-deterministic-compat": "^0.21.0",

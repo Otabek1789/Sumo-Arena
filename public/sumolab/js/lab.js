@@ -105,11 +105,16 @@
     mount(body) {
       const { viz, side, below } = layout(body, { hint: 'Нажмите, чтобы поставить. Перетащите объект, чтобы сдвинуть' });
       const M = { id: 'm' + Date.now().toString(36), name: 'Моя арена', R: 140, obst: [{ x: -53, y: -53, r: 7 }, { x: 53, y: 53, r: 7 }, { x: 0, y: 0, r: 9 }], ramps: [{ x: -95, y: 0, dx: 1, dy: 0, len: 25, wid: 22 }, { x: 95, y: 0, dx: -1, dy: 0, len: 25, wid: 22 }], vents: [{ x: -63, y: 0, r: 11 }, { x: 63, y: 0, r: 11 }] };
+      /* Saqlanmagan xarita shu varaq ichida eslab qolinadi: til almashtirilsa yoki sahifa yangilansa, ish yo'qolmaydi */
+      const DK = 'sumolab.mapDraft';
+      try { const d = JSON.parse(sessionStorage.getItem(DK)); if (d && isFinite(d.R) && [d.obst, d.ramps, d.vents].every(Array.isArray)) Object.assign(M, { id: d.id || M.id, name: String(d.name || M.name).slice(0, 24), R: Math.max(70, Math.min(160, +d.R)), obst: d.obst, ramps: d.ramps, vents: d.vents }); } catch (e) { /* qoralama yo'q yoki buzilgan */ }
+      const keep = () => { try { sessionStorage.setItem(DK, JSON.stringify(M)); } catch (e) { /* e'tiborsiz */ } };
       const ed = { tool: 'pillar', dir: 0, sel: null };
       const Q = Math.min(3, Math.ceil((window.devicePixelRatio || 1) * 1.25)); const cv = document.createElement('canvas'); cv.width = cv.height = 560 * Q; cv.style.cssText = 'width:100%;max-width:560px;display:block;margin:auto;touch-action:none;background:#10131B;border-radius:12px'; viz.append(cv);
       const k = () => 270 / M.R, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
       const items = () => [...M.obst.map(o => ({ t: 'pillar', o, r: o.r })), ...M.ramps.map(o => ({ t: 'ramp', o, r: Math.max(o.len, o.wid) / 2 })), ...M.vents.map(o => ({ t: 'vent', o, r: o.r }))];
       function draw() {
+        keep();
         const x = cv.getContext('2d'), c = 280, K = k(); x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 560, 560);
         x.fillStyle = '#1B202C'; x.beginPath(); x.arc(c, c, M.R * K, 0, 7); x.fill(); x.strokeStyle = '#eab308'; x.lineWidth = 5; x.setLineDash([10, 8]); x.stroke(); x.setLineDash([]);
         x.strokeStyle = 'rgba(255,255,255,0.07)'; x.lineWidth = 1; for (const f of [0.25, 0.5, 0.75]) { x.beginPath(); x.arc(c, c, M.R * K * f, 0, 7); x.stroke(); }
@@ -215,7 +220,7 @@
         camHost.append(seg({ options: opts, value: P.cam, onChange: m => { P.cam = m; if (m === 'top') v.focus([0, 0, 0], rp.R * 1.8, 0.01, 0.13); else if (m === 'side') v.focus([0, 3, 0], rp.R * 1.3, 0.9, 1.35); else if (m === 'free') v.focus([0, 0, 0], rp.R * 1.2, P.theta, 0.95); } }).el);
       }
       function refresh() {
-        list = lsGet('sumolab.replays', []); sel.innerHTML = ''; list.forEach((r, i) => sel.append(h('option', { value: String(i) }, new Date(r.date).toLocaleString('ru-RU') + ' · ' + r.robots.map(x => x.name).join(' vs ').slice(0, 40))));
+        list = lsGet('sumolab.replays', []); sel.innerHTML = ''; list.forEach((r, i) => sel.append(h('option', { value: String(i) }, new Date(r.date).toLocaleString({ uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' }[(window.SumoI18n && SumoI18n.lang) || 'uz'], { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.robots.map(x => x.name).join(' vs ').slice(0, 40))));
         if (list.length) { load(0); camBox(); v.focus([0, 0, 0], list[0].R * 1.2, 0.9, 0.95); } else { rp = null; infoEl.textContent = 'Записей пока нет: проведите бой в 3D-арене, и он появится здесь.'; }
       }
       const speeds = seg({ options: [['0.25', '0,25×'], ['0.5', '0,5×'], ['1', '1×'], ['2', '2×'], ['4', '4×']], value: '1', onChange: s => { P.speed = +s; } }).el;
@@ -249,7 +254,9 @@
       }
       let q = '', cat = 'all';
       function renderList() {
-        lst.innerHTML = ''; const f = ALL.filter(p => (cat === 'all' || p.cat === cat) && (!q || (p.name + ' ' + (p.desc || '')).toLowerCase().includes(q)));
+        /* qidiruv matni: asl nom + tanlangan tildagi nom va tavsif (o'zbek yoki ingliz tilida yozilsa ham topiladi) */
+        const trx = (x) => (window.SumoI18n ? SumoI18n.tr(x) : x), hay = (p) => p._hay || (p._hay = [p.name, p.desc || '', trx(p.name), trx(p.desc || ''), p.id].join(' ').toLowerCase());
+        lst.innerHTML = ''; const f = ALL.filter(p => (cat === 'all' || p.cat === cat) && (!q || hay(p).includes(q)));
         f.forEach(p => lst.append(h('button', { type: 'button', class: 'btn sm', style: 'display:flex;justify-content:space-between;width:100%;margin:2px 0;text-align:left', onclick: () => show(p) }, h('span', null, p.name), h('span', { style: 'color:var(--muted)' }, p.mass + ' г · ' + (p.hp || '—') + ' ед.'))));
         if (!f.length) lst.append(h('p', { style: 'color:var(--muted)' }, 'Ничего не найдено.'));
       }

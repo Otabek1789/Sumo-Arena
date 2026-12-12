@@ -287,7 +287,7 @@
           [['all', 'Все']].concat(Object.entries(Parts3D.STICKER_PACKS)).forEach(([k, n]) => packs.append(h('button', { type: 'button', class: 'btn sm' + (stkF.pack === k ? ' primary' : ''), onclick: () => { stkF.pack = k; openPicker('stickers'); } }, n)));
           const drawPal = () => {
             pal.innerHTML = ''; const qq = stkF.q.trim().toLowerCase();
-            const list = Parts3D.STICKERS.filter(st => (stkF.pack === 'all' || st.pack === stkF.pack) && (!qq || st.name.toLowerCase().includes(qq) || st.id.toLowerCase().includes(qq)));
+            const list = Parts3D.STICKERS.filter(st => (stkF.pack === 'all' || st.pack === stkF.pack) && (!qq || st.name.toLowerCase().includes(qq) || st.id.toLowerCase().includes(qq) || (window.SumoI18n ? SumoI18n.tr(st.name) : '').toLowerCase().includes(qq)));
             if (!list.length) pal.append(h('p', { style: 'grid-column:1/-1;color:var(--muted);font-size:13px' }, 'Hech narsa topilmadi.'));
             list.forEach(st => { const c = h('canvas', { width: 80, height: 80, 'aria-hidden': 'true' }); c.getContext('2d').drawImage(Parts3D.stickerCanvas(st.id, 80), 0, 0); pal.append(h('button', { type: 'button', class: stk.id === st.id ? 'on' : '', title: st.name, 'aria-label': st.name, 'aria-pressed': stk.id === st.id, onclick: (e) => { stk.id = st.id; const me = e.currentTarget; if (mode !== 'sticker') { mode = 'sticker'; modeSeg.set('sticker', true); applyMode(); } [...pal.children].forEach(b => b.classList.toggle('on', b === me)); } }, c)); });
           };
@@ -422,6 +422,9 @@
       function change(geom) {
         spec.name = (nameIn.value.trim() || 'Nomsiz robot').slice(0, 24);
         dirty = true; Gx.saveDraft(spec); if (checked) stale = true;
+        /* Saqlanmagan ish yo'qolmasin: manzil qoralama rejimiga o'tadi. Sahifa qayta yuklansa (til almashtirish, F5),
+           ustaxona shablonni qaytadan ochmaydi, shu qoralamani tiklaydi. */
+        if (location.hash !== '#/build/workshop') { try { history.replaceState(null, '', '#/build/workshop'); } catch (e) { /* e'tiborsiz */ } }
         if (geom) rebuild(); /* darhol: tekshiruv har doim yangi o'lcham bilan ishlaydi */
         renderSlots(); renderStatus(); renderRight(); renderGuide();
       }

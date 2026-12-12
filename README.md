@@ -48,6 +48,7 @@ Qo'shimcha React sahifalar (`/uz/academy`, `/uz/garage`, `/uz/brain`, `/uz/arena
 | `npm run typecheck` | TypeScript tekshiruvi |
 | `npm run test:e2e` | Brauzer testlari (avval `npm run dev`): bosh sahifa, til almashtirish, barcha darslar, tarjima to'liqligi |
 | `npm run sumolab:i18n` | Tarjima lug'atini qayta yig'ish (`public/sumolab/i18n/src/*.json` → `dict.js`) |
+| `npm run sumolab:strings` | Tez tarjima tekshiruvi (brauzersiz): manba koddagi har bir matn lug'atda bor-yo'qligini tekshiradi |
 | `npm run sumolab:check` | Tarjima tekshiruvi (avval `npm run dev`): lug'atda yo'q yoki boshqa tilda qolgan matnlarni ko'rsatadi |
 
 ## Internetga joylash (GitHub + Vercel)

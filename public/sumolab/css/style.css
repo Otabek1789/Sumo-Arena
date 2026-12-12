@@ -332,3 +332,8 @@ pre.code .cm{color:#7C8597}
 /* Chizma ustidagi maslahat yozuvi 8 soniyadan keyin yo'qoladi — rasm va yozuvlarni to'sib turmasin */
 @keyframes hint-out{to{opacity:0;visibility:hidden}}
 .viz .hint{animation:hint-out .6s ease 8s forwards}
+
+/* Keng jadval tor ekranda kartadan chiqib kesilmasin — karta ichida yonga suriladi */
+.card:has(> table.t){overflow-x:auto}
+.card > table.t{min-width:min(100%,520px)}
+@media (max-width:680px){.card > table.t.matrix{min-width:560px}}

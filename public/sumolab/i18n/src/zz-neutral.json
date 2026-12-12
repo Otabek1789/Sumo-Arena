@@ -252,30 +252,6 @@
   "en": "3S–4S 1500+ mAh"
  },
  {
-  "src": "3 kg",
-  "ru": "3 kg",
-  "uz": "3 kg",
-  "en": "3 kg"
- },
- {
-  "src": "≈ 60 ms",
-  "ru": "≈ 60 ms",
-  "uz": "≈ 60 ms",
-  "en": "≈ 60 ms"
- },
- {
-  "src": "≈ 40 ms",
-  "ru": "≈ 40 ms",
-  "uz": "≈ 40 ms",
-  "en": "≈ 40 ms"
- },
- {
-  "src": "≈ 20–33 ms",
-  "ru": "≈ 20–33 ms",
-  "uz": "≈ 20–33 ms",
-  "en": "≈ 20–33 ms"
- },
- {
   "src": "I2C (SDA, SCL)",
   "ru": "I2C (SDA, SCL)",
   "uz": "I2C (SDA, SCL)",
@@ -324,13 +300,6 @@
   "en": "HC-SR04"
  },
  {
-  "src": "{0} g",
-  "ru": "{0} g",
-  "uz": "{0} g",
-  "en": "{0} g",
-  "num": 1
- },
- {
   "src": "2WD",
   "ru": "2WD",
   "uz": "2WD",
@@ -343,23 +312,10 @@
   "en": "4WD"
  },
  {
-  "src": "{0} kg·sm",
-  "ru": "{0} kg·sm",
-  "uz": "{0} kg·sm",
-  "en": "{0} kg·sm",
-  "num": 1
- },
- {
   "src": "{0}% F",
   "ru": "{0}% F",
   "uz": "{0}% F",
   "en": "{0}% F"
- },
- {
-  "src": "{0} {1} g",
-  "ru": "{0} {1} g",
-  "uz": "{0} {1} g",
-  "en": "{0} {1} g"
  },
  {
   "src": "N20, {0} V",
@@ -374,48 +330,11 @@
   "en": "{0}–{1} A"
  },
  {
-  "src": "{0} °/s",
-  "ru": "{0} °/s",
-  "uz": "{0} °/s",
-  "en": "{0} °/s"
- },
- {
-  "src": "{0} sm",
-  "ru": "{0} sm",
-  "uz": "{0} sm",
-  "en": "{0} sm",
-  "num": 1
- },
- {
   "src": "{0} °C",
   "ru": "{0} °C",
   "uz": "{0} °C",
   "en": "{0} °C",
   "num": 1
- },
- {
-  "src": "{0} m/s",
-  "ru": "{0} m/s",
-  "uz": "{0} m/s",
-  "en": "{0} m/s"
- },
- {
-  "src": "{0} {1} µs",
-  "ru": "{0} {1} µs",
-  "uz": "{0} {1} µs",
-  "en": "{0} {1} µs"
- },
- {
-  "src": "-{0} sm (-{1}%)",
-  "ru": "-{0} sm (-{1}%)",
-  "uz": "-{0} sm (-{1}%)",
-  "en": "-{0} sm (-{1}%)"
- },
- {
-  "src": "// m/s",
-  "ru": "// m/s",
-  "uz": "// m/s",
-  "en": "// m/s"
  },
  {
   "src": "-{0}°C",
@@ -429,12 +348,6 @@
   "uz": "{0}°C",
   "en": "{0}°C",
   "num": 1
- },
- {
-  "src": "+0,0 sm (+0,0%)",
-  "ru": "+0,0 sm (+0,0%)",
-  "uz": "+0,0 sm (+0,0%)",
-  "en": "+0,0 sm (+0,0%)"
  },
  {
   "src": "A",
@@ -903,5 +816,89 @@
   "ru": "BC417",
   "uz": "BC417",
   "en": "BC417"
+ },
+ {
+  "src": "470µF",
+  "ru": "470µF",
+  "uz": "470µF",
+  "en": "470µF"
+ },
+ {
+  "src": "16V",
+  "ru": "16V",
+  "uz": "16V",
+  "en": "16V"
+ },
+ {
+  "src": "+5V",
+  "ru": "+5V",
+  "uz": "+5V",
+  "en": "+5V"
+ },
+ {
+  "src": "DIN ▸",
+  "ru": "DIN ▸",
+  "uz": "DIN ▸",
+  "en": "DIN ▸"
+ },
+ {
+  "src": "DC 5V",
+  "ru": "DC 5V",
+  "uz": "DC 5V",
+  "en": "DC 5V"
+ },
+ {
+  "src": "0.12A",
+  "ru": "0.12A",
+  "uz": "0.12A",
+  "en": "0.12A"
+ },
+ {
+  "src": "3386P · 10K",
+  "ru": "3386P · 10K",
+  "uz": "3386P · 10K",
+  "en": "3386P · 10K"
+ },
+ {
+  "src": "105°C",
+  "ru": "105°C",
+  "uz": "105°C",
+  "en": "105°C"
+ },
+ {
+  "src": "DOHYO Ø 77 SM",
+  "ru": "DOHYO Ø 77 SM",
+  "uz": "DOHYO Ø 77 SM",
+  "en": "DOHYO Ø 77 SM"
+ },
+ {
+  "src": "DOHYO Ø 77 CM",
+  "ru": "DOHYO Ø 77 CM",
+  "uz": "DOHYO Ø 77 CM",
+  "en": "DOHYO Ø 77 CM"
+ },
+ {
+  "src": "N20 MOTOR",
+  "ru": "N20 MOTOR",
+  "uz": "N20 MOTOR",
+  "en": "N20 MOTOR"
+ },
+ {
+  "src": "3D ARENA",
+  "ru": "3D ARENA",
+  "uz": "3D ARENA",
+  "en": "3D ARENA"
+ },
+ {
+  "src": "IntersectionObserver",
+  "ru": "IntersectionObserver",
+  "uz": "IntersectionObserver",
+  "en": "IntersectionObserver"
+ },
+ {
+  "src": "SumoArena — {0}",
+  "ru": "SumoArena — {0}",
+  "uz": "SumoArena — {0}",
+  "en": "SumoArena — {0}"
  }
 ]

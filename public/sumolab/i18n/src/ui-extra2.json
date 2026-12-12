@@ -4,35 +4,40 @@
   "ru": "{0} × {1} см",
   "uz": "{0} × {1} sm",
   "en": "{0} × {1} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "{0} × {1} × {2} см",
   "ru": "{0} × {1} × {2} см",
   "uz": "{0} × {1} × {2} sm",
   "en": "{0} × {1} × {2} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "Ø {0} × {1} см",
   "ru": "Ø {0} × {1} см",
   "uz": "Ø {0} × {1} sm",
   "en": "Ø {0} × {1} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "Ø {0} см",
   "ru": "Ø {0} см",
   "uz": "Ø {0} sm",
   "en": "Ø {0} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "Ø {0} sm",
   "ru": "Ø {0} см",
   "uz": "Ø {0} sm",
   "en": "Ø {0} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "{0} / {1} г",
@@ -67,7 +72,8 @@
   "ru": "✓ {0} см",
   "uz": "✓ {0} sm",
   "en": "✓ {0} cm",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "{0} °/s",
@@ -116,14 +122,16 @@
   "ru": "x {0} · y {1} · z {2} см · {3}°",
   "uz": "x {0} · y {1} · z {2} sm · {3}°",
   "en": "x {0} · y {1} · z {2} cm · {3}°",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "Ø {0} см · {1} г",
   "ru": "Ø {0} см · {1} г",
   "uz": "Ø {0} sm · {1} g",
   "en": "Ø {0} cm · {1} g",
-  "num": 1
+  "num": 1,
+  "dec": 1
  },
  {
   "src": "✓ {0}",
@@ -724,5 +732,62 @@
   "ru": "жребий",
   "uz": "qur'a",
   "en": "coin toss"
+ },
+ {
+  "src": "qurol sumoda taqiqlangan",
+  "ru": "оружие в сумо запрещено",
+  "uz": "qurol sumoda taqiqlangan",
+  "en": "weapons are banned in sumo"
+ },
+ {
+  "src": "massa {0} g > {1} g",
+  "ru": "масса {0} г > {1} г",
+  "uz": "massa {0} g > {1} g",
+  "en": "mass {0} g > {1} g",
+  "num": 1
+ },
+ {
+  "src": "harakatlana olmaydi",
+  "ru": "не может двигаться",
+  "uz": "harakatlana olmaydi",
+  "en": "cannot move"
+ },
+ {
+  "src": "allaqachon qo'shilgan",
+  "ru": "уже добавлен",
+  "uz": "allaqachon qo'shilgan",
+  "en": "already added"
+ },
+ {
+  "src": "kod buzilgan",
+  "ru": "код повреждён",
+  "uz": "kod buzilgan",
+  "en": "damaged code"
+ },
+ {
+  "src": "Qabul qilinmadi:",
+  "ru": "Не принято:",
+  "uz": "Qabul qilinmadi:",
+  "en": "Rejected:"
+ },
+ {
+  "src": "{0} sm ({1}%)",
+  "ru": "{0} см ({1}%)",
+  "uz": "{0} sm ({1}%)",
+  "en": "{0} cm ({1}%)",
+  "num": 1
+ },
+ {
+  "src": "{0} см ({1}%)",
+  "ru": "{0} см ({1}%)",
+  "uz": "{0} sm ({1}%)",
+  "en": "{0} cm ({1}%)",
+  "num": 1
+ },
+ {
+  "src": "// m/s",
+  "ru": "// м/с",
+  "uz": "// m/s",
+  "en": "// m/s"
  }
 ]

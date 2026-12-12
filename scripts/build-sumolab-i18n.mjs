@@ -21,6 +21,7 @@ for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.js
     const key = e.src.replace(/\s+/g, ' ').trim();
     const item = { src: key };
     if (e.num) item.num = 1;
+    if (e.dec) item.dec = 1;
     for (const l of ['ru', 'uz', 'en']) {
       // O'rinbosarlari mos kelmaydigan tarjima ishlatilmaydi (asl matn qoladi)
       if (typeof e[l] === 'string' && e[l].trim() && ph(e[l]) === ph(key)) item[l] = e[l].replace(/\s+/g, ' ').trim();

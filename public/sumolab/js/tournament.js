@@ -13,6 +13,18 @@
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { } }
+  /* Saqlangan turnirni tozalaydi: kodi o'qilmaydigan yoki sozlamasi yetishmaydigan ishtirokchi olib tashlanadi.
+     Ro'yxat o'zgarsa, jadval ham bekor qilinadi (u ishtirokchilar tartib raqamiga bog'langan). */
+  function clean(T) {
+    if (!T || typeof T !== 'object' || !Array.isArray(T.players)) return null;
+    const ok = (p) => p && typeof p.name === 'string' && p.name && (p.code ? !!specOf(p) : (!!Sim.STRATS[p.strat] && isFinite(p.speed) && isFinite(p.dist)));
+    const good = T.players.filter(ok);
+    const n = good.length;
+    const roundsOk = Array.isArray(T.rounds) && T.rounds.length && T.rounds.every(R => Array.isArray(R) && R.every(m => m && [m.a, m.b, m.winner].every(i => i == null || (Number.isInteger(i) && i >= 0 && i < n))));
+    if (good.length !== T.players.length || (T.rounds && !roundsOk)) { T.players = good; T.rounds = null; save(T); }
+    if (!isFinite(T.seed)) T.seed = Date.now() % 100000;
+    return T;
+  }
 
   function makeBracket(players, seed) {
     const rnd = Sim.rng(seed);
@@ -65,17 +77,47 @@
     return { winner: w.winner === a ? 0 : w.winner === b ? 1 : -1 };
   }
   /* Matndan kodlarni ajratadi. Har qatorda bitta kod; kod oldidagi matn — o'quvchi ismi ("Ali: SUMO1:…") */
-  function parseCodes(text) {
-    const RE = /SUMO1:[A-Za-z0-9+/=]+/g; const raw = String(text || '');
-    const one = raw.replace(/\s+/g, '');
-    if (/^SUMO1:[A-Za-z0-9+/=]+$/.test(one)) return [{ owner: '', code: one }]; /* bitta kod, qatorlarga bo'linib ketgan bo'lishi mumkin */
-    const out = [];
-    for (const line of raw.split(/\r?\n/)) {
-      const found = line.match(RE); if (!found) continue;
-      const owner = line.slice(0, line.indexOf('SUMO1:')).replace(/[\s:—–\-.,;|]+$/, '').trim().slice(0, 16);
-      found.forEach((code, i) => out.push({ owner: i === 0 ? owner : '', code }));
+  /* Matndan robot kodlarini o'qiydi. Qo'llab-quvvatlanadi:
+       "Ali: SUMO1:…"            — ism kod oldida, shu qatorda;
+       "Ali" / "SUMO1:…"         — ism alohida qatorda, kod keyingisida;
+       kod bir necha qatorga bo'lingan (pochta yoki messenjer uzun qatorni bo'lib yuborgan).
+     Natija: [{ owner, spec | null }] — spec null bo'lsa, kod o'qilmadi. */
+  function readCodes(text) {
+    const B64 = /^[A-Za-z0-9+/=]+$/, trimName = (x) => x.replace(/[\s:—–\-.,;|]+$/, '').trim();
+    const tok = [];
+    for (const raw of String(text || '').split(/\r?\n/)) {
+      const line = raw.trim(); if (!line) { tok.push({ t: 'gap' }); continue; }
+      const i = line.indexOf('SUMO1:');
+      if (i < 0) { tok.push({ t: B64.test(line) ? 'b64' : 'text', v: line }); continue; }
+      const before = trimName(line.slice(0, i));
+      line.slice(i).split(/(?=SUMO1:)/).forEach((part, k) => { const m = /^SUMO1:[A-Za-z0-9+/=]*/.exec(part.replace(/\s+/g, '')); if (m) tok.push({ t: 'code', v: m[0], owner: k === 0 ? before : '' }); });
+    }
+    const out = []; let nameHint = '';
+    for (let i = 0; i < tok.length; i++) {
+      const k = tok[i];
+      if (k.t === 'gap') continue;
+      if (k.t !== 'code') { nameHint = k.v.length <= 24 ? trimName(k.v) : ''; continue; }
+      /* koddan keyingi "davom" qatorlari: eng ko'p qator bilan boshlab, o'qiladigan variantni tanlaymiz */
+      const tail = []; let j = i + 1; while (j < tok.length && tok[j].t === 'b64') tail.push(tok[j++].v);
+      let spec = null, used = 0;
+      for (let n = tail.length; n >= 0 && !spec; n--) { try { spec = Garage.importCode(k.v + tail.slice(0, n).join('')); used = n; } catch (e) { spec = null; } }
+      out.push({ owner: (k.owner || nameHint).slice(0, 16), spec });
+      nameHint = '';
+      const rest = tail.slice(spec ? used : tail.length);          /* ishlatilmagan qator — keyingi kod egasining ismi bo'lishi mumkin */
+      if (rest.length && rest[rest.length - 1].length <= 24) nameHint = rest[rest.length - 1];
+      i = j - 1;
     }
     return out;
+  }
+  /* Robotning "imzosi": ichki raqam va sanalarsiz mazmuni. Har import yangi id beradi, shuning uchun kodlarni emas, shuni solishtiramiz */
+  function sig(sp) { if (!sp) return ''; const o = JSON.parse(JSON.stringify(sp)); for (const k of ['id', 'created', 'updated', 'history', 'bot']) delete o[k]; return JSON.stringify(o); }
+  /* Sumo turniri qoidasi bo'yicha robotdagi muammo (bo'lmasa — bo'sh satr) */
+  function sumoIssue(sp, a) {
+    if (sp.slots && sp.slots.weapon) return 'qurol sumoda taqiqlangan';
+    if (a.mass > 500) return `massa ${a.mass} g > 500 g`;
+    if (!a.legal) return 'qoidaga mos emas';
+    if (!a.stats.canMove) return 'harakatlana olmaydi';
+    return '';
   }
   const thumbs = new Map();
   /* Robot nomlari (shablon nomlari ham) tanlangan tilda ko'rsatiladi */
@@ -106,7 +148,7 @@
     mount(body) {
       const { viz, side, below } = layout(body, { short: true, hint: 'Jang shu yerda ko\'rsatiladi' });
       const cv = UI.canvas(viz);
-      let T = load() || { players: [], rounds: null, seed: Date.now() % 100000 };
+      let T = clean(load()) || { players: [], rounds: null, seed: Date.now() % 100000 };
       let live = null;
       const bracketEl = h('div');
       const plist = h('div', { class: 'plist' });
@@ -134,12 +176,12 @@
         if (T.players.length < 2) return alert('Kamida 2 ishtirokchi требуется.');
         T.seed = (T.seed * 7 + 13) % 1000003; T.rounds = makeBracket(T.players, T.seed); propagate(T); save(T); render();
       }, 'primary');
-      const resetBtn = UI.btn('↺ Qayta boshlash', () => { if (live) { live.run.stop(); live = null; } T.rounds = null; save(T); render(); drawIdle(); });
-      const clearBtn = UI.btn('Hammasini o\'chirish', () => { if (!confirm("Barcha ishtirokchilar o'chirilsinmi?")) return; if (live) { live.run.stop(); live = null; } T = { players: [], rounds: null, seed: Date.now() % 100000 }; save(T); render(); drawIdle(); });
+      const resetBtn = UI.btn('↺ Qayta boshlash', () => { stopLive(); T.rounds = null; save(T); render(); drawIdle(); });
+      const clearBtn = UI.btn('Hammasini o\'chirish', () => { if (!confirm("Barcha ishtirokchilar o'chirilsinmi?")) return; stopLive(); T = { players: [], rounds: null, seed: Date.now() % 100000 }; save(T); render(); drawIdle(); });
       const sampleBtn = UI.btn('Namuna: 8 robot', () => { if (T.rounds) return; SAMPLE.forEach(([name, speed, dist, strat, wedge]) => { if (T.players.length < MAX) T.players.push({ name, speed, dist, strat, wedge, color: COLORS[T.players.length % COLORS.length] }); }); save(T); render(); });
       const allBtn = UI.btn('⚡ Hammasini tez o\'ynash', () => {
         if (!T.rounds) return;
-        if (live) { live.run.stop(); live = null; }
+        stopLive();
         for (const R of T.rounds) for (const m of R) if (m.winner == null && m.a != null && m.b != null) playMatchFast(T, m);
         // keyingi bosqichlar ham to'lishi uchun takrorlash
         for (let k = 0; k < 5; k++) for (const R of T.rounds) for (const m of R) if (m.winner == null && m.a != null && m.b != null) playMatchFast(T, m);
@@ -153,24 +195,26 @@
       const ownerIn = h('input', { type: 'text', placeholder: "O'quvchi ismi (ixtiyoriy)", maxlength: 16 });
       const codeMsg = h('p', { style: 'margin:8px 0 0;font-size:13px;color:var(--muted)' });
       function addSpec(sp, owner, rejected) {
-        const a = Garage.analyze(sp);
-        if (onlyLegal && !a.legal) { rejected.push(`${sp.name} (qoidaga mos emas)`); return false; }
+        const a = Garage.analyze(sp), base = (owner ? owner + ' · ' + sp.name : sp.name).slice(0, 30), code = Garage.exportCode(sp);
+        const issue = sumoIssue(sp, a);
+        if (onlyLegal && issue) { rejected.push(`${base} (${issue})`); return false; }
+        /* aynan shu robot shu nom bilan allaqachon bor — ro'yxat ikkinchi marta joylangan */
+        const mine = sig(sp); if (T.players.some(p => p.code && p.name.replace(/ \d+$/, '') === base && sig(specOf(p)) === mine)) { rejected.push(`${base} (allaqachon qo'shilgan)`); return false; }
         if (T.players.length >= MAX) { rejected.push(`Joy qolmadi: ko'pi bilan ${MAX} ishtirokchi.`); return false; }
-        const name = uniq((owner ? owner + ' · ' + sp.name : sp.name).slice(0, 30));
-        T.players.push({ name, color: sp.color, code: Garage.exportCode(sp) }); return true;
+        T.players.push({ name: uniq(base), color: sp.color, code }); return true;
       }
       function addCodes(text, owner) {
         if (T.rounds) return alert("Turnir boshlangan. Yangi ishtirokchi qo'shish uchun avval \"Qayta boshlash\" ni bosing.");
-        const list = parseCodes(text); codeMsg.innerHTML = '';
+        const list = readCodes(text); codeMsg.innerHTML = '';
         if (!list.length) { codeMsg.append("Kod topilmadi. Kod SUMO1: bilan boshlanishi kerak."); return; }
         let ok = 0; const rejected = [];
         list.forEach((it, i) => {
-          let sp = null; try { sp = Garage.importCode(it.code); } catch (e) { rejected.push(`${it.owner || '#' + (i + 1)} (kod buzilgan)`); return; }
-          if (addSpec(sp, it.owner || (list.length === 1 ? owner : ''), rejected)) ok++;
+          if (!it.spec) { rejected.push(`${it.owner || '#' + (i + 1)} (kod buzilgan)`); return; }
+          if (addSpec(it.spec, it.owner || (list.length === 1 ? owner : ''), rejected)) ok++;
         });
         save(T); render();
         codeMsg.append(h('span', null, `Qo'shildi: ${ok} ta robot.`));
-        if (rejected.length) codeMsg.append(h('br'), h('span', { style: 'color:var(--no-t)' }, 'Qabul qilinmadi: ' + [...new Set(rejected)].join(', ')));
+        if (rejected.length) { const box = h('span', { style: 'color:var(--no-t)' }, h('span', null, 'Qabul qilinmadi:'), ' '); [...new Set(rejected)].forEach((x, k) => box.append(k ? ', ' : '', h('span', null, x))); codeMsg.append(h('br'), box); }
         if (ok) { codeIn.value = ''; ownerIn.value = ''; }
       }
       const paneCode = h('div', { style: 'margin-top:12px' },
@@ -226,7 +270,7 @@
           if (gs) {
             const a = Garage.analyze(gs);
             meta = h('span', { class: 'meta' }, `${a.mass} g · ≈ ${a.stats.push} gk · ${a.stats.maxV} sm/s`);
-            if (!a.legal) meta.append(' · ', h('span', { style: 'color:var(--no-t)' }, 'qoidaga mos emas'));
+            const issue = sumoIssue(gs, a); if (issue) meta.append(' · ', h('span', { style: 'color:var(--no-t)' }, issue));
             if (!(window.SumoPerf && SumoPerf.low)) {
               pic = h('img', { alt: '', width: 40, height: 30 });
               if (thumbs.has(p.code)) pic.src = thumbs.get(p.code);
@@ -272,7 +316,7 @@
             if (m.winner == null && m.a != null && m.b != null) {
               el.append(h('div', { class: 'acts' },
                 UI.btn('▶ Ko\'rish', () => watch(m), 'sm primary'),
-                UI.btn('⚡ Быстро', () => { if (live && live.m === m) { live.run.stop(); live = null; } playMatchFast(T, m); save(T); render(); }, 'sm')));
+                UI.btn('⚡ Быстро', () => { if (live && live.m === m) stopLive(); playMatchFast(T, m); save(T); render(); }, 'sm')));
             } else if (m.coin) el.append(h('div', { class: 'acts', style: 'font-size:11px;color:var(--muted)' }, "Teng hisob — qur'a bilan aniqlandi"));
             col.append(el);
           });
@@ -290,8 +334,9 @@
       }
       cv.onResize = () => { if (!live) drawIdle(); };
 
+      function stopLive() { if (!live) return; live.run.stop(); const m = live.m; if (m && m.winner == null) { m.sa = 0; m.sb = 0; m.log = []; } live = null; }
       function watch(m) {
-        if (live) live.run.stop();
+        stopLive();
         m.sa = 0; m.sb = 0; m.log = [];
         live = { m, k: 0 };
         render();
@@ -323,7 +368,7 @@
       }
 
       render(); setTimeout(drawIdle, 50);
-      return () => { if (live) live.run.stop(); live = null; cv.dispose(); };
+      return () => { stopLive(); save(T); cv.dispose(); };
     },
   });
 })();
