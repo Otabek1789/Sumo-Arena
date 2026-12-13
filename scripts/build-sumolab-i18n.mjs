@@ -10,8 +10,9 @@ for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.js
   try {
     list = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'));
   } catch (e) {
-    console.log(`SKIP ${f}: invalid JSON (${e.message})`);
-    continue;
+    // Buzilgan lug'at fayli jimgina tashlab ketilsa, sayt yuzlab tarjimasiz matn bilan chiqib ketardi — build to'xtaydi
+    console.error(`XATO: ${f} — JSON buzilgan (${e.message})`);
+    process.exit(1);
   }
   if (!Array.isArray(list)) continue;
   const ph = (s) => (String(s).match(/\{\d+\}/g) || []).sort().join();

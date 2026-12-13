@@ -51,7 +51,7 @@
           anim.t += dt;
           if (anim.phase === 'count' && anim.t >= 5) { anim.phase = 'fight'; w.started = true; }
           if (anim.phase === 'fight') { let k = Math.ceil(dt / Sim.DT); while (k-- > 0 && !w.over) Sim.step(w); if (w.over) { anim.phase = 'end'; anim.t = 0; } }
-          if (anim.phase === 'end' && anim.t > 3) anim = null;
+          if (anim.phase === 'end' && anim.t > 3) resetIdle(); /* robotlar start joyiga qaytadi — "Robot o'lchami" belgisi o'z joyida chiqadi */
         }
         const V = UI.viz, P = V.P, pulse = 0.5 + 0.5 * Math.sin(time * 5), Rp = w.R * sc;
         Sim.drawRing(ctx, w, v);
@@ -64,8 +64,9 @@
         /* o'lcham chiziqlari: diametr (pastda), start chiziqlari oralig'i (tepada), chegara kengligi (chiqarma chiziq bilan) */
         const ay = cy + Rp + 30;
         ctx.strokeStyle = V.rgba(col('ring'), 0.45); ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.beginPath();
-        for (const sx of [-1, 1]) { ctx.moveTo(cx + sx * Rp, cy); ctx.lineTo(cx + sx * Rp, ay + 4); } ctx.stroke(); ctx.setLineDash([]);
-        V.dim(ctx, cx - Rp, ay, cx + Rp, ay, 'Ø ' + R.D + ' см', { color: col('ring') });
+        if (!(hl === 'height' && cx - Rp < 260)) for (const sx of [-1, 1]) { ctx.moveTo(cx + sx * Rp, cy); ctx.lineTo(cx + sx * Rp, ay + 4); } ctx.stroke(); ctx.setLineDash([]);
+        /* tor ekranda yon kesim chizmasi shu joyni egallaydi — diametr yozuvi u bilan ustma-ust tushmasin */
+        if (!(hl === 'height' && cx - Rp < 260)) V.dim(ctx, cx - Rp, ay, cx + Rp, ay, 'Ø ' + R.D + ' см', { color: col('ring') });
         const ly = cy - R.lineL / 2 * sc - 16;
         ctx.strokeStyle = V.rgba(col('lines'), 0.45); ctx.setLineDash([2, 4]); ctx.beginPath();
         for (const sx of [-1, 1]) { ctx.moveTo(cx + sx * R.gap / 2 * sc, cy - R.lineL / 2 * sc - 2); ctx.lineTo(cx + sx * R.gap / 2 * sc, ly - 3); } ctx.stroke(); ctx.setLineDash([]);
@@ -84,7 +85,8 @@
           V.dim(ctx, hx - 16, hy - hh2, hx - 16, hy, '', { color: P.accent, tick: 4 });
           V.chip(ctx, 'Вид сбоку: высота ' + R.hgt + ' см', hx - 40, hy + 24, { align: 'left', border: V.rgba(P.accent, 0.5) });
         }
-        if (anim || hl === 'robot') w.robots.forEach(r => Sim.drawРобот(ctx, r, v, { cone: false, labels: false }));
+        /* robot nomlari faqat jang paytida: sanoq va "o'lcham" rejimida ular start chiziqlari oralig'i yozuvini to'sib qo'yardi */
+        if (anim || hl === 'robot') w.robots.forEach(r => Sim.drawРобот(ctx, r, v, { cone: false, labels: false, names: !!anim && anim.phase !== 'count' }));
         if (hl === 'robot' && !anim) {
           const r = w.robots[0]; if (r) brackets(cx + r.x * sc - r.half * sc - 6, cy - r.half * sc - 6, r.half * 2 * sc + 12, r.half * 2 * sc + 12, hlc);
         }
@@ -153,7 +155,9 @@
         run.w = w;
       }
       function upd() { sA.set(score.A, UI.viz.P.ice); sB.set(score.B, UI.viz.P.accent2); sD.set(score.D); }
-      const opts = Object.entries(Sim.STRATS).map(([k, v]) => [k, v.name]);
+      /* faqat sumo ringida ishlaydigan strategiyalar: qolganlari (rampa, ustun, olov, uloqtirgich) jang arenasi uchun va bu yerda oddiy hujumga aylanib qolardi */
+      const SUMO = ['charge', 'dodge', 'counter', 'spin', 'zigzag', 'patrol', 'hunter', 'ambush', 'rush'].filter(k => Sim.STRATS[k]);
+      const opts = SUMO.map(k => [k, Sim.STRATS[k].name]);
       const descA = h('p', { style: 'font-size:12px;color:var(--muted);margin:2px 0 0' }), descB = h('p', { style: 'font-size:12px;color:var(--muted);margin:2px 0 0' });
       const setDesc = () => { descA.textContent = Sim.STRATS[cfg.A.strategy].desc; descB.textContent = Sim.STRATS[cfg.B.strategy].desc; };
       const auto = check({ label: 'Avtomatik keyingi raund', value: true });
@@ -184,11 +188,16 @@
         const mk = (n, v, c) => { const bb = UI.bar(n, c); bb.set(v / N, `${v} (${Math.round(v / N * 100)}%)`); return bb.el; };
         statOut.append(mk("Oq: " + Sim.STRATS[cfg.A.strategy].name, a, UI.viz.P.ice), mk("To'q sariq: " + Sim.STRATS[cfg.B.strategy].name, b, UI.viz.P.accent), mk('Ничья', d, UI.viz.P.dim));
       }
+      let matrixRun = 0;
       function matrix() {
-        const keys = Object.keys(Sim.STRATS); const N = 80;
+        const keys = SUMO, N = 60, run = ++matrixRun;
         const tbl = h('table', { class: 't matrix' }, h('tr', null, h('th', null, 'Oq \\ To\'q sariq'), keys.map(k => h('th', { class: 'c' }, Sim.STRATS[k].name))));
-        for (const ka of keys) {
-          const tr = h('tr', null, h('th', null, Sim.STRATS[ka].name));
+        matrixOut.innerHTML = ''; matrixOut.append(h('div', { class: 'tbl-wrap' }, tbl), h('p', { style: 'font-size:12px;color:var(--muted)' }, `Har katakda: oq g'alabasi / to'q sariq g'alabasi (${N} tadan jang, tezlik 6, "${{ face: 'yuzma-yuz', side: 'yonma-yon', back: 'orqama-orqa' }[cfg.start]}" start). Qolgani — ничья.`));
+        /* minglab jang birdaniga hisoblansa, sahifa bir necha soniya qotib qolardi — jadval qatorma-qator to'ldiriladi */
+        let ri = 0;
+        (function row() {
+          if (run !== matrixRun || !tbl.isConnected) return;
+          const ka = keys[ri], tr = h('tr', null, h('th', null, Sim.STRATS[ka].name));
           for (const kb of keys) {
             let a = 0, b = 0;
             for (let i = 0; i < N; i++) {
@@ -199,8 +208,8 @@
             tr.append(h('td', { class: 'c', style: `background:rgba(${pct > 50 ? '232,238,247' : '255,106,61'},${Math.abs(pct - 50) / (pct > 50 ? 190 : 120)})` }, `${pct}% / ${Math.round(b / N * 100)}%`));
           }
           tbl.append(tr);
-        }
-        matrixOut.innerHTML = ''; matrixOut.append(h('div', { class: 'tbl-wrap' }, tbl), h('p', { style: 'font-size:12px;color:var(--muted)' }, `Har katakda: oq g'alabasi / to'q sariq g'alabasi (${N} tadan jang, tezlik 6, "${{ face: 'yuzma-yuz', side: 'yonma-yon', back: 'orqama-orqa' }[cfg.start]}" start). Qolgani — ничья.`));
+          if (++ri < keys.length) setTimeout(row, 0);
+        })();
       }
       below.append(
         card('200 ta jang (joriy sozlamalar)', UI.btn('Hisoblash', batch, 'primary'), statOut),

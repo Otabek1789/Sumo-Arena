@@ -51,17 +51,17 @@
         st.why = ''; if (best === null) { st.why = 'цель вне конуса'; return null; }
         let d = best, max = S.max;
         if (st.s === 'hcsr04') { max *= m[1] < 0.5 ? 0.25 : 1; if (Math.abs(st.tilt) > 25 && d > 15) { st.why = 'эхо уходит в сторону (скошенная поверхность)'; return null; } if (m[1] < 0.5) st.why = 'мягкий материал гасит эхо'; }
-        else { max *= m[2] < 0.6 ? 0.5 : 1; if (st.sun && st.s !== 'camera') max *= st.s === 'sharp' ? 0.8 : 0.55; if (m[2] < 0.6) st.why = 'чёрная поверхность плохо отражает свет'; if (st.sun) st.why += (st.why ? '; ' : '') + 'солнце засвечивает приёмник'; }
-        if (d > max) { st.why = st.why || 'за пределами дальности'; return null; } if (d < S.min) { st.why = 'слишком близко'; return null; }
+        else { max *= m[2] < 0.6 ? 0.5 : 1; if (st.sun && st.s !== 'camera') max *= st.s === 'sharp' ? 0.8 : 0.55; if (m[2] < 0.6) st.why = 'чёрная поверхность плохо отражает свет'; if (st.sun && st.s !== 'camera') st.why += (st.why ? '; ' : '') + 'солнце засвечивает приёмник'; }
+        if (d > max) { st.why = st.why || 'за пределами дальности'; return null; } if (d < S.min && st.s !== 'sharp') { st.why = 'слишком близко'; return null; }
         if (st.s === 'sharp' && d < 10) { st.why = 'ближе 10 см показания неверные'; d = 12 + (10 - d) * 1.6; }
         if (st.s === 'camera') return { ang: Math.atan2(st.ty, st.tx) * 180 / Math.PI + (Math.random() - 0.5) * S.sd, d };
         const g = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
-        return { d: Math.max(0, d + g() * S.sd * (st.sun ? 2 : 1)) };
+        return { d: Math.max(0, d + g() * S.sd * (st.sun && st.s !== 'hcsr04' ? 2 : 1)) };
       }
       const out = h('div', { class: 'mono', style: 'font-size:26px;margin:6px 0' }, '—'), why = h('div', { style: 'color:var(--muted);min-height:20px' }, ''), note = h('p', null, SENS.hcsr04.note);
       function draw() {
         const x = cv.getContext('2d'), S = SENS[st.s], VZ = UI.viz, P = VZ.P; x.setTransform(Q, 0, 0, Q, 0, 0); x.clearRect(0, 0, 640, 420);
-        const on = !!out.dataset.on, c = on ? P.ok : P.steel, half = S.half * Math.PI / 180, a0 = st.aim * Math.PI / 180;
+        const on = !!out.dataset.on, c = on ? P.accent : P.steel, half = S.half * Math.PI / 180, a0 = st.aim * Math.PI / 180;
         /* masofa yoylari (sensor markazidan) va pastdagi chizg'ich */
         x.strokeStyle = P.line; x.lineWidth = 1; x.setLineDash([2, 5]);
         for (let d = 10; d <= 90; d += 10) { x.beginPath(); x.arc(OX, OY, d * K, -0.82, 0.82); x.stroke(); }
@@ -99,7 +99,7 @@
         else { delete out.dataset.on; out.textContent = 'Цель не обнаружена'; st.hist.push(null); }
         if (st.hist.length > 240) st.hist.shift(); why.textContent = st.why ? 'Почему: ' + st.why : ''; draw();
       }
-      let drag = false; const toWorld = e => { const b = cv.getBoundingClientRect(), px = (e.clientX - b.left) * 640 / b.width, py = (e.clientY - b.top) * 420 / b.height; st.tx = clamp((px - OX) / K, 3, 95); st.ty = clamp((OY - py) / K, -30, 30); };
+      let drag = false; const toWorld = e => { const b = cv.getBoundingClientRect(), px = (e.clientX - b.left) * 640 / b.width, py = (e.clientY - b.top) * 420 / b.height; st.tx = clamp((px - OX) / K, 3, 95); st.ty = clamp((OY - py) / K, -16, 30); };
       cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); toWorld(e); }); cv.addEventListener('pointermove', e => { if (drag) toWorld(e); }); cv.addEventListener('pointerup', () => drag = false);
       const iv = setInterval(() => { if (!cv.isConnected) { clearInterval(iv); return; } tick(); }, 90);
       const sun = h('input', { type: 'checkbox', onchange: e => { st.sun = e.target.checked; } });
@@ -107,7 +107,7 @@
         out, why,
         h('div', { style: 'margin-top:8px' }, h('b', null, 'Материал цели')), seg({ options: Object.keys(MAT).map(k => [k, MAT[k][0]]), value: st.mat, onChange: v => { st.mat = v; } }).el,
         slider({ label: 'Наклон поверхности', min: -60, max: 60, step: 1, value: 0, unit: '°', onInput: v => { st.tilt = v; } }).el,
-        slider({ label: 'Направление датчика', min: -45, max: 45, step: 1, value: 0, unit: '°', onInput: v => { st.aim = v; } }).el,
+        slider({ label: 'Направление датчика', min: -30, max: 45, step: 1, value: 0, unit: '°', onInput: v => { st.aim = v; } }).el,
         h('label', { style: 'display:flex;gap:8px;align-items:center;margin-top:6px' }, sun, 'Яркое солнце (для лазерных и ИК-датчиков)')));
       const rows = Object.keys(SENS).map(k => { const s = SENS[k]; return h('tr', null, h('td', null, s.name), h('td', null, s.min + '–' + s.max + ' см'), h('td', null, '±' + s.half + '°'), h('td', null, '±' + s.sd + ' см'), h('td', null, s.price)); });
       below.append(card('Сравнение датчиков', h('div', { style: 'overflow-x:auto' }, h('table', { class: 'tbl', style: 'width:100%;border-collapse:collapse' }, h('thead', null, h('tr', null, h('th', null, 'Датчик'), h('th', null, 'Дальность'), h('th', null, 'Конус'), h('th', null, 'Шум'), h('th', null, 'Цена'))), h('tbody', null, ...rows)))),
@@ -157,14 +157,14 @@
       let drag = null; const total = () => M.obst.length + M.ramps.length + M.vents.length;
       cv.addEventListener('pointerdown', e => {
         const p = pos(e), it = hit(p);
-        if (ed.tool === 'erase') { if (it) { const arr = it.t === 'pillar' ? M.obst : it.t === 'ramp' ? M.ramps : M.vents; arr.splice(arr.indexOf(it.o), 1); } draw(); return; }
+        if (ed.tool === 'erase') { if (it) { const arr = it.t === 'pillar' ? M.obst : it.t === 'ramp' ? M.ramps : M.vents; arr.splice(arr.indexOf(it.o), 1); if (ed.sel === it.o) { ed.sel = null; syncSel(); } } draw(); return; }
         if (it) { ed.sel = it.o; drag = it.o; cv.setPointerCapture(e.pointerId); syncSel(); draw(); return; }
         if (Math.hypot(p.x, p.y) > M.R - 8 || total() >= 30) return;
         const [dx, dy] = DIR[ed.dir];
         if (ed.tool === 'pillar') M.obst.push(ed.sel = { x: p.x, y: p.y, r: 7 }); else if (ed.tool === 'ramp') M.ramps.push(ed.sel = { x: p.x, y: p.y, dx, dy, len: 25, wid: 22 }); else M.vents.push(ed.sel = { x: p.x, y: p.y, r: 11 });
         syncSel(); draw();
       });
-      cv.addEventListener('pointermove', e => { if (!drag) return; const p = pos(e); drag.x = clamp(p.x, -M.R + 6, M.R - 6); drag.y = clamp(p.y, -M.R + 6, M.R - 6); draw(); });
+      cv.addEventListener('pointermove', e => { if (!drag) return; const p = pos(e), lim = M.R - 8, m = Math.hypot(p.x, p.y), f = m > lim ? lim / m : 1; drag.x = p.x * f; drag.y = p.y * f; draw(); });
       cv.addEventListener('pointerup', () => drag = null);
       const sizeBox = h('div', null);
       function syncSel() {
@@ -176,7 +176,7 @@
       const saved = h('div', null), msg = h('div', { style: 'color:var(--muted);min-height:18px' }, '');
       function renderSaved() {
         saved.innerHTML = ''; const l = SumoMaps.list(); if (!l.length) { saved.append(h('p', { style: 'color:var(--muted)' }, 'Сохранённых карт пока нет.')); return; }
-        l.forEach(m => saved.append(h('div', { style: 'display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap' }, h('b', { style: 'flex:1;min-width:110px' }, m.name + ' · R ' + m.R), btn('Открыть', () => { Object.assign(M, JSON.parse(JSON.stringify(m))); nameIn.value = M.name; rS.value = M.R; ed.sel = null; syncSel(); draw(); }), btn('Играть', () => play(m.id)), btn('Удалить', () => { SumoMaps.remove(m.id); renderSaved(); }))));
+        l.forEach(m => saved.append(h('div', { style: 'display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap' }, h('b', { style: 'flex:1;min-width:110px' }, m.name + ' · R ' + m.R), btn('Открыть', () => { Object.assign(M, JSON.parse(JSON.stringify(m))); nameIn.value = M.name; rS.set(M.R); ed.sel = null; syncSel(); draw(); }), btn('Играть', () => play(m.id)), btn('Удалить', () => { SumoMaps.remove(m.id); renderSaved(); }))));
       }
       function save() { const copy = JSON.parse(JSON.stringify(M)); if (!copy.obst.length && !copy.ramps.length && !copy.vents.length) { msg.textContent = 'Добавьте хотя бы один объект.'; return null; } SumoMaps.save(copy); msg.textContent = 'Карта сохранена: «' + copy.name + '».'; renderSaved(); return copy; }
       function play(id) { try { localStorage.setItem('sumolab.pickMap', id); } catch (e) { } SumoNav.go('/build/arena'); }
@@ -273,12 +273,13 @@
       }
       function refresh() {
         list = lsGet('sumolab.replays', []); sel.innerHTML = ''; list.forEach((r, i) => sel.append(h('option', { value: String(i) }, new Date(r.date).toLocaleString({ uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' }[(window.SumoI18n && SumoI18n.lang) || 'uz'], { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.robots.map(x => x.name).join(' vs ').slice(0, 40))));
-        if (list.length) { load(0); camBox(); v.focus([0, 0, 0], camR(), 0.9, 0.95); } else { rp = null; infoEl.textContent = 'Записей пока нет: проведите бой в 3D-арене, и он появится здесь.'; }
+        if (list.length) { load(0); camBox(); v.focus([0, 0, 0], camR(), 0.9, 0.95); } else { load(-1); rp = null; camBox(); scrub.value = 0; timeTxt.textContent = '0.0 / 0.0 с'; sel.append(h('option', { value: '-1' }, '—')); infoEl.textContent = 'Записей пока нет: проведите бой в 3D-арене, и он появится здесь.'; }
+        sel.disabled = playBtn.disabled = photo.disabled = del.disabled = !list.length;
       }
       const speeds = seg({ options: [['0.25', '0,25×'], ['0.5', '0,5×'], ['1', '1×'], ['2', '2×'], ['4', '4×']], value: '1', onChange: s => { P.speed = +s; } }).el;
       const photo = btn('📷 Фото кадра', () => { const a = document.createElement('a'); a.href = v.snapshot(); a.download = 'sumolab-replay.png'; a.click(); }, 'sm');
       const del = btn('Удалить запись', () => { if (!list.length) return; list.splice(+sel.value, 1); try { localStorage.setItem('sumolab.replays', JSON.stringify(list)); } catch (e) { } refresh(); }, 'sm');
-      side.append(card('Запись', sel, infoEl, h('div', { style: 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' }, playBtn, photo, del)), card('Камера', camHost), card('Скорость', speeds));
+      side.append(card('Запись', sel, infoEl, h('a', { class: 'btn sm primary', href: '/build/arena', style: 'margin-top:4px' }, 'На арену'), h('div', { style: 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' }, playBtn, photo, del)), card('Камера', camHost), card('Скорость', speeds));
       below.append(card('Время', scrub, timeTxt), card('Как пользоваться', h('ul', null, h('li', null, 'Потяните ползунок, чтобы перемотать бой.'), h('li', null, 'Камера «Кино» облетает арену, а «→ имя робота» следует за ним.'), h('li', null, 'В свободной камере вращайте мышью и масштабируйте колесом.'), h('li', null, 'Хранятся последние 4 боя. Записываются бои из 3D-арены (сумо и бой роботов).'))));
       refresh();
       return () => v.dispose();

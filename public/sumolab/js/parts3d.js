@@ -642,11 +642,7 @@ window.Parts3D = (function () {
     why: "На эту поверхность можно наклеивать декоративные элементы. Материал лёгкий и позволяет создавать детали разной формы.",
     pins: ['Крепится к шасси четырьмя винтами'],
     build() {
-      const c = canvas(512, 512), x = c.getContext('2d');
-      x.fillStyle = '#f97316'; x.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 512; i += 4) { x.fillStyle = 'rgba(0,0,0,0.06)'; x.fillRect(0, i, 512, 1.5); }
-      const t = tex(c), m = new T.MeshStandardMaterial({ map: t, roughness: 0.6 });
-      const sh = rbox(9.8, 3.0, 9.8, 0.8, m); return new T.Group().add(sh);
+      return new T.Group().add(shellBody('shell', 0xFF6A3D));
     } });
 
   add({ id: 'wedge', name: "Стальной клин", cat: 'asos', tag: 'требуетсяli', mass: 45, size: '10 × 2,6 × 2 см', price: '≈ 4 $', volt: '—',
@@ -808,7 +804,7 @@ window.Parts3D = (function () {
       build() { const c = canvas(512, 512), x = c.getContext('2d'); for (let i = 0; i < 32; i++) for (let j = 0; j < 32; j++) { x.fillStyle = (i + j) % 2 ? '#1b1d21' : '#2a2d33'; x.fillRect(i * 16, j * 16, 16, 16); } return new T.Group().add(mk(new T.BoxGeometry(9.6, 0.25, 9.6), [M.black, M.black, new T.MeshStandardMaterial({ map: tex(c), roughness: 0.35, metalness: 0.2 }), M.black, M.black, M.black]).translateY(0.125)); } },
     { id: 'shellStealth', name: 'Наклонный корпус (стелс)', cat: 'asos', tag: 'foydali', mass: 45, size: '9,8 × 3,2 × 9,8 см', price: '≈ 3 $', volt: '—',
       desc: "Корпус со скошенными гранями отражает ультразвуковые волны в стороны.", why: "Наклонные поверхности могут отражать ультразвук в сторону, поэтому соперник иногда обнаруживает такой корпус только с близкого расстояния. На корпус можно наклеить стикер.", pins: ['Крепится к шасси четырьмя винтами'],
-      build() { const g = new T.Group(); const sh = new T.Shape(); sh.moveTo(-4.9, 0); sh.lineTo(4.9, 0); sh.lineTo(3.4, 3.0); sh.lineTo(-3.4, 3.0); sh.closePath(); const geo = new T.ExtrudeGeometry(sh, { depth: 9.8, bevelEnabled: false }); geo.translate(0, 0, -4.9); const m = mk(geo, new T.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.55 })); g.add(m); return g; } },
+      build: () => new T.Group().add(shellBody('shellStealth', 0xB8C4D6)) },
     { id: 'wedge2', name: 'Двухслойный клин', cat: 'asos', tag: 'требуетсяli', mass: 60, size: '10 × 2,4 × 2,6 см', price: '≈ 6 $', volt: '—',
       desc: "Две стальные пластины одна над другой: нижняя тонкая и острая, верхняя — более толстая.", why: "Нижняя кромка легче заходит под соперника. Такая конструкция тяжелее обычного клина, но эффективнее приподнимает противника.", pins: ['К передней части шасси'],
       build() { const g = new T.Group(); const len = Math.hypot(2.2, 2.6), ang = Math.atan2(2.6, 2.2); for (const [t, dy] of [[0.12, 0], [0.2, 0.35]]) { const s = mk(new T.BoxGeometry(len, t, 10), M.steel); s.position.set(0, 1.3 + dy, 0); s.rotation.z = -ang; g.add(s); } g.add(B(0.15, 2.9, 10, M.dark, -1.1, 1.45, 0)); return g; } },
@@ -950,7 +946,62 @@ window.Parts3D = (function () {
   extra6.forEach(add);
 
   /* ---------- Ещё детали: передние модули, корпуса, батареи, колёса, моторы ---------- */
-  const shellBox = (w, h, d, rad, col, met, op) => rbox(w, h, d, rad, new T.MeshStandardMaterial({ color: col, roughness: 0.4, metalness: met || 0, transparent: !!op, opacity: op || 1 }));
+  /* ---------- Korpuslar: qora karbon gavda; robot rangi faqat chiziq va belgilarda ----------
+     Bitta tekstura-atlas: yuqori 512 qator — korpus tomi (old tomon o'ngda), pastki 256 qator — yon devor tasmasi.
+     sx, sy — korpus robotga qo'yilganda cho'ziladigan masshtab: naqsh shu nisbatda buzilmasdan chiziladi.
+     Tashqi o'lchamlar o'zgarmagan — saqlangan robotlardagi stikerlar o'z joyida qoladi.
+     [balandlik, burchak radiusi, metallik, shaffoflik, naqsh] */
+  const SHELLS = { shell: [3.0, 0.8, 0.15, 1, 'bar'], shellRound: [3.0, 2.2, 0.15, 1, 'ring'], shellArmor: [3.0, 0.3, 0.3, 1, 'chev'], shellLite: [2.2, 0.8, 0.1, 0.5, 'bar'], shellRam: [3.4, 0.5, 0.32, 1, 'chev'],
+    shellSpike: [3.0, 0.4, 0.3, 1, 'chev'], shellDome: [3.6, 3.2, 0.25, 1, 'ring'], shellCage: [3.0, 0.5, 0.25, 0.45, 'bar'], shellStealth: [3.0, 0, 0.2, 1, 'bar'] };
+  function shellBody(kind, color, sx = 1, sy = 1) {
+    if (!SHELLS[kind]) kind = 'shell';
+    const [h, rad, met, op, style] = SHELLS[kind], W = 9.8, ICE = '#F2F4F8';
+    const css = typeof color === 'number' ? '#' + color.toString(16).padStart(6, '0') : (color || '#FF6A3D');
+    const stealth = kind === 'shellStealth', tx0 = stealth ? -3.6 : -W / 2, tx1 = stealth ? 3.2 : W / 2;
+    const c = canvas(512, 768), x = c.getContext('2d'), L = (tx1 - tx0) * sx, D = W, H = h * sy;
+    x.fillStyle = '#14161b'; x.fillRect(0, 0, 512, 768);
+    x.strokeStyle = 'rgba(255,255,255,0.03)'; x.lineWidth = 1; x.beginPath(); for (let i = -768; i < 512; i += 7) { x.moveTo(i, 0); x.lineTo(i + 768, 768); } x.stroke();
+    /* tom: o'lchov birligi — santimetr */
+    x.save(); x.beginPath(); x.rect(0, 0, 512, 512); x.clip(); x.scale(512 / L, 512 / D);
+    if (style === 'ring') {
+      const R = Math.min(L, D) / 2 - 0.9;
+      x.strokeStyle = css; x.lineWidth = 0.3; x.beginPath(); x.arc(L / 2, D / 2, R, 0, 7); x.stroke();
+      x.strokeStyle = 'rgba(242,244,248,0.55)'; x.lineWidth = 0.05; x.beginPath(); x.arc(L / 2, D / 2, R - 0.42, 0, 7); x.stroke();
+      x.fillStyle = css; x.fillRect(L / 2 + R + 0.1, D / 2 - 0.4, 0.5, 0.8);
+      x.fillStyle = '#14161b'; x.fillRect(L / 2 - R - 0.2, D / 2 - 0.22, 0.4, 0.44);
+    } else {
+      x.strokeStyle = 'rgba(255,255,255,0.1)'; x.lineWidth = 0.05; x.strokeRect(0.4, 0.4, L - 0.8, D - 0.8);
+      if (style === 'chev') {
+        x.save(); x.beginPath(); x.rect(L - 1.7, 0.4, 1.3, D - 0.8); x.clip(); x.fillStyle = '#0c0e12'; x.fillRect(L - 1.7, 0, 1.3, D); x.fillStyle = css;
+        for (let k = -2; k < D + 2; k += 1.0) { x.beginPath(); x.moveTo(L - 1.7, k); x.lineTo(L - 0.4, k + 1.3); x.lineTo(L - 0.4, k + 1.8); x.lineTo(L - 1.7, k + 0.5); x.closePath(); x.fill(); }
+        x.restore(); x.fillStyle = ICE; x.fillRect(L - 2.0, 0.4, 0.1, D - 0.8);
+      } else {
+        x.fillStyle = css; x.fillRect(L - 1.2, 0.4, 0.8, D - 0.8);
+        x.fillStyle = ICE; x.fillRect(L - 1.52, 0.4, 0.1, D - 0.8);
+      }
+      x.fillStyle = css; for (let i = 0; i < 3; i++) x.fillRect(0.75 + i * 0.3, D - 2.4, 0.15, 1.6);
+      x.fillStyle = 'rgba(255,255,255,0.32)'; for (const [px, pz] of [[0.75, 0.75], [L - 1.95 - (style === 'chev' ? 0.45 : 0), 0.75], [0.75, D - 0.75 + 0.0], [L - 1.95 - (style === 'chev' ? 0.45 : 0), D - 0.75]]) { if (pz > D - 1 && px < 2) continue; x.beginPath(); x.arc(px, pz, 0.11, 0, 7); x.fill(); }
+    }
+    x.restore();
+    /* yon devor: pastdan yuqoriga — karbon, rangli tasma, ingichka oq chiziq */
+    const k = 256 / H; x.fillStyle = css; x.fillRect(0, 768 - 1.3 * k, 512, 0.42 * k); x.fillStyle = 'rgba(242,244,248,0.7)'; x.fillRect(0, 768 - 1.52 * k, 512, 0.07 * k);
+    const m = new T.MeshStandardMaterial({ map: tex(c), roughness: 0.6, metalness: met, envMapIntensity: 0.5, transparent: op < 1, opacity: op });
+    let mesh;
+    if (stealth) {
+      const sh = new T.Shape(); sh.moveTo(-4.9, 0); sh.lineTo(4.9, 0); sh.lineTo(3.2, 3.0); sh.lineTo(-3.6, 3.0); sh.closePath();
+      const geo = new T.ExtrudeGeometry(sh, { depth: 9.8, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 }); geo.translate(0, 0, -4.9); mesh = mk(geo, m);
+    } else mesh = rbox(W, h, W, rad, m);
+    const geo = mesh.geometry, P = geo.attributes.position, N = geo.attributes.normal, uv = new Float32Array(P.count * 2), cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    for (let i = 0; i < P.count; i++) {
+      const ny = N.getY(i); let cu, cv;
+      if (ny > 0.7) { cu = (P.getX(i) - tx0) / (tx1 - tx0); cv = cl(P.getZ(i) / W + 0.5, 0.006, 0.994) * 512 / 768; }
+      else if (ny < -0.7) { cu = 0.5; cv = 764 / 768; }
+      else { cu = (Math.abs(N.getX(i)) > Math.abs(N.getZ(i)) ? P.getZ(i) : P.getX(i)) / W + 0.5; cv = (512 + cl(1 - P.getY(i) / h, 0.012, 0.988) * 256) / 768; }
+      uv[i * 2] = cl(cu, 0.006, 0.994); uv[i * 2 + 1] = 1 - cv;
+    }
+    geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    return decorShell(kind, mesh, h);
+  }
   const batt = (w, h, d, col, label) => { const g = new T.Group(); g.add(rbox(w, h, d, 0.25, new T.MeshStandardMaterial({ color: col, roughness: 0.45 }))); g.add(B(0.9, 0.12, 0.5, M.black, w / 2 + 0.2, h * 0.6, 0)); g.add(B(0.35, 0.1, 0.9, 0xdc2626 ? new T.MeshStandardMaterial({ color: 0xdc2626 }) : M.dark, 0, h / 2 + 0.05, 0)); return g; };
   const wheelBuild = (r0, wd, tire, rim) => () => { const g = new T.Group(); g.add(C(r0, wd, new T.MeshStandardMaterial({ color: tire, roughness: 0.9 }), 0, r0, 0, 'z', 36)); g.add(C(r0 * 0.55, wd * 1.04, M[rim], 0, r0, 0, 'z', 20)); g.add(C(r0 * 0.15, wd * 1.1, M.steel, 0, r0, 0, 'z', 12)); return g; };
   const motorLike = (sc, col) => () => { const g = byId('n20').build(); g.scale.set(sc, sc, sc); if (col) g.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.metalness > 0.5) { m.material = m.material.clone(); m.material.color.setHex(col); } }); return g; };
@@ -963,13 +1014,13 @@ window.Parts3D = (function () {
       build() { const g = new T.Group(), roll = new T.Group(); const dm = C(0.92, 7.4, M.dark, 0, 1.12, 0, 'z', 40); roll.add(dm); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, f = B(0.3, 0.7, 7.4, M.black, Math.cos(a) * 1.0, 1.12 + Math.sin(a) * 1.0, 0); f.rotation.z = a; roll.add(f); } dm.onBeforeRender = () => { roll.rotation.z += 0.02; }; g.add(roll); g.add(C(0.2, 8.4, M.steel, 0, 1.12, 0, 'z', 16)); g.add(B(1.0, 1.6, 0.3, M.steel, 0, 1.0, 3.9)); g.add(B(1.0, 1.6, 0.3, M.steel, 0, 1.0, -3.9)); return g; } },
     { id: 'shellRound', name: 'Круглый корпус', cat: 'asos', tag: 'foydali', mass: 38, size: '9,8 × 2,8 × 9,8 см', price: '≈ 3 $', volt: '—',
       desc: "Корпус со сглаженными углами, напечатанный на 3D-принтере.", why: "Скруглённые бока скользят по клину соперника и труднее цепляются. Лёгкий, но менее прочный, чем металлический.", pins: ['Крепится к шасси четырьмя винтами'],
-      build: () => shellBox(9.8, 2.8, 9.8, 2.2, 0xf97316) },
+      build: () => shellBody('shellRound', 0xFF6A3D) },
     { id: 'shellArmor', name: 'Бронированный корпус', cat: 'asos', tag: 'foydali', mass: 85, size: '9,8 × 3,2 × 9,8 см', price: '≈ 9 $', volt: '—',
       desc: "Стальной корпус с толстыми стенками и острыми гранями.", why: "Хорошо защищает электронику и добавляет массу для сцепления, но съедает бюджет массы и не оставляет запаса на батарею.", pins: ['Крепится к шасси шестью винтами M3'],
-      build: () => shellBox(9.8, 3.2, 9.8, 0.3, 0x64748b, 0.7) },
+      build: () => shellBody('shellArmor', 0xE8EEF7) },
     { id: 'shellLite', name: 'Лёгкий прозрачный корпус', cat: 'asos', tag: 'foydali', mass: 20, size: '9,8 × 2,6 × 9,8 см', price: '≈ 2 $', volt: '—',
       desc: "Тонкий корпус из прозрачного пластика PETG.", why: "Почти не прибавляет массу и позволяет видеть начинку, но слабо защищает от ударов. Подходит для лёгких быстрых роботов.", pins: ['Крепится к шасси четырьмя винтами'],
-      build: () => shellBox(9.8, 2.6, 9.8, 0.8, 0x93c5fd, 0, 0.45) },
+      build: () => shellBody('shellLite', 0xE8EEF7) },
     { id: 'lipo2s1000', name: 'LiPo 2S 1000 мА·ч', cat: 'quvvat', tag: 'foydali', mass: 62, size: '6,5 × 2,2 × 1,8 см', price: '≈ 9 $', volt: '7,4 V',
       desc: "Ёмкий литий-полимерный аккумулятор из двух ячеек.", why: "Держит напряжение под нагрузкой и даёт запас по времени работы, но тяжелее маленьких LiPo. Заряжайте только балансным зарядным.", pins: ['(+), (−)', 'Балансировочный разъём'],
       build: () => batt(6.5, 1.8, 2.2, 0x2563eb) },
@@ -1047,13 +1098,13 @@ window.Parts3D = (function () {
       desc: "Широкие гусеницы со стальными траками.", why: "Самое сильное сцепление и высокая прочность, но тяжёлые и медленные при повороте.", pins: ['Надеваются на ведущие звёздочки'],
       build() { const g = byId('track').build(); g.scale.set(1.15, 1.3, 1.25); return g; } },
     { id: 'shellRam', name: 'Таранный бронекорпус', cat: 'asos', tag: 'foydali', mass: 70, size: '9,8 × 3,4 × 9,8 см', price: '≈ 10 $', volt: '—', hp: 120,
-      desc: "Угловатый корпус из закалённой стали с наклонными гранями.", why: "Отлично держит удары и отводит их по скосам, но тяжёлый.", pins: ['Крепится к шасси шестью винтами'], build: () => shellBox(9.8, 3.4, 9.8, 0.5, 0x475569, 0.8) },
+      desc: "Угловатый корпус из закалённой стали с наклонными гранями.", why: "Отлично держит удары и отводит их по скосам, но тяжёлый.", pins: ['Крепится к шасси шестью винтами'], build: () => shellBody('shellRam', 0xFF6A3D) },
     { id: 'shellSpike', name: 'Шипастый корпус', cat: 'asos', tag: 'foydali', mass: 75, size: '9,8 × 3,0 × 9,8 см', price: '≈ 11 $', volt: '—', hp: 110,
-      desc: "Бронекорпус с рядом шипов по бокам.", why: "Не даёт сопернику зайти сбоку, но не защищает от подкидывателей.", pins: ['Крепится к шасси шестью винтами'], build: () => shellBox(9.8, 3.0, 9.8, 0.4, 0x7f1d1d, 0.7) },
+      desc: "Бронекорпус с рядом шипов по бокам.", why: "Не даёт сопернику зайти сбоку, но не защищает от подкидывателей.", pins: ['Крепится к шасси шестью винтами'], build: () => shellBody('shellSpike', 0xD9482B) },
     { id: 'shellDome', name: 'Куполообразный корпус', cat: 'asos', tag: 'foydali', mass: 60, size: '9,8 × 3,6 × 9,8 см', price: '≈ 8 $', volt: '—', hp: 130,
-      desc: "Гладкий купол из толстого алюминия.", why: "Оружие соперника скользит по куполу и часто соскальзывает, но внутренний объём небольшой.", pins: ['Крепится к шасси четырьмя винтами'], build: () => shellBox(9.8, 3.6, 9.8, 3.2, 0x94a3b8, 0.6) },
+      desc: "Гладкий купол из толстого алюминия.", why: "Оружие соперника скользит по куполу и часто соскальзывает, но внутренний объём небольшой.", pins: ['Крепится к шасси четырьмя винтами'], build: () => shellBody('shellDome', 0xE8EEF7) },
     { id: 'shellCage', name: 'Каркасный корпус', cat: 'asos', tag: 'foydali', mass: 35, size: '9,8 × 3,0 × 9,8 см', price: '≈ 6 $', volt: '—', hp: 75,
-      desc: "Рама из стальных профилей с прозрачными вставками.", why: "Лёгкий, держит удары и не закрывает обзор датчикам, но уязвим к острым концам.", pins: ['Крепится к шасси четырьмя винтами'], build: () => shellBox(9.8, 3.0, 9.8, 0.5, 0x64748b, 0.6, 0.45) },
+      desc: "Рама из стальных профилей с прозрачными вставками.", why: "Лёгкий, держит удары и не закрывает обзор датчикам, но уязвим к острым концам.", pins: ['Крепится к шасси четырьмя винтами'], build: () => shellBody('shellCage', 0xFF6A3D) },
   ];
   extra9.forEach(add);
 
@@ -1081,20 +1132,14 @@ window.Parts3D = (function () {
     }
     return m;
   }
-  const dec = (kind, h, mesh) => decorShell(kind, mesh, h);
   const ovr = (id, o) => Object.assign(PARTS.find(p => p.id === id), o);
-  ovr('shellRam', { build: () => dec('shellRam', 3.4, shellBox(9.8, 3.4, 9.8, 0.5, 0x475569, 0.8)) });
-  ovr('shellSpike', { build: () => dec('shellSpike', 3.0, shellBox(9.8, 3.0, 9.8, 0.4, 0x7f1d1d, 0.7)) });
-  ovr('shellArmor', { build: () => dec('shellArmor', 3.2, shellBox(9.8, 3.2, 9.8, 0.3, 0x64748b, 0.7)) });
-  ovr('shellDome', { build: () => dec('shellDome', 3.6, shellBox(9.8, 3.6, 9.8, 3.2, 0x94a3b8, 0.6)) });
-  ovr('shellCage', { build: () => dec('shellCage', 3.0, shellBox(9.8, 3.0, 9.8, 0.5, 0x64748b, 0.6, 0.45)) });
   const sparksFor = (g, n, spot) => { const a = []; for (let i = 0; i < n; i++) { const s = mk(new T.BoxGeometry(0.22, 0.08, 0.08), glow(0xffb347)); s.visible = false; g.add(s); a.push(s); } return a; };
   const tickSparks = (a, spot, on) => { for (const s of a) { s.visible = on && Math.random() > 0.35; if (s.visible) { s.position.set(spot[0] + Math.random() * 1.2, spot[1] + (Math.random() - 0.5) * 1.4, spot[2] + (Math.random() - 0.5) * 2.6); s.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3); } } };
   ovr('flamethrower', { desc: "Два баллона с газом, коллектор, длинный ствол и форсунка с дежурным огоньком.", build() {
     const g = new T.Group(), red = new T.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.5 });
     for (const k of [-1, 1]) { g.add(C(0.75, 3.0, M.steel, -1.0, 1.0, k * 1.1, 'x', 20)); g.add(C(0.8, 0.35, red, -0.2, 1.0, k * 1.1, 'x', 20)); g.add(C(0.3, 0.45, M.brass || M.steel, 0.65, 1.0, k * 1.1, 'x', 10)); }
     g.add(B(1.2, 0.9, 2.8, M.dark, 1.0, 1.0, 0)); g.add(C(0.28, 3.2, M.dark, 3.0, 1.0, 0, 'x', 14)); g.add(C(0.5, 0.9, M.steel, 4.6, 1.0, 0, 'x', 14));
-    const fl = new T.Group(); fl.position.set(5.1, 1.0, 0);
+    const fl = new T.Group(); fl.position.set(5.1, 1.0, 0); fl.userData.fx = true; /* olov — effekt: robot o'lchamiga kirmaydi */
     [[0xf97316, 0.7, 1.0], [0xfacc15, 0.8, 0.7], [0xfff7ed, 0.9, 0.42]].forEach(([c, o, s]) => { const m = mk(new T.ConeGeometry(0.8 * s, 5.8 * s, 12), glow(c, o)); m.rotation.z = -Math.PI / 2; m.position.x = 2.9 * s; fl.add(m); }); g.add(fl);
     const pilot = mk(new T.SphereGeometry(0.17, 8, 6), glow(0x60a5fa)); pilot.position.set(5.0, 1.0, 0.55); g.add(pilot);
     pilot.onBeforeRender = () => { const on = isFiring(fl), tt = performance.now() * 0.02; fl.visible = on; if (on) fl.scale.set(1 + Math.sin(tt) * 0.12 + Math.random() * 0.12, 1 + Math.sin(tt * 1.7) * 0.18, 1 + Math.cos(tt * 1.3) * 0.18); pilot.scale.setScalar(0.8 + Math.random() * 0.5); };
@@ -1283,7 +1328,7 @@ window.Parts3D = (function () {
   const saveCustom = () => { try { localStorage.setItem(CKEY, JSON.stringify(Object.keys(CUSTOM).map(k => ({ id: k, name: CUSTOM[k].name, data: CUSTOM[k].data })))); } catch (e) { } };
   const regCustom = (id, name, data) => { const img = new Image(); img.src = data; CUSTOM[id] = { img, name, data }; if (!STICKERS.some(x => x.id === id)) STICKERS.push({ id, name, pack: 'custom' }); };
   try { (JSON.parse(localStorage.getItem(CKEY)) || []).slice(0, 12).forEach(c => c && c.id && /^data:image\//.test(c.data) && regCustom(c.id, c.name, c.data)); } catch (e) { }
-  function addCustomSticker(data, name) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => { const id = 'u-' + Date.now().toString(36); regCustom(id, String(name || 'Мой стикер').replace(/\.[a-z0-9]+$/i, '').slice(0, 24), data); saveCustom(); ok(id); }; im.onerror = () => no(new Error('Не удалось открыть изображение')); im.src = data; }); }
+  function addCustomSticker(data, name) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => { const id = 'u-' + Date.now().toString(36); regCustom(id, String(name || 'Мой стикер').replace(/\.[a-z0-9]+$/i, '').slice(0, 24), data); const ks = Object.keys(CUSTOM); while (ks.length > 12) { const old = ks.shift(); delete CUSTOM[old]; const si = STICKERS.findIndex(x => x.id === old); if (si >= 0) STICKERS.splice(si, 1); } saveCustom(); ok(id); }; im.onerror = () => no(new Error('Не удалось открыть изображение')); im.src = data; }); }
   function stickerCanvas(id, size = 256) {
     if (!CUSTOM[id]) return stickerCanvasBase(id, size);
     const c = canvas(size, size), x = c.getContext('2d'), s = size, m = s * 0.06, im = CUSTOM[id].img;
@@ -1334,6 +1379,8 @@ window.Parts3D = (function () {
   }
   function stickerMesh(id, w = 2.4) {
     const t = tex(stickerCanvas(id, 256));
+    /* o'z stikeri rasmi hali yuklanmagan bo'lsa (sahifa endi ochilgan), yuklangach qayta chiziladi — oq doira bo'lib qolmasin */
+    const ci = CUSTOM[id] && CUSTOM[id].img; if (ci && !(ci.complete && ci.naturalWidth)) ci.addEventListener('load', () => { t.image = stickerCanvas(id, 256); t.needsUpdate = true; }, { once: true });
     const m = new T.Mesh(new T.PlaneGeometry(w, w), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -4 }));
     return m;
   }
@@ -1408,18 +1455,21 @@ window.Parts3D = (function () {
     const api = {
       root, items, wireGroup,
       explode: 0,
-      setExplode(t) {
+      /* wires = false — animatsiya davomida simlar yashiriladi va faqat oxirida bir marta qayta quriladi (har kadrda 12 ta quvur yasash sahifani to'xtatardi) */
+      setExplode(t, wires = true) {
         this.explode = t;
         for (const k in items) { const h = items[k], u = h.userData; h.position.set(u.base[0] + u.ex[0] * t, u.base[1] + u.ex[1] * t, u.base[2] + u.ex[2] * t); }
-        this.rebuildWires();
+        if (wires) this.rebuildWires(); else wireGroup.visible = false;
       },
       setShell(mode) { // 'solid' | 'glass' | 'hidden'
         items.shell.visible = mode !== 'hidden';
-        shell.traverse(o => { if (o.isMesh) { o.material.opacity = mode === 'solid' ? 1 : 0.22; o.material.transparent = mode !== 'solid'; o.material.depthWrite = mode === 'solid'; } });
+        /* three.js da "transparent" o'zgarsa, material qayta tayyorlanishi kerak (needsUpdate) — aks holda korpus shaffof bo'lmay qoladi */
+        shell.traverse(o => { if (o.isMesh) { const tr = mode !== 'solid'; o.material.opacity = tr ? 0.22 : 1; if (o.material.transparent !== tr) { o.material.transparent = tr; o.material.needsUpdate = true; } o.material.depthWrite = !tr; } });
       },
       showWires: true,
       rebuildWires() {
-        while (wireGroup.children.length) { const w = wireGroup.children.pop(); w.geometry.dispose(); }
+        while (wireGroup.children.length) { const w = wireGroup.children.pop(); w.geometry.dispose(); if (w.material) w.material.dispose(); }
+        wireGroup.visible = true;
         if (!this.showWires) return;
         for (const wd of WIRES) {
           const fa = items[wd.from].userData, fb = items[wd.to].userData, t = this.explode;
@@ -1471,6 +1521,6 @@ window.Parts3D = (function () {
   const TAGS = { требуетсяli: 'Обязательная деталь', foydali: 'Полезная деталь', 'mos-emas': 'Не подходит', taqiqlangan: 'Запрещено правилами' };
 
   const util = { rbox: (...a) => rbox(...a), wire: (...a) => wire(...a), B: (...a) => B(...a), C: (...a) => C(...a), tex: (c) => tex(c), canvas, mats: () => M };
-  return { init, addCustomSticker, decorShell, PARTS, STICKERS, STICKER_PACKS, CATS, TAGS, ASSEMBLY, WIRES, byId, build, assemble, studio, stickerCanvas, stickerMesh, util };
+  return { init, addCustomSticker, decorShell, shellBody, PARTS, STICKERS, STICKER_PACKS, CATS, TAGS, ASSEMBLY, WIRES, byId, build, assemble, studio, stickerCanvas, stickerMesh, util };
 })();
 

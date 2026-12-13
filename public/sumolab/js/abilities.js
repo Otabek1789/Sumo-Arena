@@ -171,7 +171,8 @@ window.Abilities = (function () {
       if (!a.ok || a.uses <= 0 || a.cdT > 0 || !w.started || f.stun) continue;
       const d = Math.hypot(r.x, r.y);
       const t = a.trigger;
-      const go = t === 'start' ? w.t < 0.3 : t === 'see' ? s.seen && s.what === 'robot' : t === 'near' ? s.seen && s.dist < 15 : t === 'push' ? r.contactT > 0.4 : t === 'edge' ? (d > w.R - 6.5 || s.line1 || s.line2) : false;
+      /* "start" — jang boshida; ko'p martalik qobiliyat birinchi ishlatilgach, qolgan urinishlar tayyor bo'lishi bilan sarflanadi (aks holda ular raund oxirigacha ishlatilmay qolardi) */
+      const go = t === 'start' ? (w.t < 0.3 || a.uses < a.def.uses) : t === 'see' ? s.seen && s.what === 'robot' : t === 'near' ? s.seen && s.dist < 15 : t === 'push' ? r.contactT > 0.4 : t === 'edge' ? (d > w.R - 6.5 || s.line1 || s.line2) : false;
       if (!go) continue;
       a.uses--; a.cdT = a.def.dur + (a.def.cd != null ? a.def.cd : 0.5); a.active = a.def.dur; a.revealed = true; a.liftDone = false;
       const res = a.def.fire ? a.def.fire(r, w, opp) : true;

@@ -86,14 +86,14 @@ test('sinf turniri: kodlar orqali robot qo\'shiladi va chempion aniqlanadi', asy
   await open(page, 'uz');
   await page.evaluate(() => (window as any).SumoNav.go('/strategy/tournament'));
   await expect(page.locator('#lessonTitle')).toContainText('Sinf turniri');
-  // Shablonlardan 5 ta robot kodi: ikkitasiga ism qo'yilgan, bittasi buzilgan
+  // Qurolsiz shablonlardan 4 ta robot kodi: ikkitasiga ism qo'yilgan, yana bittasi buzilgan
   const codes = await page.evaluate<string[]>(
-    'Garage.TEMPLATES.filter((t) => t.key !== "empty").slice(0, 5).map((t) => Garage.exportCode(t.make()))',
+    'Garage.TEMPLATES.map((t) => t.make()).filter((s) => s.slots.chassis && !s.slots.weapon).slice(0, 4).map((s) => Garage.exportCode(s))',
   );
-  const text = [`Ali: ${codes[0]}`, `Vali — ${codes[1]}`, codes[2], codes[3], codes[4], 'Buzuq: SUMO1:abcdefg'].join('\n');
+  const text = [`Ali: ${codes[0]}`, `Vali — ${codes[1]}`, codes[2], codes[3], 'Buzuq: SUMO1:abcdefg'].join('\n');
   await page.locator('.side textarea').fill(text);
   await page.locator('.side .btn.primary').first().click();
-  await expect(page.locator('.side .plist .prow')).toHaveCount(5);
+  await expect(page.locator('.side .plist .prow')).toHaveCount(4);
   await expect(page.locator('.side .plist')).toContainText('Ali ·');
   await expect(page.locator('.side .card').first()).toContainText('kod buzilgan');
   await page.locator('button', { hasText: 'Turnirni boshlash' }).click();
@@ -169,18 +169,18 @@ test('til: qidiruv tanlangan tilda ishlaydi, saqlangan nom har tilda tarjima bo\
   await expect(page.locator('#lessonBody .side')).toContainText('Kondensator 470');
   // 2) Ustaxonada saqlanmagan o'zgarish til almashganda yo'qolmaydi
   await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
-  await page.locator('.gcards').last().locator('.gcard a.btn').nth(1).click();
-  await expect(page.locator('#rName')).toHaveValue('Burgut');
+  await page.locator('.gcards').last().locator('.gcard a.btn').first().click();
+  await expect(page.locator('#rName')).toHaveValue('Arvoh');
   await page.locator('.sw').nth(6).click();
   await setLang('ru');
-  await expect(page.locator('#rName')).toHaveValue('Орёл');
+  await expect(page.locator('#rName')).toHaveValue('Призрак');
   await expect(page.locator('.sw').nth(6)).toHaveClass(/on/);
   // 3) Saqlangan robot nomi har tilda o'z tilida ko'rinadi
   await page.locator('button', { hasText: 'Сохранить' }).first().click();
   await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
-  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Орёл');
+  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Призрак');
   await setLang('en');
-  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Eagle');
+  await expect(page.locator('.gcards').first().locator('.gcard .body').first()).toContainText('Ghost');
   expect(errors).toEqual([]);
 });
 
@@ -206,4 +206,58 @@ test('manzil # belgisiz: to\'g\'ridan-to\'g\'ri ochish, havola, orqaga tugmasi v
   await expect(page.locator('#lessonTitle')).toBeVisible();
   await expect.poll(() => new URL(page.url()).pathname).toBe('/strategy/tournament');
   expect(page.url()).not.toContain('#');
+});
+
+test('garaj: buzilgan kod va saqlangan ma\'lumot sahifani qulatmaydi; o\'lcham qoidasi garajda ham tekshiriladi', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await open(page, 'uz');
+  await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
+  await expect(page.locator('.gcards').last().locator('.gcard')).toHaveCount(8);
+  const res = await page.evaluate<Record<string, unknown>>(`(() => {
+    const enc = (o) => 'SUMO1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    const T = Garage.TEMPLATES.filter((t) => t.key !== 'empty');
+    const mk = (mod) => { const s = JSON.parse(JSON.stringify(T[0].make())); mod(s); return Garage.importCode(enc(s)); };
+    const out = {};
+    // meros kalitlar strategiya sifatida qabul qilinmaydi (aks holda turnir "brain is not a function" bilan to'xtab qolardi)
+    out.proto = mk((s) => { s.brain = { strategy: '__proto__' }; }).brain.strategy;
+    out.ctor = mk((s) => { s.brain = { strategy: 'constructor' }; }).brain.strategy;
+    // buzilgan stikerlar tashlab yuboriladi, burilish burchagi saqlanadi
+    const st = mk((s) => { s.stickers = [null, { id: 'flame', p: [], n: [] }, { id: 'flame', p: [1e9, 0, 0], n: [0, 1, 0], r: 1.2 }]; }).stickers;
+    out.stickers = st.length; out.stickerR = st[0] && st[0].r; out.stickerX = st[0] && st[0].p[0];
+    // hamma shablon qoidaga mos (o'lcham bilan birga) va stikerlari ro'yxatda bor
+    out.ready = T.every((t) => { const s = t.make(); return Garage.analyze(s, Garage.sizeOf(s)).ready; });
+    out.stickerIds = T.every((t) => t.make().stickers.every((x) => Parts3D.STICKERS.some((q) => q.id === x.id)));
+    // detal ringdan tashqariga surilgan robot garajda ham "qoidaga mos emas" bo'ladi
+    const big = T[1].make(); big.offsets = { front: [8, 0, 0, 0] };
+    out.bigLegal = Garage.analyze(big, Garage.sizeOf(big)).legal;
+    // buzilgan saqlangan ma'lumot: yaroqsiz yozuvlar tashlanadi, noma'lum detallar olib tashlanadi
+    localStorage.setItem('sumolab-garaj-v1', JSON.stringify({ v: 1, robots: [null, { id: 5 }, { id: 'x', slots: { chassis: 'nope', motors: 'n20' }, extras: ['zzz'], stickers: 'a' }] }));
+    const l = Garage.list(); out.list = l.length; out.slots = JSON.stringify(l[0].slots); out.extras = l[0].extras.length;
+    return out;
+  })()`);
+  expect(res).toMatchObject({ proto: 'charge', ctor: 'charge', stickers: 1, stickerR: 1.2, stickerX: 8, ready: true, stickerIds: true, bigLegal: false, list: 1, slots: '{"motors":"n20"}', extras: 0 });
+  // shu buzilgan ma'lumot bilan garaj sahifasi ochiladi
+  await page.evaluate(() => (window as any).SumoNav.go('/build/arena'));
+  await page.evaluate(() => (window as any).SumoNav.go('/build/garage'));
+  await expect(page.locator('.gcards').first().locator('.gcard')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('manzil to\'g\'rilanadi va sahna yon panel bilan birga yuradi', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 760 });
+  // "/robots" — bo'limning birinchi darsi; manzil to'liq ko'rinishga keltiriladi
+  await page.goto('/robots', { waitUntil: 'load' });
+  await expect(page).toHaveURL(/\/robots\/sizes$/);
+  await page.goto('/sonar/yoq-dars', { waitUntil: 'load' });
+  await expect(page).toHaveURL(/\/sonar\/radar$/);
+  // uzun yon panelli darsda pastga aylantirilganda sahna ekranda qoladi
+  await page.goto('/strategy/tactics', { waitUntil: 'load' });
+  await expect(page.locator('#lessonBody .viz')).toBeVisible();
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(500);
+  const top = await page.locator('#lessonBody .viz').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(top).toBeGreaterThanOrEqual(60);
+  expect(top).toBeLessThan(200);
 });

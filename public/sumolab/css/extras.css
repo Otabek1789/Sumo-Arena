@@ -182,3 +182,9 @@
 .h-tab{padding-inline:14px}
 .h-nums span{overflow-wrap:anywhere;hyphens:auto}
 .h-nums div{min-width:0}
+
+/* Yuguruvchi tasma faqat ekranda ko'ringanda harakatlanadi (js/home.js "run" sinfini qo'yadi) */
+.h-ticker .track{animation-play-state:paused}
+.h-ticker.run .track{animation-play-state:running}
+/* Telefonda bezak muhri "1 / 4" hisoblagichini to'sib qo'yardi */
+@media (max-width:900px){.h-badge{display:none}}

@@ -7,9 +7,9 @@
  },
  {
   "src": "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
-  "ru": "Доступны три стратегии: прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
-  "uz": "Uchta strategiya mavjud: to'g'ridan-to'g'ri hujum, aylanib o'tib yondan zarba berish, kutish va qarshi hujum. Oq va to'q sariq robotlar uchun strategiya tanlang, jangni boshlang, so'ng yuzlab jangdan iborat seriya o'tkazib, statistikani o'rganing.",
-  "en": "Three strategies are available: direct attack, flanking with a side hit, and waiting to counterattack. Choose a strategy for the white and orange robots, start the match, then run a series of hundreds of matches and study the statistics."
+  "ru": "Доступно несколько стратегий — например, прямая атака, обход с ударом сбоку, выжидание и контратака. Выберите стратегию для белого и оранжевого роботов, запустите поединок, а затем проведите серию из сотен боёв и изучите статистику.",
+  "uz": "Bir nechta strategiya mavjud — masalan, to'g'ridan-to'g'ri hujum, aylanib o'tib yondan zarba berish, kutish va qarshi hujum. Oq va to'q sariq robotlar uchun strategiya tanlang, jangni boshlang, so'ng yuzlab jangdan iborat seriya o'tkazib, statistikani o'rganing.",
+  "en": "Several strategies are available — for example direct attack, flanking with a side hit, and waiting to counterattack. Choose a strategy for the white and orange robots, start the match, then run a series of hundreds of matches and study the statistics."
  },
  {
   "src": "Сектор перед роботом показывает область обнаружения соперника",

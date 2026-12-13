@@ -28,6 +28,7 @@
     n3d: { uz: 'fizika va arena', ru: 'физика и арена', en: 'physics and arena' },
     stage: { uz: 'dohyo · 3D model', ru: 'дохё · 3D-модель', en: 'dohyo · 3D model' },
     drag: { uz: "Sichqoncha bilan aylantiring · g'ildirak bilan yaqinlashtiring", ru: 'Вращайте мышью · приближайте колесом', en: 'Drag to rotate · scroll to zoom' },
+    touch: { uz: "Barmoq bilan aylantiring", ru: 'Вращайте пальцем', en: 'Drag with a finger to rotate' },
     secKick: { uz: "Bo'limlar", ru: 'Разделы', en: 'Sections' },
     secH: { uz: "Nimani o'rganamiz?", ru: 'Что будем изучать?', en: 'What will you learn?' },
     secP: { uz: "Har bir bo'lim — alohida mavzu: istalganidan boshlash mumkin. Darslar ichida slayderlar, 3D sahnalar va mini-o'yinlar bor.",
@@ -186,7 +187,7 @@
           h('div', { class: 'h-stage-top', 'data-no-i18n': '' }, h('span', { class: 'dots' }, h('i'), h('i'), h('i')), h('b', null, tx(TXT.stage)), stepEl),
           h('div', { class: 'h-scene' }, canvas, hots, spec, infoBox),
           tabs,
-          h('div', { class: 'h-hint', 'data-no-i18n': '' }, tx(TXT.drag)))));
+          h('div', { class: 'h-hint', 'data-no-i18n': '' }, tx(window.matchMedia && matchMedia('(hover: none)').matches ? TXT.touch : TXT.drag)))));
 
       const bento = h('div', { class: 'h-bento', 'data-no-i18n': '' },
         ...SECS.map(([k, href, t, d]) => {
@@ -241,7 +242,10 @@
         if (a.part) {
           const p = Parts3D.byId(a.part);
           /* korpus bu yerda o'ziga xos — katalogdagi oddiy quti surati ko'rsatilmaydi */
-          infoBox.append(key === 'shell' ? h('div', { style: 'height:6px' }) : h('img', { src: Garage.partThumb(a.part), alt: p.name, style: 'width:100%;aspect-ratio:4/3;max-width:100%;object-fit:contain;border-radius:12px;background:var(--thumb);margin:8px 0' }),
+          /* detal surati panel ochilgandan keyin chiziladi: birinchi surat bir necha soniya oladi va bosish paytida sahifani qotirib qo'yardi */
+          const pic = key === 'shell' ? null : h('img', { alt: p.name, style: 'width:100%;aspect-ratio:4/3;max-width:100%;object-fit:contain;border-radius:12px;background:var(--thumb);margin:8px 0' });
+          if (pic) setTimeout(() => { if (selKey === key && pic.isConnected) pic.src = Garage.partThumb(a.part); }, 80);
+          infoBox.append(pic || h('div', { style: 'height:6px' }),
             h('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, h('b', { style: 'font-size:17px' }, nameOf(a)), h('span', { class: 'pill ' + ({ требуетсяli: 'ok', foydali: 'info', 'mos-emas': 'mid', taqiqlangan: 'no' }[p.tag]) }, Parts3D.TAGS[p.tag])),
             h('div', { class: 'mono', style: 'display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0;font-size:12.5px' }, [['Масса', p.mass + ' г'], ['Прочность', (p.hp || '—') + ' ед.'], ["Размер", p.size], ...(p.dmgTxt ? [['Оружие', p.dmgTxt]] : []), ['Напряжение', p.volt], ['Цена', p.price]].map(([k, val]) => [h('span', { style: 'color:var(--dim)' }, k), h('span', null, val)])),
             h('p', { style: 'margin:0 0 6px;color:var(--muted);font-size:14px' }, p.desc), h('p', { style: 'margin:0;font-size:14px' }, h('b', null, 'Для сумо: '), p.why));
@@ -261,7 +265,7 @@
           const p = v.project(tmpV); el.style.transform = `translate(${p.x - 12}px, ${p.y - 12}px)`; el.style.opacity = p.z < 1 ? 1 : 0; el.style.pointerEvents = 'auto';
         }
         if (selHelper && selKey && exT !== exGoal) { selHelper.box.setFromObject(asm.items[selKey]).expandByScalar(0.15); }
-        if (Math.abs(exGoal - exT) > 0.001) { exT += (exGoal - exT) * (1 - Math.exp(-dt * 3.5)); if (Math.abs(exGoal - exT) < 0.002) exT = exGoal; asm.setExplode(exT); }
+        if (Math.abs(exGoal - exT) > 0.001) { exT += (exGoal - exT) * (1 - Math.exp(-dt * 3.5)); if (Math.abs(exGoal - exT) < 0.002) exT = exGoal; asm.setExplode(exT, exT === exGoal); }
         const target = BEATS[bi].cone ? 0.62 + Math.sin(performance.now() / 300) * 0.12 : 0; coneMat.opacity += (target - coneMat.opacity) * Math.min(1, dt * 4);
       };
       function go(i) {
@@ -289,7 +293,9 @@
         io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
         rv.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
       } else rv.forEach(el => el.classList.add('in'));
-      return () => { if (io) io.disconnect(); v.dispose(); };
+      /* tasma ekrandan chiqqanda animatsiya to'xtaydi */
+      const tio = new IntersectionObserver(es => ticker.classList.toggle('run', es[es.length - 1].isIntersecting)); tio.observe(ticker);
+      return () => { if (io) io.disconnect(); tio.disconnect(); v.dispose(); };
     },
   });
 })();

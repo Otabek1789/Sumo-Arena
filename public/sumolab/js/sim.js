@@ -305,7 +305,8 @@ const Sim = (() => {
       const s = sense(r, w); r.sensors = s;
       if (w.arcade && window.Abilities) window.Abilities.tick(w, r, s, dt);
       const fx = r.fx || NOFX;
-      const brain = r.brain || BRAINS[r.strategy] || BRAINS.idle;
+      /* faqat o'z kaliti: kodda kelgan "constructor" kabi nomlar miya funksiyasi deb olinmasin */
+      const brain = r.brain || (Object.prototype.hasOwnProperty.call(BRAINS, r.strategy) ? BRAINS[r.strategy] : BRAINS.idle);
       let cmd = w.started ? brain(r, s, dt, w) : { f: 0, t: 0 };
       if (w.battle && w.started && !(r.fly > 0)) {
         if (!s.seen && w.obst && ['charge', 'dodge', 'counter', 'hunter', 'rush', 'flipper', 'zigzag', 'spin'].includes(r.strategy)) { const o2 = foe(w, r), ob2 = o2 && !o2.out && blockedLOS(w, r, o2); if (ob2) cmd = seekAround(w, r, o2, ob2); }
@@ -364,7 +365,7 @@ const Sim = (() => {
       w.over = true;
       const alive = fighters.filter(r => !r.out);
       w.winner = alive.length === 1 ? alive[0] : null;
-      w.reason = alive.length === 1 ? `${outs[0].name} ${outs[0].ko ? 'выведен из строя' : 'вылетел с ринга'}` : 'Оба вылетели';
+      w.reason = alive.length === 1 ? `${outs[0].name} ${outs[0].ko ? 'выведен из строя' : 'вылетел с ринга'}` : (outs.every(r => r.ko) ? 'Оба выведены из строя' : 'Оба вылетели');
     } else if (w.t >= w.limit) {
       w.over = true; w.winner = null; w.reason = 'Время вышло — ничья';
       if (w.battle && fighters.length === 2) { const [p, q] = fighters, fp = p.hp / p.maxHp, fq = q.hp / q.maxHp; if (Math.abs(fp - fq) > 0.02) { w.winner = fp > fq ? p : q; w.reason = 'Решение судей: у победителя больше прочности'; } }
@@ -466,6 +467,8 @@ const Sim = (() => {
         acc += dt * state.speed;
         while (acc >= DT && !w.over) { step(w); acc -= DT; }
       }
+      /* raund tugagach step() ishlamaydi — ringdan chiqqan robotning sirpanib, kichrayib so'nishi shu yerda davom etadi */
+      if (!state.paused && w.over) for (const r of w.robots) if (r.out && r.fall < 1) { r.vx *= 0.92; r.vy *= 0.92; r.x += r.vx * dt; r.y += r.vy * dt; r.fall = Math.min(1, r.fall + dt * 2.5); }
       age += dt; fxWatch(w, fx);
       const { ctx } = cv, V = UI.viz; ctx.clearRect(0, 0, cv.w, cv.h);
       const v = view(cv, w), k = V.ease(age / 0.45);

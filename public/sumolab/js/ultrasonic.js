@@ -49,7 +49,7 @@
         for (const o of objs) {
           const d = Math.hypot(o.x, o.y); const oa = Math.atan2(o.y, o.x);
           const angR = Math.asin(Math.min(1, o.r / d));
-          if (Math.abs(oa - a) <= half + angR) { const dd = d - o.r; if (dd <= p.range && (!best || dd < best)) best = dd; }
+          if (Math.abs(oa - a) <= half + angR) { const dd = Math.max(0, d - o.r); if (dd <= p.range && (!best || dd < best)) best = dd; }
         }
         return best;
       }
@@ -101,7 +101,8 @@
         ctx.strokeStyle = P.line2; ctx.lineWidth = 1; ctx.beginPath(); if (B.x > 0) { ctx.moveTo(B.x + 0.5, B.y); ctx.lineTo(B.x + 0.5, B.y + B.h); } else { ctx.moveTo(B.x, B.y + 0.5); ctx.lineTo(B.x + B.w, B.y + 0.5); } ctx.stroke();
         const RB = p.range * scB, step = p.range > 100 ? 40 : 20;
         ctx.font = VZ.mono(10, 500); ctx.textAlign = 'center';
-        for (let r = step; r <= p.range; r += step) { ctx.strokeStyle = r + step > p.range ? P.line2 : P.line; ctx.beginPath(); ctx.arc(oB.x, oB.y, r * scB, Math.PI, 0); ctx.stroke(); ctx.fillStyle = P.dim; ctx.fillText(r + ' см', oB.x + r * scB - 16, oB.y + 14); }
+        let lastLx = -1e9; /* tor ekranda masofa yozuvlari bir-biriga yopishmasin: joy yetmaganlari tashlab ketiladi */
+        for (let r = step; r <= p.range; r += step) { ctx.strokeStyle = r + step > p.range ? P.line2 : P.line; ctx.beginPath(); ctx.arc(oB.x, oB.y, r * scB, Math.PI, 0); ctx.stroke(); const lx = oB.x + r * scB - 16; if (lx - lastLx >= 42) { ctx.fillStyle = P.dim; ctx.fillText(r + ' см', lx, oB.y + 14); lastLx = lx; } }
         ctx.strokeStyle = P.line; ctx.setLineDash([2, 4]);
         for (let d = 0; d <= 180; d += 30) {
           const x = Math.cos(d * DEG), y = Math.sin(d * DEG);
@@ -138,10 +139,10 @@
       side.append(
         card('Настройки',
           slider({ label: 'Скорость сервопривода', min: 20, max: 400, step: 10, value: p.speed, unit: '°/s', onInput: x => p.speed = x }).el,
-          slider({ label: 'Максимальная дальность', min: 40, max: 200, step: 10, value: p.range, unit: 'sm', onInput: x => { p.range = x; layoutGeo(); } }).el,
+          slider({ label: 'Максимальная дальность', min: 40, max: 200, step: 10, value: p.range, unit: 'sm', onInput: x => { p.range = x; /* obyektlar yangi masofa ichida qoladi — aks holda ekrandan chiqib, ushlab bo'lmay qolardi */ objs.forEach(o => { o.x = clamp(o.x, -x, x); o.y = clamp(o.y, 2, x); }); layoutGeo(); } }).el,
           slider({ label: 'Ширина луча', min: 5, max: 40, step: 1, value: p.beam, unit: '°', onInput: x => p.beam = x }).el,
           h('div', { class: 'btns' },
-            UI.btn('+ Добавить объект', () => { if (objs.length < 4) objs.push({ x: -40 + Math.random() * 80, y: 30 + Math.random() * 60, r: 3 + Math.random() * 5, name: 'Объект ' + objs.length }); }),
+            UI.btn('+ Добавить объект', () => { if (objs.length < 4) objs.push({ x: (-0.4 + Math.random() * 0.8) * p.range, y: (0.3 + Math.random() * 0.6) * p.range, r: 3 + Math.random() * 5, name: 'Объект ' + objs.length }); }),
             UI.btn('Очистить', () => { objs.splice(1); blips.length = 0; }))),
         card('Показания', h('div', { class: 'stats' }, sAng.el, sDist.el, sFound.el))
       );
@@ -179,9 +180,10 @@
       const stop = UI.loop(dt => {
         const { ctx, w, h: hh } = cv; ctx.clearRect(0, 0, w, hh);
         const r = compute();
-        const topH = hh * 0.47;
+        /* yuqori qism balandligi: past ekranda ham chizg'ich ostidagi yozuv grafikka chiqib ketmasin */
+        const topH = clamp(hh * 0.5, Math.min(214, hh - 166), 280), H = clamp((topH - 142) / 2, 30, 50);
         // yuqori: sensor, devor va santimetrli chizg'ich
-        const x0 = 72, maxD = 300, sc = (w - 132) / maxD, y0 = topH / 2 + 22;
+        const x0 = 72, maxD = 300, sc = (w - 132) / maxD, y0 = H + 74 + Math.max(0, topH - 142 - 2 * H) / 2;
         VZ.caption(ctx, `Havo: ${p.T} °C`, 14, 22, { color: P.muted });
         /* harorat shkalasi: sovuq — oq-ko'kimtir, issiq — to'q sariq */
         const thermo = clamp((p.T + 20) / 70, 0, 1), tx = 14, tw = 120, ty = 33;
@@ -189,7 +191,7 @@
         ctx.fillStyle = P.line2; ctx.fillRect(tx, ty, tw, 3); ctx.fillStyle = tg; ctx.fillRect(tx, ty, tw * thermo, 3);
         ctx.strokeStyle = P.line2; ctx.lineWidth = 1; ctx.beginPath(); for (let T = -20; T <= 50; T += 10) { const x = tx + (T + 20) / 70 * tw; ctx.moveTo(x + 0.5, ty + 5); ctx.lineTo(x + 0.5, ty + (T % 20 ? 8 : 11)); } ctx.stroke();
         ctx.fillStyle = P.text; ctx.beginPath(); ctx.arc(tx + tw * thermo, ty + 1.5, 4, 0, 7); ctx.fill(); ctx.strokeStyle = P.bg; ctx.lineWidth = 1.5; ctx.stroke();
-        const ry = y0 + 62;
+        const ry = y0 + H + 12;
         ctx.strokeStyle = P.line2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ry + 0.5); ctx.lineTo(x0 + maxD * sc, ry + 0.5);
         for (let d = 0; d <= maxD; d += 10) { const x = Math.round(x0 + d * sc) + 0.5; ctx.moveTo(x, ry); ctx.lineTo(x, ry + (d % 50 ? 4 : 8)); } ctx.stroke();
         ctx.font = VZ.mono(10, 500); ctx.fillStyle = P.dim; ctx.textAlign = 'center';
@@ -198,14 +200,14 @@
         ctx.strokeStyle = P.line; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(x0 + 12, y0); ctx.lineTo(wx, y0); ctx.stroke(); ctx.setLineDash([]);
         drawSensor(ctx, x0 - 2, y0, 0, 0.9);
         /* devor */
-        ctx.fillStyle = P.panel2; ctx.fillRect(wx, y0 - 50, 12, 100); VZ.hatch(ctx, wx, y0 - 50, 12, 100, VZ.rgba(P.steel, 0.5), 6);
-        ctx.strokeStyle = P.ice; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx, y0 - 50); ctx.lineTo(wx, y0 + 50); ctx.stroke();
+        ctx.fillStyle = P.panel2; ctx.fillRect(wx, y0 - H, 12, 2 * H); VZ.hatch(ctx, wx, y0 - H, 12, 2 * H, VZ.rgba(P.steel, 0.5), 6);
+        ctx.strokeStyle = P.ice; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx, y0 - H); ctx.lineTo(wx, y0 + H); ctx.stroke();
         /* xato oralig'i: haqiqiy masofa va sensor "o'ylagan" masofa orasi */
-        if (Math.abs(mx - wx) > 1.5) { const c = Math.abs(r.err / p.d) < 0.03 ? P.warn : P.bad; ctx.fillStyle = VZ.rgba(c, 0.16); ctx.fillRect(Math.min(mx, wx), y0 - 40, Math.abs(mx - wx), 80); }
-        ctx.setLineDash([5, 4]); ctx.strokeStyle = P.accent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx, y0 - 44); ctx.lineTo(mx, ry); ctx.stroke(); ctx.setLineDash([]);
+        if (Math.abs(mx - wx) > 1.5) { const c = Math.abs(r.err / p.d) < 0.03 ? P.warn : P.bad; ctx.fillStyle = VZ.rgba(c, 0.16); ctx.fillRect(Math.min(mx, wx), y0 - H + 10, Math.abs(mx - wx), 2 * H - 20); }
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = P.accent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx, y0 - H + 6); ctx.lineTo(mx, ry); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = P.accent; ctx.beginPath(); ctx.moveTo(mx, ry); ctx.lineTo(mx - 4, ry - 7); ctx.lineTo(mx + 4, ry - 7); ctx.closePath(); ctx.fill();
         const cl = (x, hw) => clamp(x, hw + 6, w - hw - 6);
-        VZ.chip(ctx, 'Haqiqiy: ' + p.d + ' см', cl(wx + 6, 70), y0 - 64, { marker: P.ice });
+        VZ.chip(ctx, 'Haqiqiy: ' + p.d + ' см', cl(wx + 6, 70), y0 - H - 14, { marker: P.ice });
         VZ.chip(ctx, "Sensor o'ylaydi: " + fmt(r.m, 1) + ' см', cl(mx, 90), ry + 38, { marker: P.accent, color: P.accent2, border: VZ.rgba(P.accent, 0.5) });
         // impuls: borayotgan (to'q sariq) va qaytayotgan (oq) to'lqin paketi
         const speedDisp = r.v * 0.6;
@@ -238,7 +240,7 @@
         const cx = gx + (p.T + 20) / 70 * gw, cy = zy - r.err / emax * gh / 2;
         ctx.strokeStyle = VZ.rgba(P.text, 0.35); ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(cx, gy); ctx.lineTo(cx, gy + gh); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = P.bg; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill(); ctx.strokeStyle = P.text; ctx.lineWidth = 2; ctx.stroke();
-        VZ.chip(ctx, (r.err >= 0 ? '+' : '') + fmt(r.err, 1) + ' см', clamp(cx, gx + 34, gx + gw - 34), cy + (cy < zy ? -18 : 18), { mono: true });
+        VZ.chip(ctx, (r.err >= 0 ? '+' : '') + fmt(r.err, 1) + ' см', clamp(cx, gx + 34, gx + gw - 34), cy + ((cy < zy ? cy - 28 > gy - 10 : cy + 28 > gy + gh + 8) ? -18 : 18), { mono: true }); /* tepada joy bo'lmasa — nuqta ostiga, sarlavhani to'smasin */
       });
       side.append(
         card('Sharoit',
@@ -475,8 +477,9 @@
         ctx.globalAlpha = p.bOn ? 1 : 0.4; VZ.bot(ctx, bx + 6, cy, Math.PI, 26, P.ice, { eyes: false }); ctx.globalAlpha = 1;
         drawSensor(ctx, ax + 26, cy, 0, 0.62); ctx.globalAlpha = p.bOn ? 1 : 0.4; drawSensor(ctx, bx - 26, cy, Math.PI, 0.62); ctx.globalAlpha = 1;
         VZ.chip(ctx, 'A', ax - 6, cy - 42, { marker: P.accent, mono: true, size: 12, weight: 600 });
-        VZ.chip(ctx, 'B', bx + 6, cy - 42, { marker: P.ice, mono: true, size: 12, weight: 600 });
-        if (!p.bOn) VZ.chip(ctx, 'B sensori o\'chirilgan', bx - 4, cy + 44, { color: P.dim, align: 'right' });
+        /* "o'chirilgan" yozuvi B belgisining o'rnida turadi: pastda u masofa o'lchami chizig'i ostida qolib ketardi */
+        if (p.bOn) VZ.chip(ctx, 'B', bx + 6, cy - 42, { marker: P.ice, mono: true, size: 12, weight: 600 });
+        else VZ.chip(ctx, 'B sensori o\'chirilgan', bx + 32, cy - 42, { color: P.dim, align: 'right', marker: P.ice });
         VZ.dim(ctx, ax + 34, cy + 44, bx - 34, cy + 44, p.d + ' см', { tick: 4, color: P.dim });
         const span = bx - ax - 68;
         /* to'lqin: uchta ketma-ket yoy; A signali — uzluksiz, A aks-sadosi — punktir, B signali — oq */
@@ -614,7 +617,7 @@
         else if (tgt.mat === 'glass') { ctx.fillStyle = 'rgba(232,238,247,0.07)'; ctx.fill(); ctx.strokeStyle = P.ice; ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, tr * 0.62, -2.4, -1.3); ctx.stroke(); }
         else if (tgt.mat === 'soft') { ctx.fillStyle = VZ.rgba('#C7B48E', 0.55); ctx.fill(); ctx.strokeStyle = '#C7B48E'; ctx.lineWidth = 3; ctx.setLineDash([1, 5]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = 'butt'; }
         else { const g = ctx.createLinearGradient(tx - tr, ty - tr, tx + tr, ty + tr); g.addColorStop(0, '#F4F6FA'); g.addColorStop(0.5, '#6F7D93'); g.addColorStop(1, '#C9D2E0'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = P.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx - tr * 0.6, ty + tr * 0.6); ctx.lineTo(tx + tr * 0.6, ty - tr * 0.6); ctx.stroke(); }
-        VZ.chip(ctx, 'Цель', tx, ty - tr - 16, { color: P.text });
+        { const ly = ty - tr - 16; VZ.chip(ctx, 'Цель', tx, ly < 12 ? ty + tr + 16 : ly, { color: P.text }); } /* tepada joy qolmasa — nishon ostiga */
       });
       side.append(
         card('Материал цели', select({ value: tgt.mat, options: mats, onChange: x => { tgt.mat = x; refresh(); } }).el,

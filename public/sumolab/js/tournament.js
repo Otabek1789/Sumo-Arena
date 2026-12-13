@@ -18,10 +18,11 @@
      Ro'yxat o'zgarsa, jadval ham bekor qilinadi (u ishtirokchilar tartib raqamiga bog'langan). */
   function clean(T) {
     if (!T || typeof T !== 'object' || !Array.isArray(T.players)) return null;
-    const ok = (p) => p && typeof p.name === 'string' && p.name && (p.code ? !!specOf(p) : (!!Sim.STRATS[p.strat] && isFinite(p.speed) && isFinite(p.dist)));
+    const ok = (p) => p && typeof p.name === 'string' && p.name && (p.code ? !!specOf(p) : (typeof p.strat === 'string' && Object.prototype.hasOwnProperty.call(Sim.STRATS, p.strat) && isFinite(p.speed) && isFinite(p.dist)));
     const good = T.players.filter(ok);
     const n = good.length;
-    const roundsOk = Array.isArray(T.rounds) && T.rounds.length && T.rounds.every(R => Array.isArray(R) && R.every(m => m && [m.a, m.b, m.winner].every(i => i == null || (Number.isInteger(i) && i >= 0 && i < n))));
+    /* jadval shakli ham tekshiriladi: har raundda oldingisining yarmicha jang, har jangda natijalar ro'yxati va tasodif urug'i bo'lishi kerak */
+    const roundsOk = Array.isArray(T.rounds) && T.rounds.length && T.rounds.every((R, r) => Array.isArray(R) && R.length === 2 ** (T.rounds.length - 1 - r) && R.every(m => m && Array.isArray(m.log) && isFinite(m.seed) && [m.a, m.b, m.winner].every(i => i == null || (Number.isInteger(i) && i >= 0 && i < n))));
     if (good.length !== T.players.length || (T.rounds && !roundsOk)) { T.players = good; T.rounds = null; save(T); }
     if (!isFinite(T.seed)) T.seed = Date.now() % 100000;
     return T;
@@ -120,7 +121,6 @@
     if (!a.stats.canMove) return 'harakatlana olmaydi';
     return '';
   }
-  const thumbs = new Map();
   /* Robot nomlari (shablon nomlari ham) tanlangan tilda ko'rsatiladi */
   const tn = (x) => (window.SumoI18n ? SumoI18n.tr(x) : x);
 
@@ -196,11 +196,13 @@
       const ownerIn = h('input', { type: 'text', placeholder: "O'quvchi ismi (ixtiyoriy)", maxlength: 16 });
       const codeMsg = h('p', { style: 'margin:8px 0 0;font-size:13px;color:var(--muted)' });
       function addSpec(sp, owner, rejected) {
-        const a = Garage.analyze(sp), base = (owner ? owner + ' · ' + sp.name : sp.name).slice(0, 30), code = Garage.exportCode(sp);
+        /* avval kod orqali o'tkaziladi: turnirda aynan shu (tekshirilgan) ko'rinishdagi robot jang qiladi va takrorlar to'g'ri taniladi */
+        try { sp = Garage.importCode(Garage.exportCode(sp)); } catch (e) { rejected.push(String(sp && sp.name || 'robot') + ' (kod buzilgan)'); return false; }
+        const a = Garage.analyze(sp, Garage.sizeOf(sp)), base = (owner ? owner + ' · ' + sp.name : sp.name).slice(0, 30), code = Garage.exportCode(sp);
         const issue = sumoIssue(sp, a);
         if (onlyLegal && issue) { rejected.push(`${base} (${issue})`); return false; }
         /* aynan shu robot shu nom bilan allaqachon bor — ro'yxat ikkinchi marta joylangan */
-        const mine = sig(sp); if (T.players.some(p => p.code && p.name.replace(/ \d+$/, '') === base && sig(specOf(p)) === mine)) { rejected.push(`${base} (allaqachon qo'shilgan)`); return false; }
+        const mine = sig(sp); if (T.players.some(p => p.code && (p.name === base || p.name.replace(/ \d+$/, '') === base) && sig(specOf(p)) === mine)) { rejected.push(`${base} (allaqachon qo'shilgan)`); return false; }
         if (T.players.length >= MAX) { rejected.push(`Joy qolmadi: ko'pi bilan ${MAX} ishtirokchi.`); return false; }
         T.players.push({ name: uniq(base), color: sp.color, code }); return true;
       }
@@ -269,13 +271,13 @@
           const del = h('button', { title: "Удалить", onclick: () => { if (T.rounds) return alert('Turnir davomida o\'chirib bo\'lmaydi.'); T.players.splice(i, 1); save(T); render(); } }, '×');
           const gs = specOf(p); let meta, pic = null;
           if (gs) {
-            const a = Garage.analyze(gs);
+            const a = Garage.analyze(gs, Garage.sizeOf(gs));
             meta = h('span', { class: 'meta' }, `${a.mass} g · ≈ ${a.stats.push} gk · ${a.stats.maxV} sm/s`);
             const issue = sumoIssue(gs, a); if (issue) meta.append(' · ', h('span', { style: 'color:var(--no-t)' }, issue));
             if (!(window.SumoPerf && SumoPerf.low)) {
               pic = h('img', { alt: '', width: 40, height: 30 });
-              if (thumbs.has(p.code)) pic.src = thumbs.get(p.code);
-              else setTimeout(() => { try { if (!thumbs.has(p.code)) thumbs.set(p.code, Garage.thumb(gs, 160, 120)); if (pic.isConnected) pic.src = thumbs.get(p.code); } catch (e) { /* rasm shart emas */ } }, 60 + i * 70);
+              /* rasm navbat bilan chiziladi; sahifadan chiqib ketilsa, navbatdagi ishlar bekor bo'ladi */
+              Garage.thumbInto(pic, gs, null, 160);
             }
           } else meta = h('span', { class: 'meta' }, `tezlik ${p.speed} · ${p.dist} sm · ${Sim.STRATS[p.strat].name}${p.wedge ? ' · pona' : ''}`);
           plist.append(h('div', { class: 'prow' }, h('span', { class: 'dot', style: `background:${p.color}` }), pic, h('span', { class: 'nm' }, p.name), meta, T.rounds ? null : del));
@@ -364,8 +366,9 @@
             m.log.push(r); if (r === 0) m.sa++; else if (r === 1) m.sb++;
             liveInfo.set(`${tn(A.name)} ${m.sa} : ${m.sb} ${tn(B.name)} — ${w.winner ? tn(w.winner.name + ' raundni победил') : tn('ничья')}`);
             render();
+            const me = live; /* shu jang qayta ishga tushirilsa, eski taymer yangisiga aralashmasin */
             setTimeout(() => {
-              if (!live || live.m !== m) return;
+              if (!live || live !== me) return;
               live.run.stop();
               if (m.sa < 2 && m.sb < 2 && live.k < 4) { live.k++; playRound(); }
               else { finish(T, m); save(T); liveInfo.set(tn(`G'olib: ${tn(T.players[m.winner].name)} (${m.sa}:${m.sb})`) + (m.coin ? ' — ' + tn("qur'a") : ''), T.players[m.winner].color); live = null; render(); }

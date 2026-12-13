@@ -14,6 +14,8 @@
     const saved = localStorage.getItem(KEY);
     if (LANGS.some((l) => l.id === saved)) lang = saved;
   } catch (e) { /* localStorage yopiq — standart til */ }
+  /* manzildagi ?lang=ru ustun turadi: brauzer xotirasi bloklangan bo'lsa ham til almashadi, havolani kerakli tilda ulashish mumkin */
+  try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.some((l) => l.id === q)) { lang = q; try { localStorage.setItem(KEY, q); } catch (e) { /* e'tiborsiz */ } } } catch (e) { /* e'tiborsiz */ }
   document.documentElement.lang = lang;
 
   const core = window.SumoI18nCore.compile(window.SUMO_DICT || [], lang);
@@ -86,8 +88,12 @@
 
   /* ---------- Til almashtirgich ---------- */
   function setLang(id) {
-    try { localStorage.setItem(KEY, id); } catch (e) { /* e'tiborsiz */ }
-    location.reload();
+    let stored = false;
+    try { localStorage.setItem(KEY, id); stored = localStorage.getItem(KEY) === id; } catch (e) { /* e'tiborsiz */ }
+    const u = new URL(location.href);
+    /* xotiraga yozilgan bo'lsa manzil toza qoladi; yozib bo'lmasa — til manzil orqali uzatiladi */
+    if (stored) u.searchParams.delete('lang'); else u.searchParams.set('lang', id);
+    if (u.href !== location.href) location.replace(u.href); else location.reload();
   }
 
   function buildSwitcher() {

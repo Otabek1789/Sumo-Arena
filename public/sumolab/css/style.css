@@ -361,3 +361,16 @@ pre.code .cm{color:#7C8597}
 .card:has(> table.t){overflow-x:auto}
 .card > table.t{min-width:min(100%,520px)}
 @media (max-width:680px){.card > table.t.matrix{min-width:560px}}
+
+/* ---------- To'liq tekshiruvdan keyingi tuzatishlar ---------- */
+/* Ba'zi sahnalarda kanvas joylashtirilgan (position:relative) bo'ladi — maslahat yozuvi uning ostida qolib ketardi */
+.viz .hint{z-index:3}
+/* Ikki ustunli ko'rinishda sahna yon panel bo'ylab birga yuradi: pastdagi slayder o'zgartirilganda natija ko'z oldida turadi */
+@media (min-width:1121px){.lgrid > .viz{position:sticky;top:76px}}
+/* Telefonda bildirishnoma ekranning yarmiga siqilib, 2–3 qatorga bo'linib ketardi */
+.toast{width:max-content;max-width:calc(100vw - 32px)}
+/* Qo'llanmadagi "shu yerni bosing" belgisi uch marta miltillaydi va to'xtaydi (uzluksiz animatsiya yo'q) */
+.slot.guide{animation:pulse 1.6s 3}
+
+/* Sarlavha yoki sahifa tanasiga dastur fokus berganda (sahifa almashganda) atrofida chiziq chiqmasin */
+#lessonTitle:focus,#lessonBody:focus{outline:none}

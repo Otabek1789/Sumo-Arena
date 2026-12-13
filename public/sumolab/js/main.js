@@ -68,9 +68,12 @@
     const [, sec, id, arg] = location.pathname.split('/');
     let lesson = Lessons.list.find(l => l.section === sec && l.id === id);
     if (!lesson) lesson = Lessons.list.find(l => l.section === sec) || Lessons.list.find(l => l.section === 'home') || Lessons.list[0];
-    /* Bosh sahifaning manzili har doim "/" */
-    if (lesson.section === 'home' && location.pathname !== '/') { try { history.replaceState(null, '', '/' + location.search); } catch (e) { /* e'tiborsiz */ } }
+    /* Manzil har doim to'liq va to'g'ri ko'rinishga keltiriladi: bosh sahifa — "/", "/robots" yoki xato dars nomi — bo'limning birinchi darsi.
+       Aks holda manzil satrida noto'g'ri havola qolib, "orqaga" tugmasi bir marta "ishlamay" qolardi */
+    const canon = lesson.section === 'home' ? '/' : '/' + lesson.section + '/' + lesson.id + (arg ? '/' + arg : '');
+    if (location.pathname !== canon) { try { history.replaceState(null, '', canon + location.search); } catch (e) { /* e'tiborsiz */ } }
     if (lesson === current && arg === currentArg) return;
+    const first = !current;
     current = lesson; currentArg = arg;
     const section = Lessons.sections.find(s => s.id === lesson.section);
     if (lesson.section !== 'home' && !visited.has(keyOf(lesson))) {
@@ -87,7 +90,7 @@
     if (!lesson.full) {
       inSec.forEach((l, i) => {
         const seen = visited.has(keyOf(l)) && l !== lesson;
-        lesEl.append(h('a', { href: `/${l.section}/${l.id}`, class: (l === lesson ? 'on' : '') + (seen ? ' seen' : '') },
+        lesEl.append(h('a', { href: `/${l.section}/${l.id}`, class: (l === lesson ? 'on' : '') + (seen ? ' seen' : ''), 'aria-current': l === lesson ? 'page' : null },
           h('span', { class: 'n' }, seen ? '✓' : String(i + 1).padStart(2, '0')), h('span', null, l.title)));
       });
       const on = lesEl.querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -122,6 +125,8 @@
       }
     }
     window.scrollTo(0, 0);
+    /* klaviatura bilan ishlovchilar uchun: bosilgan havola qayta chizilganda fokus yo'qolmasin — yangi sahifa boshiga o'tadi */
+    if (!first) { const tg = lesson.noHead || lesson.section === 'home' ? body : titleEl; tg.tabIndex = -1; try { tg.focus({ preventScroll: true }); } catch (e) { /* e'tiborsiz */ } }
   }
 
   /* Ichki havolalar: sahifani qayta yuklamasdan ochiladi (Ctrl/o'rta tugma bilan yangi oynada ochish saqlanadi) */

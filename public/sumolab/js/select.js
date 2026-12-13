@@ -13,7 +13,8 @@
     if (done.has(sel) || sel.multiple || sel.size > 1 || !sel.parentNode) return;
     const wrap = document.createElement('div'); wrap.className = 'sx';
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sx-btn'; btn.setAttribute('data-no-i18n', '');
-    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    sel.setAttribute('aria-hidden', 'true'); /* ekran o'quvchi bitta boshqaruvni ikki marta o'qimasin */
     const val = document.createElement('span'); val.className = 'sx-val'; btn.append(val); btn.insertAdjacentHTML('beforeend', CHEV);
     done.set(sel, { wrap, btn });
     if (sel.style.cssText) wrap.style.cssText = sel.style.cssText;
@@ -23,7 +24,7 @@
       const o = sel.options[sel.selectedIndex], text = o ? o.textContent.trim() : '';
       if (val.textContent !== text) val.textContent = text;
       btn.disabled = sel.disabled;
-      const al = sel.getAttribute('aria-label'); if (al) btn.setAttribute('aria-label', al + ': ' + text); else btn.removeAttribute('aria-label');
+      const al = sel.getAttribute('aria-label'); if (al) { btn.setAttribute('aria-label', al + ': ' + text); /* tarjima qilingan ikki bo'lakdan yig'ilgan — tekshiruv skriptiga tayyor deb bildiriladi */ if (window.__i18nDone) window.__i18nDone.add(al + ': ' + text); } else btn.removeAttribute('aria-label');
     };
     /* dastur qiymatni to'g'ridan-to'g'ri o'zgartirsa ham (sel.value = ...) yozuv yangilanadi */
     for (const k of ['value', 'selectedIndex']) {
@@ -98,9 +99,11 @@
       document.addEventListener('pointerdown', outside, true); window.addEventListener('scroll', onScroll, true); window.addEventListener('resize', place); window.addEventListener('blur', onBlur);
     };
     btn.addEventListener('click', () => { if (cur && cur.sel === sel) cur.close(); else openList(); });
+    /* Firefox bo'sh joy tugmasi qo'yib yuborilganda "click" yuboradi — tanlangandan keyin ro'yxat qayta ochilib ketmasin */
+    btn.addEventListener('keyup', (e) => { if (e.key === ' ') e.preventDefault(); });
     btn.addEventListener('keydown', (e) => {
       if (cur && cur.sel === sel) { cur.key(e); return; }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); openList(); }
     });
   }
 

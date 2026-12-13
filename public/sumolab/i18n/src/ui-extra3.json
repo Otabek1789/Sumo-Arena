@@ -1,0 +1,6 @@
+[
+ { "src": "Можно наклеить не более 12 наклеек", "ru": "Можно наклеить не более 12 наклеек", "uz": "12 tadan ortiq stiker yopishtirib bo'lmaydi", "en": "You can place at most 12 stickers" },
+ { "src": "{0}: прочность закончилась — робот выведен из строя.", "ru": "{0}: прочность закончилась — робот выведен из строя.", "uz": "{0}: mustahkamligi tugadi — robot ishdan chiqdi.", "en": "{0}: durability ran out — the robot was knocked out." },
+ { "src": "Оба выведены из строя", "ru": "Оба выведены из строя", "uz": "Ikkalasi ham ishdan chiqdi", "en": "Both were knocked out" },
+ { "src": "Нокаут", "ru": "Нокаут", "uz": "Nokaut", "en": "Knockout" }
+]

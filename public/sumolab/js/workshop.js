@@ -29,16 +29,18 @@
           h('p', null, "Если друг прислал код робота, вставьте его сюда — робот появится в вашем гараже."),
           h('label', { for: 'impCode', class: 'lbl' }, 'Код робота'), codeIn,
           h('div', { class: 'btns', style: 'margin-top:8px' }, UI.btn("Импортировать", () => {
-            try { const s = G().importCode(codeIn.value); G().save(s, { label: 'Импортирован' }); codeIn.value = ''; impMsg.textContent = `«${s.name}» добавлен в гараж.`; render(); }
+            try { const s = G().importCode(codeIn.value); if (!G().save(s, { label: 'Импортирован' })) { impMsg.textContent = "Saqlab bo'lmadi: brauzer xotirasi to'lgan или bloklangan"; return; } codeIn.value = ''; impMsg.textContent = `«${s.name}» добавлен в гараж.`; render(); }
             catch (e) { impMsg.textContent = e.message; }
           }, 'primary')), impMsg));
 
-      G().TEMPLATES.forEach(t => {
-        const s = t.make(); const img = h('img', { alt: t.name + ' shabloni' });
+      /* "Bo'sh (noldan)" kartasi yo'q: uning vazifasini tepadagi "Robotni noldan yaratish" tugmasi bajaradi */
+      G().TEMPLATES.filter(t => t.key !== 'empty').forEach(t => {
+        const img = h('img', { alt: t.name + ' shabloni', loading: 'lazy', decoding: 'async' });
         tpl.append(h('article', { class: 'gcard' }, h('div', { class: 'thumb' }, img),
           h('div', { class: 'body' }, h('b', { style: 'font-size:15px' }, t.name), h('p', { style: 'margin:0;font-size:13px;color:var(--muted)' }, t.desc),
-            h('div', { class: 'acts' }, h('a', { class: 'btn sm pri', href: '/build/workshop/new-' + t.key }, t.key === 'empty' ? 'Начать с инструкцией' : 'Использовать шаблон')))));
-        setTimeout(() => { const u = G().thumb(s); if (u) img.src = u; else img.replaceWith(h('span', { class: 'lbl' }, 'Пустая платформа')); }, 30);
+            h('div', { class: 'acts' }, h('a', { class: 'btn sm pri', href: '/build/workshop/new-' + t.key }, 'Использовать шаблон')))));
+        /* shablon rasmi — oldindan chizilgan fayl (3D ishga tushmaydi); fayl topilmasa, joyida chiziladi */
+        img.onerror = () => { img.onerror = null; G().thumbInto(img, t.make()); }; img.src = G().tplThumb(t.key);
       });
 
       const armed = {};
@@ -47,7 +49,7 @@
         const list = G().list();
         if (!list.length) { grid.append(h('div', { class: 'note', style: 'grid-column:1/-1' }, "Пока нет сохранённых роботов. Выберите один из шаблонов ниже или начните сборку с нуля.")); return; }
         list.forEach(s => {
-          const a = G().analyze(s); const img = h('img', { alt: s.name });
+          const a = G().analyze(s, G().sizeOf(s)); const img = h('img', { alt: s.name });
           const del = UI.btn(armed[s.id] ? "Да, удалить" : '', () => {
             if (!armed[s.id]) { armed[s.id] = true; render(); setTimeout(() => { armed[s.id] = false; render(); }, 3500); return; }
             G().remove(s.id); delete armed[s.id]; G().toast(`"${s.name}" o'chirildi`); render();
@@ -63,7 +65,7 @@
                 UI.btn('Копия', () => { const c = G().duplicate(s.id); G().toast(`"${c.name}" создан`); render(); }, 'sm'),
                 UI.btn('Код', () => copyCode(s), 'sm'),
                 del))));
-          setTimeout(() => { const u = G().thumb(s); if (u) img.src = u; }, 30);
+          G().thumbInto(img, s);
         });
       }
       render();
@@ -88,9 +90,13 @@
       else { const d = Gx.loadDraft(); spec = d && d.slots ? d : Gx.blank('Мой робот'); if (d) note = 'Oxirgi qoralama tiklandi.'; }
       spec = JSON.parse(JSON.stringify(spec)); if (!spec.history) spec.history = [];
       const saved = Gx.get(spec.id);
+      /* qoralamada versiyalar tarixi saqlanmaydi — garajdagi nusxadan olinadi */
+      if (saved && !spec.history.length) spec.history = JSON.parse(JSON.stringify(saved.history || []));
+      /* qoralama garajdagi nusxadan farq qilsa, u "saqlanmagan" hisoblanadi */
+      const body0 = (x) => JSON.stringify([x.name, x.color, x.slots, x.extras, x.stickers, x.abilities || [], x.brain, x.offsets || {}]);
       if (!Array.isArray(spec.abilities)) spec.abilities = [];
       let checked = false, stale = false, moveKey = null;
-      let dirty = !saved, selSlot = null, mode = 'glass', stk = { id: 'flame', s: 2.4, r: 0 }, stkF = { pack: 'all', q: '' };
+      let dirty = !saved || body0(saved) !== body0(spec), alive = true, selSlot = null, mode = 'glass', stk = { id: 'flame', s: 2.4, r: 0 }, stkF = { pack: 'all', q: '' };
       const tut = { on: arg === 'new-empty', idx: 0, fb: '' };
       const STEPS = Gx.SLOTS.map(s => ({ kind: 'slot', slot: s })).concat([{ kind: 'stickers' }, { kind: 'strategy' }, { kind: 'save' }]);
 
@@ -104,7 +110,7 @@
         h('div', { style: 'flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px' }, h('label', { for: 'rName', class: 'lbl' }, 'Название робота'), nameIn),
         h('div', { style: 'display:flex;flex-direction:column;gap:4px' }, h('span', { class: 'lbl' }, 'Цвет корпуса'), sw),
         h('div', { style: 'display:flex;flex-direction:column;gap:6px;align-items:flex-end;margin-left:auto' }, status,
-          h('div', { class: 'btns' }, tutBtn, UI.btn('', () => doSave(), 'sm primary'), h('a', { class: 'btn sm', href: '#', onclick: (e) => { e.preventDefault(); doSave(true); SumoNav.go('/build/arena/' + spec.id); } }, icon(ICON.play), 'Испытать на арене'))));
+          h('div', { class: 'btns' }, tutBtn, UI.btn('', () => doSave(), 'sm primary'), h('a', { class: 'btn sm', href: '#', onclick: (e) => { e.preventDefault(); if (doSave(true)) SumoNav.go('/build/arena/' + spec.id); } }, icon(ICON.play), 'Испытать на арене'))));
       top.querySelector('.btn.primary').append(icon(ICON.save), 'Сохранить');
       Gx.COLORS.forEach(c => sw.append(h('button', { type: 'button', class: 'sw', style: `background:${c}`, 'aria-label': 'Цвет ' + c, 'data-c': c, onclick: () => { spec.color = c; change(true); } })));
 
@@ -125,7 +131,7 @@
       let robot = null, selHelper = null;
       const ringFloor = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.MeshStandardMaterial({ color: 0x0f1013, roughness: 0.6 })); ringFloor.rotation.x = -Math.PI / 2; ringFloor.position.y = -0.01; ringFloor.receiveShadow = true; v.scene.add(ringFloor);
       function rebuild() {
-        if (robot) { v.scene.remove(robot.root); robot.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+        if (robot) { v.scene.remove(robot.root); Gx.freeTree(robot.root); }
         robot = Gx.build3D(spec); v.scene.add(robot.root); robot.root.traverse(o => { if (o.isMesh) o.castShadow = true; }); applyMode(); highlight();
         if (selSlot === 'move') openPicker('move');
       }
@@ -178,7 +184,9 @@
         if (mode === 'sticker' && robot.shell) {
           const hit = v.raycast(e, [robot.shell]).find(x => x.object.userData.isShell);
           if (hit) {
-            const p = robot.shell.worldToLocal(hit.point.clone()); const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize();
+            const p = robot.shell.worldToLocal(hit.point.clone()); /* korpus bir tekis cho'zilmagan (x va y bo'yicha masshtab har xil): normal vektori normal-matritsa bilan o'tkaziladi, aks holda qiya yuzalarda stiker korpusga botib qolardi */
+            const n = hit.face.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld)).normalize();
+            if (spec.stickers.length >= 12) { Gx.toast("Можно наклеить не более 12 наклеек"); return; }
             spec.stickers.push({ id: stk.id, p: [+p.x.toFixed(3), +p.y.toFixed(3), +p.z.toFixed(3)], n: [+n.x.toFixed(3), +n.y.toFixed(3), +n.z.toFixed(3)], s: stk.s, r: stk.r });
             change(true); return;
           }
@@ -241,7 +249,7 @@
           keys.forEach(k => chips.append(h('button', { type: 'button', class: 'btn sm' + (moveKey === k ? ' primary' : ''), onclick: () => { moveKey = k; openPicker('move'); } }, keyName(k), (spec.offsets || {})[k] ? h('span', { 'aria-hidden': 'true', style: 'opacity:.6' }, ' •') : null)));
           picker.append(chips);
           if (moveKey && robot && robot.items[moveKey]) {
-            const o = offOf(moveKey), nudge = (i, d) => { const n = offOf(moveKey); n[i] += d; setOff(moveKey, n); };
+            const o = offOf(moveKey), nudge = (i, d) => { const n = offOf(moveKey); n[i] += d; if (i === 3) n[3] = (((Math.round(n[3] / (Math.PI / 2)) % 4) + 4) % 4) * Math.PI / 2; setOff(moveKey, n); };
             const b = (t, fn, lbl) => UI.btn(t, fn, 'sm');
             picker.append(h('div', { style: 'display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap' }, h('b', null, keyName(moveKey)), h('span', { class: 'mono', style: 'font-size:12px;color:var(--dim)' }, `x ${o[0] >= 0 ? '+' : ''}${o[0].toFixed(1)} · y ${o[1] >= 0 ? '+' : ''}${o[1].toFixed(1)} · z ${o[2] >= 0 ? '+' : ''}${o[2].toFixed(1)} sm · ${Math.round(o[3] * 180 / Math.PI)}°`)),
               h('div', { style: 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px' },
@@ -259,7 +267,10 @@
           const grid = h('div', { class: 'picker' });
           s.opts.forEach(o => {
             const pid = Gx.optPart(o), p = P(pid), n = o.includes(':') ? +o.split(':')[1] : null;
-            grid.append(h('button', { type: 'button', class: 'opt' + (cur === o ? ' on' : ''), 'aria-pressed': cur === o, onclick: () => { spec.slots[s.id] = o; change(true); openPicker(id); } },
+            grid.append(h('button', { type: 'button', class: 'opt' + (cur === o ? ' on' : ''), 'aria-pressed': cur === o, onclick: () => {
+              /* korpus almashsa, tomdagi stikerlar yangi korpus balandligiga ko'chadi (aks holda ichida qolib ketardi yoki havoda osilib turardi) */
+              if (s.id === 'shell' && cur !== o) { const top = Gx.shellTop(o); spec.stickers.forEach(t => { if (t.n[1] > 0.9) t.p[1] = top; }); }
+              spec.slots[s.id] = o; change(true); openPicker(id); } },
               h('img', { src: Gx.partThumb(pid), alt: '' }), h('b', null, n ? `${p.name} — ${n} ta` : p.name), h('small', null, `${p.mass * (n || s.count || 1)} g`)));
           });
           picker.append(grid);
@@ -275,7 +286,7 @@
             const end = Math.min(ids.length, i + 6);
             for (; i < end; i++) { const p = P(ids[i]); grid.append(h('button', { type: 'button', class: 'opt', onclick: () => { if (spec.extras.length >= 12) { Gx.toast("Можно добавить не более 12 дополнительных деталей"); return; } spec.extras.push(p.id); change(true); openPicker('extras'); } },
               h('img', { src: Gx.partThumb(p.id), alt: '' }), h('b', null, p.name), h('small', null, `+${p.mass} g`))); }
-            if (i < ids.length && selSlot === 'extras') setTimeout(more, 0);
+            if (i < ids.length && alive && selSlot === 'extras') setTimeout(more, 0);
           })();
         } else if (id === 'stickers') {
           picker.append(h('h3', { style: 'margin:0' }, 'Наклейки'), h('p', { style: 'margin:6px 0 10px;color:var(--muted);font-size:14px' }, spec.slots.shell ? "Выберите наклейку, затем нажмите на нужное место корпуса. Перед размещением настройте размер и угол поворота." : "Наклейки крепятся к корпусу — сначала \"Korpus\" slotiga korpus qo'shing."));
@@ -341,7 +352,7 @@
           st.range && spec.brain.attack > st.range ? h('p', { style: 'margin:0;font-size:12.5px;color:var(--mid-t)' }, `Ваш датчик обнаруживает объекты только до ${st.range} см.`) : '');
         renderAbil();
         saveEl.innerHTML = '';
-        saveEl.append(h('div', { class: 'btns' }, UI.btn('Сохранить', () => doSave(), 'sm primary'), UI.btn('Сохранить копию', () => { doSave(true); const c = Gx.duplicate(spec.id); if (c) { Gx.toast(`"${c.name}" создан`); SumoNav.go('/build/workshop/' + c.id); } }, 'sm'), UI.btn('Кодni nusxalash', () => copyCode(spec), 'sm')));
+        saveEl.append(h('div', { class: 'btns' }, UI.btn('Сохранить', () => doSave(), 'sm primary'), UI.btn('Сохранить копию', () => { if (!doSave(true)) return; const c = Gx.duplicate(spec.id); if (c) { Gx.toast(`"${c.name}" создан`); SumoNav.go('/build/workshop/' + c.id); } }, 'sm'), UI.btn('Кодni nusxalash', () => copyCode(spec), 'sm')));
         saveEl.append(h('p', { style: 'margin:8px 0 4px;font-size:12.5px;color:var(--muted)' }, "Har bir o'zgarish avtomatik qoralamaga yoziladi. \"Saqlash\" garajga versiya sifatida yozadi (oxirgi 10 tasi)."));
         if (spec.history && spec.history.length) {
           const l = h('div', { style: 'display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto' });
@@ -377,10 +388,12 @@
       }
       function doSave(silent) {
         spec.name = (nameIn.value.trim() || 'Nomsiz robot').slice(0, 24);
-        const ok = Gx.save(spec, { label: Gx.get(spec.id) ? 'Saqlandi' : 'Yaratildi' }); dirty = false;
-        if (!silent) Gx.toast(ok ? `"${spec.name}" saqlandi` : "Saqlab bo'lmadi: brauzer xotirasi to'lgan или bloklangan");
+        const ok = Gx.save(spec, { label: Gx.get(spec.id) ? 'Saqlandi' : 'Yaratildi' }); dirty = !ok;
+        /* saqlanmagan bo'lsa, jim rejimda ham aytiladi: aks holda o'quvchi arenaga eski robot bilan chiqib qolardi */
+        if (!ok) { Gx.toast("Saqlab bo'lmadi: brauzer xotirasi to'lgan или bloklangan"); renderStatus(); return false; }
+        if (!silent) Gx.toast(`"${spec.name}" saqlandi`);
         if (tut.on && STEPS[tut.idx].kind === 'save') tut.fb = 'Робот garajga saqlandi. Endi uni arenada sinab ko\'ring!';
-        renderStatus(); renderRight(); renderGuide();
+        renderStatus(); renderRight(); renderGuide(); return true;
       }
       function renderStatus() { status.textContent = dirty ? "Есть несохранённые изменения" : 'Сохранено · ' + Gx.fmtDate(spec.updated); [...sw.children].forEach(b => b.classList.toggle('on', b.dataset.c === spec.color)); tutBtn.innerHTML = ''; tutBtn.append(icon(ICON.book), tut.on ? "Qo'llanmani yopish" : "Qo'llanma"); }
 
@@ -412,7 +425,7 @@
         if (tut.fb) guide.append(h('p', { style: 'margin-top:8px;color:var(--text)' }, tut.fb));
         guide.append(h('div', { class: 'btns', style: 'margin-top:12px' },
           UI.btn('', () => gotoStep(tut.idx - 1), 'sm'),
-          tut.idx < STEPS.length - 1 ? UI.btn(done ? 'Следующий шаг' : optional ? "Пропустить" : 'Сначала выберите', () => gotoStep(tut.idx + 1), 'sm' + (done ? ' primary' : '')) : UI.btn('На арену!', () => { doSave(true); SumoNav.go('/build/arena/' + spec.id); }, 'sm primary')));
+          tut.idx < STEPS.length - 1 ? UI.btn(done ? 'Следующий шаг' : optional ? "Пропустить" : 'Сначала выберите', () => gotoStep(tut.idx + 1), 'sm' + (done ? ' primary' : '')) : UI.btn('На арену!', () => { if (doSave(true)) SumoNav.go('/build/arena/' + spec.id); }, 'sm primary')));
         const back = guide.querySelector('.btns .btn'); back.append(icon(ICON.back)); back.setAttribute('aria-label', 'Предыдущий шаг'); back.disabled = tut.idx === 0;
         const nx = guide.querySelectorAll('.btns .btn')[1]; if (nx && !done && !optional) nx.disabled = true;
       }
@@ -434,7 +447,7 @@
       rebuild(); renderAll();
       const missing = Gx.SLOTS.find(s => !spec.slots[s.id] && s.req);
       if (tut.on) gotoStep(0); else openPicker(missing ? missing.id : 'chassis');
-      return () => { if (robot) robot.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); v.dispose(); };
+      return () => { alive = false; if (robot) Gx.freeTree(robot.root); v.dispose(); };
     },
   });
 })();

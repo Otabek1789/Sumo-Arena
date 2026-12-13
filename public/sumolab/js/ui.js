@@ -20,7 +20,7 @@ const UI = (() => {
 
   function slider({ label, min, max, step = 1, value, unit = '', fmt, onInput }) {
     const out = h('b');
-    const inp = h('input', { type: 'range', min, max, step, value });
+    const inp = h('input', { type: 'range', min, max, step, value, 'aria-label': typeof label === 'string' ? label : null });
     const show = () => { const v = +inp.value; out.textContent = (fmt ? fmt(v) : v) + (unit ? ' ' + unit : ''); };
     inp.addEventListener('input', () => { show(); onInput && onInput(+inp.value); });
     show();
@@ -29,7 +29,7 @@ const UI = (() => {
   }
 
   function select({ label, options, value, onChange }) {
-    const s = h('select', null, options.map(([v, t]) => h('option', { value: v }, t)));
+    const s = h('select', { 'aria-label': typeof label === 'string' ? label : null }, options.map(([v, t]) => h('option', { value: v }, t)));
     if (value != null) s.value = value;
     s.addEventListener('change', () => onChange && onChange(s.value));
     const el = h('div', { class: 'ctl' }, label ? h('label', null, h('span', null, label)) : null, s);

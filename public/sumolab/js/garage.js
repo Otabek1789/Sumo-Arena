@@ -2,6 +2,8 @@
 /* Гараж: характеристики робота, расчёты, сохранение и сборка из деталей в 3D. */
 window.Garage = (function () {
   const P = (id) => Parts3D.byId(id);
+  /* Faqat obyektning o'z kaliti: "__proto__", "constructor" kabi meros kalitlar kodda kelsa, qabul qilinmaydi */
+  const own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
   const KEY = 'sumolab-garaj-v1', DRAFT = 'sumolab-garaj-qoralama';
 
   /* ---------- Slotlar: robotning qaysi joyiga qaysi detal qo'yiladi ---------- */
@@ -37,98 +39,55 @@ window.Garage = (function () {
   const optCount = (v, slot) => v && v.includes(':') ? +v.split(':')[1] : (slot && slot.count) || 1;
 
   const STRATS = { charge: "Атака по прямой", dodge: "Обход с атакой сбоку", counter: 'Ожидание и контратака', flipper: 'Подбрасыватель: удар и отход', ramper: 'Атака с рампы', pillar: 'Круг у колонны', ventTrap: 'Загнать в огонь', spin: 'Радар на месте', zigzag: 'Зигзаг', patrol: 'Патруль по кругу', hunter: 'Охотник', ambush: 'Засада', rush: 'Рывок на старте' };
-  const COLORS = ['#F97316', '#5B8CFF', '#22C55E', '#EAB308', '#A855F7', '#EF4444', '#14B8A6', '#E5E7EB', '#1F2937', '#EC4899'];
+  const COLORS = ['#FF6A3D', '#E8EEF7', '#F5B942', '#9AA8BD', '#FF9B6B', '#C7B48E', '#D9482B', '#FFD08A', '#6F7D93', '#B8C4D6'];
 
   function blank(name) {
-    return { v: 1, id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name || 'Новый робот', color: '#F97316',
+    return { v: 1, id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name || 'Новый робот', color: '#FF6A3D',
       slots: {}, extras: [], stickers: [], abilities: [], brain: { strategy: 'charge', attack: 45 }, created: Date.now(), updated: Date.now(), history: [] };
   }
   const TEMPLATES = [
     { key: 'empty', name: "Пустой (с нуля)", desc: "Hech narsa нет — hammasini o'zingiz tanlaysiz. Qo'llanma bilan eng yaxshisi.", make: () => blank('Мой робот') },
-    { key: 'classic', name: 'Классический мини-сумо', desc: "Правильно собранный робот: N20, LiPo, TB6612, HC-SR04, 2 датчика линии, pona.", make: () => Object.assign(blank('Орёл'), { color: '#5B8CFF',
-      slots: { chassis: 'plate', motors: 'n20', drive: 'wheel', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge', switch: 'switch', start: 'startmod', shell: 'shell' },
-      extras: ['cap'], stickers: [{ id: 'eyes', p: [1.3, 4.21, 0], n: [0, 1, 0], s: 2.6 }], abilities: [{ id: 'turbo', trigger: 'near' }, { id: 'lift', trigger: 'near' }], brain: { strategy: 'charge', attack: 50 } }) },
-    { key: 'tank', name: 'Гусеничный танк', desc: "Гусеницы, драйвер L298N и батареи AA: тяжёлая и сильная конструкция, но медленная.", make: () => Object.assign(blank('Сталь'), { color: '#6B7280',
-      slots: { chassis: 'plate', motors: 'n20', drive: 'track', power: 'aapack', brain: 'nano', driver: 'l298n', sensor: 'sharp', line: 'tcrt:2', front: 'blade', switch: 'switch', shell: 'shell' },
-      extras: ['magnet', 'magnet'], stickers: [{ id: 'tiger', p: [-1.7, 4.21, 0], n: [0, 1, 0], s: 2.8 }], abilities: [{ id: 'anchor', trigger: 'push' }, { id: 'eagle', trigger: 'start' }], brain: { strategy: 'counter', attack: 40 } }) },
-    { key: 'light', name: 'Лёгкий и манёвренный', desc: 'Лазерный датчик, ESP32, korpussiz. Быстро поворачивает, но имеет небольшую массу.', make: () => Object.assign(blank('Молния'), { color: '#EAB308',
-      slots: { chassis: 'plate', motors: 'n20', drive: 'wheel', power: 'lipo', brain: 'esp32', driver: 'tb6612', sensor: 'vl53', line: 'tcrt:2', front: 'wedge', switch: 'switch', start: 'startmod' },
-      extras: ['mpu', 'ledstrip', 'fan', 'cap'], stickers: [], abilities: [{ id: 'fly', trigger: 'near' }, { id: 'overclock', trigger: 'start' }], brain: { strategy: 'dodge', attack: 55 } }) },
-    { key: 'broken', name: 'Ошибки robot', desc: "Намеренно собран с ошибками: 9 V batareya, maket plata, kamera, havo vinti... Tuzatib ko'ring!", make: () => Object.assign(blank('Ошибки'), { color: '#EF4444',
-      slots: { chassis: 'plate', motors: 'servo', drive: 'propeller', power: 'bat9v', brain: 'nano', driver: 'breadboard', sensor: 'camera', front: 'blade', shell: 'shell' },
-      extras: ['speaker', 'solar', 'bt'], stickers: [], brain: { strategy: 'charge', attack: 40 } }) },
   ];
 
 
   /* --- новые шаблоны и русификация --- */
   (function () {
-    const RUT = { empty: ['Пустой (с нуля)', 'Ничего нет — выбираете всё сами. Лучше всего вместе с подсказками.', 'Мой робот'],
-      classic: ['Классический мини-сумо', 'Правильно собранный робот: N20, LiPo, TB6612, HC-SR04, 2 датчика линии, клин.', 'Орёл'],
-      tank: ['Гусеничный танк', 'Гусеницы, L298N и AA-батареи: тяжёлый и сильный, но медленный.', 'Броня'],
-      light: ['Лёгкий и шустрый', 'Лазерный датчик, ESP32, без корпуса. Быстро поворачивает, но лёгкий.', 'Молния'],
-      broken: ['Робот с ошибками', 'Нарочно собран с ошибками: батарея 9 В, макетная плата, камера, воздушный винт… Попробуйте исправить!', 'Ошибки'] };
-    for (let i = TEMPLATES.length - 1; i >= 0; i--) if (TEMPLATES[i].key === 'broken') TEMPLATES.splice(i, 1);
+    const RUT = { empty: ['Пустой (с нуля)', 'Ничего нет — выбираете всё сами. Лучше всего вместе с подсказками.', 'Мой робот'] };
+    /* Garajda faqat eng kuchli 8 ta shablon qoladi: 22 ta shablon bir-biri bilan sumo, arkada va jang rejimlarida
+       o'ynatib ko'rilgan va g'alabalar ulushi bo'yicha saralangan. Avval 4 ta eng kuchli sumo roboti (qurolsiz —
+       sinf turniriga faqat shular qo'yiladi), keyin 4 ta eng kuchli jangovar robot. Ko'p shablon garajni sekinlashtirardi. */
     TEMPLATES.forEach(t => { const r = RUT[t.key]; if (r) { t.name = r[0]; t.desc = r[1]; const mk = t.make; t.make = () => { const x = mk(); x.name = r[2]; return x; }; } });
-    const E = [0, 4.21, 0], N = [0, 1, 0];
-    const mk = (key, name, desc, rname, color, slots, extras, abilities, strategy, attack, st) => ({ key, name, desc, make: () => Object.assign(blank(rname), { color, slots, extras, stickers: st ? [{ id: st, p: E, n: N, s: 2.6 }] : [], abilities, brain: { strategy, attack } }) });
+    /* stiker korpus tomida turadi: balandlik korpus turiga bog'liq (zirhli korpusda — ustki plita ustida, taranli korpusda — ko'ndalang to'sin yonida) */
+    const E = [0, 4.21, 0], N = [0, 1, 0], TOP = { shellRam: [0, 4.77, 2.4], shellArmor: [0, 4.46, 0], shellLite: [0, 3.09, 0], shellDome: [0, 5.05, 2.6] };
+    /* hayvon stikerlarining kaliti "a-" bilan boshlanadi (a-owl, a-bear…): shablonlarda qisqa nom yozilgan, shu yerda to'g'rilanadi —
+       aks holda stiker bo'sh chiqar va robot kodi ulashilganda yo'qolib qolardi */
+    const sid = (id) => Parts3D.STICKERS.some(x => x.id === id) ? id : 'a-' + id;
+    const mk = (key, name, desc, rname, color, slots, extras, abilities, strategy, attack, st) => ({ key, name, desc, make: () => Object.assign(blank(rname), { color, slots, extras, stickers: st && slots.shell ? [{ id: sid(st), p: TOP[slots.shell] || E, n: N, s: 2.6 }] : [], abilities, brain: { strategy, attack } }) });
     TEMPLATES.push(
-      mk('sprinter', 'Спринтер', 'Быстрые N20 1:50, большие колёса 40 мм и гироскоп: разгоняется и бьёт первым.', 'Стрела', '#F97316',
-        { chassis: 'plate', motors: 'n20fast', drive: 'wheel40', power: 'lipo', brain: 'esp32', driver: 'tb6612', sensor: 'vl53l1', line: 'qre:2', front: 'wedge', switch: 'switch', start: 'startmod' },
-        ['mpu', 'cap', 'heatsink'], [{ id: 'dash', trigger: 'see' }, { id: 'turbo', trigger: 'near' }], 'charge', 60, 'bolt'),
-      mk('bulldozer', 'Бульдозер', 'Мощные N20 1:150, уретановые шины, балласт и двухъярусный клин: толкает всё на пути.', 'Бульдозер', '#EAB308',
-        { chassis: 'plate', motors: 'n20power', drive: 'wheelPU', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge2', switch: 'switch', start: 'startmod', shell: 'shell' },
-        ['ballast', 'cap'], [{ id: 'ram', trigger: 'push' }, { id: 'shield', trigger: 'push' }], 'charge', 45, 'tiger'),
-      mk('ghost', 'Призрак', 'Скошенный корпус «стелс» плохо виден ультразвуку. Уходит от удара и бьёт сбоку.', 'Призрак', '#94A3B8',
+      mk('ghost', 'Призрак', 'Скошенный корпус «стелс» плохо виден ультразвуку. Уходит от удара и бьёт сбоку.', 'Призрак', '#B8C4D6',
         { chassis: 'carbon', motors: 'n20', drive: 'wheelPU', power: 'lipo', brain: 'promini', driver: 'tb6612', sensor: 'sharp', line: 'tcrt:2', front: 'wedge', switch: 'switch', start: 'startmod', shell: 'shellStealth' },
         ['cap'], [{ id: 'stealth', trigger: 'see' }, { id: 'drift', trigger: 'near' }], 'dodge', 50, 'owl'),
-      mk('hawk', 'Ястреб', 'Вентилятор даёт тягу для прыжка через соперника. Лазерный датчик ищет цель издалека.', 'Ястреб', '#38BDF8',
-        { chassis: 'plate', motors: 'n20', drive: 'wheel', power: 'lipo', brain: 'esp32', driver: 'tb6612', sensor: 'vl53l1', line: 'tcrt:2', front: 'wedge', switch: 'switch', start: 'startmod' },
-        ['fan', 'mpu', 'cap'], [{ id: 'fly', trigger: 'near' }, { id: 'radar', trigger: 'start' }], 'dodge', 55, 'eagle'),
-      mk('fortress', 'Крепость', 'Гусеницы, два неодимовых магнита и балласт: почти невозможно сдвинуть с места.', 'Крепость', '#475569',
-        { chassis: 'plate', motors: 'n20power', drive: 'track', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'blade', switch: 'switch', shell: 'shell' },
-        ['magnet', 'magnet', 'ballast'], [{ id: 'magnetGrip', trigger: 'push' }, { id: 'anchor', trigger: 'edge' }], 'counter', 40, 'bear'),
-      mk('trickster', 'Хитрец', 'Глушит ультразвуковые датчики и пускает масляное пятно. Ждёт и контратакует.', 'Хитрец', '#A855F7',
-        { chassis: 'plate', motors: 'n20', drive: 'wheelPU', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'plow', switch: 'switch', start: 'startmod', shell: 'shell' },
-        ['cap', 'sideSkirt'], [{ id: 'jammer', trigger: 'see' }, { id: 'oil', trigger: 'near' }], 'counter', 45, 'fox'),
-      mk('lastchance', 'Камикадзе', 'Острая тактика: «Таран» и «Отскок». Бьёт на скорости и отпрыгивает от края.', 'Камикадзе', '#EF4444',
-        { chassis: 'plate', motors: 'n20fast', drive: 'wheelPU', power: 'lipo3', brain: 'stm32', driver: 'tb6612', sensor: 'vl53', line: 'qre:2', front: 'wedge', switch: 'switch', start: 'startmod' },
-        ['cap', 'mpu', 'fuse'], [{ id: 'ram', trigger: 'start' }, { id: 'retreat', trigger: 'edge' }], 'charge', 65, 'flame'),
-      mk('scorpion', 'Скорпион', 'Лёгкий и ловкий: прыжок над врагом и дрифт. Подходит для достижения «Лёгкий чемпион».', 'Скорпион', '#14B8A6',
-        { chassis: 'plate', motors: 'n20', drive: 'wheel', power: 'lipo', brain: 'promini', driver: 'drv8833', sensor: 'vl53', line: 'tcrt:2', front: 'wedge', switch: 'switch' },
-        ['mpu'], [{ id: 'dash', trigger: 'start' }, { id: 'retreat', trigger: 'near' }], 'dodge', 55, 'snake'),
-      mk('sensor-guard', 'Защитник границы', 'Два датчика линии и передний дальномер помогают раньше замечать край ринга и не терять соперника.', 'Защитник', '#22C55E',
+      mk('bulldozer', 'Бульдозер', 'Мощные N20 1:150, уретановые шины, балласт и двухъярусный клин: толкает всё на пути.', 'Бульдозер', '#F5B942',
+        { chassis: 'plate', motors: 'n20power', drive: 'wheelPU', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge2', switch: 'switch', start: 'startmod', shell: 'shell' },
+        ['ballast', 'cap'], [{ id: 'ram', trigger: 'push' }, { id: 'shield', trigger: 'push' }], 'charge', 45, 'tiger'),
+      mk('sensor-guard', 'Защитник границы', 'Два датчика линии и передний дальномер помогают раньше замечать край ринга и не терять соперника.', 'Защитник', '#E8EEF7',
         { chassis: 'plate', motors: 'n20', drive: 'wheelPU', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'qre:2', front: 'wedge', switch: 'switch', start: 'startmod', shell: 'shell' },
         ['cap'], [{ id: 'retreat', trigger: 'edge' }, { id: 'shield', trigger: 'push' }], 'counter', 42, 'bear'),
-      mk('compact', 'Компактный разведчик', 'Лёгкая двухколёсная платформа с быстрым лазерным датчиком. Подходит для манёвренного поиска соперника.', 'Разведчик', '#38BDF8',
-        { chassis: 'carbon', motors: 'n20fast', drive: 'wheel', power: 'lipo', brain: 'promini', driver: 'drv8833', sensor: 'vl53', line: 'tcrt:2', front: 'wedge', switch: 'switch', start: 'startmod' },
-        ['mpu', 'encoder'], [{ id: 'dash', trigger: 'see' }, { id: 'retreat', trigger: 'edge' }], 'dodge', 52, 'owl'),
-      mk('traction', 'Тягач', 'Ставка на сцепление: мощные моторы, мягкие шины и низкий клин для устойчивого толкания.', 'Тягач', '#EAB308',
-        { chassis: 'plate', motors: 'n20power', drive: 'wheelPU', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedgeRubber', switch: 'switch', start: 'startmod', shell: 'shell' },
-        ['ballast', 'cap'], [{ id: 'ram', trigger: 'push' }, { id: 'anchor', trigger: 'edge' }], 'charge', 48, 'tiger'),
-      mk('flamer', 'Огнемётчик', 'Боевой шаблон: огнемёт на дистанции и бронекорпус. Только режим «Бой роботов».', 'Огнемётчик', '#F97316',
-        { chassis: 'plate', motors: 'n20mid', drive: 'wheelSil', power: 'lipo2s1000', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge', weapon: 'flamethrower', switch: 'switch', start: 'startmod', shell: 'shellRam' },
-        ['cap'], [{ id: 'retreat', trigger: 'edge' }, { id: 'dash', trigger: 'see' }], 'patrol', 55, 'fox'),
-      mk('vspinner', 'Вертикальник', 'Боевой шаблон: вертикальный спиннер подбрасывает и калечит соперника. Тяжёлый бронекорпус держит отдачу.', 'Вертикальник', '#EF4444',
-        { chassis: 'plate', motors: 'tt', drive: 'wheelFoam', power: 'nimh', brain: 'nano', driver: 'l298n', sensor: 'sharp', line: 'tcrt:2', front: 'wedge', weapon: 'vertSpinner', switch: 'switch', start: 'startmod', shell: 'shellArmor' },
-        ['fuse'], [{ id: 'ram', trigger: 'push' }, { id: 'shield', trigger: 'push' }], 'charge', 60, 'wolf'),
-      mk('hexapod', 'Шестиног', 'Боевой шаблон: шесть ног, шипастый корпус и шип-таран. Медленный, но очень цепкий.', 'Шестиног', '#22C55E',
-        { chassis: 'plate', motors: 'n20power', drive: 'legs6', power: 'lipo2s1000', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge', weapon: 'spike', switch: 'switch', start: 'startmod', shell: 'shellSpike' },
-        ['cap', 'encoder'], [{ id: 'anchor', trigger: 'edge' }, { id: 'ram', trigger: 'push' }], 'ambush', 50, 'snake'),
-      mk('tankbot', 'Танк-молот', 'Боевой шаблон: бронегусеницы, купол и молот сверху. Очень живучий.', 'Танк-молот', '#64748B',
-        { chassis: 'plate', motors: 'tt', drive: 'trackHeavy', power: 'lipo2s1000', brain: 'nano', driver: 'l298n', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge2', weapon: 'hammer', switch: 'switch', start: 'startmod', shell: 'shellDome' },
-        ['ballast'], [{ id: 'anchor', trigger: 'edge' }, { id: 'ram', trigger: 'push' }], 'counter', 45, 'bear'),
-      mk('shockbot', 'Шокер', 'Боевой шаблон: быстрый робот с большими колёсами и шокером. Оглушает и добивает.', 'Шокер', '#FACC15',
-        { chassis: 'carbon', motors: 'n20fast', drive: 'wheelBig60', power: 'lipo', brain: 'nano', driver: 'tb6612', sensor: 'vl53', line: 'tcrt:2', front: 'wedgeRubber', weapon: 'shocker', switch: 'switch', start: 'startmod', shell: 'shellCage' },
-        ['cap', 'mpu'], [{ id: 'dash', trigger: 'see' }, { id: 'retreat', trigger: 'edge' }], 'zigzag', 65, 'bolt'),
-      mk('discbot', 'Диск-убийца', 'Боевой шаблон: горизонтальный диск с мощным уроном, но с отдачей. Ищет соперника по следу.', 'Диск-убийца', '#A855F7',
+      mk('lastchance', 'Камикадзе', 'Острая тактика: «Таран» и «Отскок». Бьёт на скорости и отпрыгивает от края.', 'Камикадзе', '#D9482B',
+        { chassis: 'plate', motors: 'n20fast', drive: 'wheelPU', power: 'lipo3', brain: 'stm32', driver: 'tb6612', sensor: 'vl53', line: 'qre:2', front: 'wedge', switch: 'switch', start: 'startmod' },
+        ['cap', 'mpu', 'fuse'], [{ id: 'ram', trigger: 'start' }, { id: 'retreat', trigger: 'edge' }], 'charge', 65, 'flame'),
+      mk('discbot', 'Диск-убийца', 'Боевой шаблон: горизонтальный диск с мощным уроном, но с отдачей. Ищет соперника по следу.', 'Диск-убийца', '#FF6A3D',
         { chassis: 'plate', motors: 'n20mid', drive: 'wheelFoam', power: 'lipo3', brain: 'nano', driver: 'tb6612', sensor: 'sharp', line: 'tcrt:2', front: 'wedge', weapon: 'discSpinner', switch: 'switch', start: 'startmod', shell: 'shellRound' },
         ['cap', 'heatsink'], [{ id: 'dash', trigger: 'see' }, { id: 'retreat', trigger: 'edge' }], 'hunter', 60, 'shark'),
-      mk('flipperbot', 'Подкидыватель', 'Боевой шаблон: клин плюс подкидыватель. Оружие работает только в режиме «Бой роботов», а в обычном сумо это просто быстрый робот с клином.', 'Подбрасыватель', '#FBBF24',
+      mk('vspinner', 'Вертикальник', 'Боевой шаблон: вертикальный спиннер подбрасывает и калечит соперника. Тяжёлый бронекорпус держит отдачу.', 'Вертикальник', '#9AA8BD',
+        { chassis: 'plate', motors: 'tt', drive: 'wheelFoam', power: 'nimh', brain: 'nano', driver: 'l298n', sensor: 'sharp', line: 'tcrt:2', front: 'wedge', weapon: 'vertSpinner', switch: 'switch', start: 'startmod', shell: 'shellArmor' },
+        ['fuse'], [{ id: 'ram', trigger: 'push' }, { id: 'shield', trigger: 'push' }], 'charge', 60, 'wolf'),
+      mk('flipperbot', 'Подкидыватель', 'Боевой шаблон: клин плюс подкидыватель. Оружие работает только в режиме «Бой роботов», а в обычном сумо это просто быстрый робот с клином.', 'Подбрасыватель', '#FFD08A',
         { chassis: 'plate', motors: 'n20mid', drive: 'wheelFoam', power: 'lipo2s1000', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge', weapon: 'flipper', switch: 'switch', start: 'startmod', shell: 'shellRound' },
         ['cap', 'heatsink'], [{ id: 'dash', trigger: 'see' }, { id: 'retreat', trigger: 'edge' }], 'flipper', 50, 'bolt'),
-      mk('drummer', 'Барабанщик', 'Боевой шаблон: барабан и тяжёлый корпус. Барабан действует только в режиме «Бой роботов».', 'Барабанщик', '#A3E635',
-        { chassis: 'plate', motors: 'tt', drive: 'wheelSil', power: 'nimh', brain: 'nano', driver: 'l298n', sensor: 'sharp', line: 'tcrt:2', front: 'wedge', weapon: 'drumFront', switch: 'switch', start: 'startmod', shell: 'shellArmor' },
-        ['ballast', 'fuse'], [{ id: 'ram', trigger: 'push' }, { id: 'anchor', trigger: 'edge' }], 'rush', 45, 'shark')
+      mk('flamer', 'Огнемётчик', 'Боевой шаблон: огнемёт на дистанции и бронекорпус. Только режим «Бой роботов».', 'Огнемётчик', '#FF9B6B',
+        { chassis: 'plate', motors: 'n20mid', drive: 'wheelSil', power: 'lipo2s1000', brain: 'nano', driver: 'tb6612', sensor: 'hcsr04', line: 'tcrt:2', front: 'wedge', weapon: 'flamethrower', switch: 'switch', start: 'startmod', shell: 'shellRam' },
+        ['cap'], [{ id: 'retreat', trigger: 'edge' }, { id: 'dash', trigger: 'see' }], 'patrol', 55, 'fox')
     );
   })();
   /* ---------- Hisob-kitob ---------- */
@@ -259,8 +218,26 @@ window.Garage = (function () {
   }
 
   /* ---------- Сохранение ---------- */
-  function loadAll() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.robots)) return d; } catch (e) { } return { v: 1, robots: [] }; }
-  function saveAll(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+  /* Saqlangan yozuvni tekshiradi: buzilgan yoki eski versiyadan qolgan ma'lumot sahifani qulatmasin */
+  function sane(r) {
+    if (!r || typeof r !== 'object' || typeof r.id !== 'string' || !r.slots || typeof r.slots !== 'object') return null;
+    for (const k of Object.keys(r.slots)) { const sl = SLOTS.find(x => x.id === k); if (!sl || !sl.opts.includes(r.slots[k])) delete r.slots[k]; }
+    r.name = String(r.name || 'Робот').slice(0, 24);
+    if (!/^#[0-9a-f]{6}$/i.test(r.color)) r.color = '#FF6A3D';
+    r.extras = (Array.isArray(r.extras) ? r.extras : []).filter(e => typeof e === 'string' && P(e));
+    r.stickers = (Array.isArray(r.stickers) ? r.stickers : []).filter(t => t && typeof t.id === 'string' && Array.isArray(t.p) && Array.isArray(t.n) && t.p.length >= 3 && t.n.length >= 3);
+    r.abilities = (Array.isArray(r.abilities) ? r.abilities : []).filter(a => a && typeof a.id === 'string');
+    if (!r.brain || !own(STRATS, r.brain.strategy)) r.brain = { strategy: 'charge', attack: 45 };
+    if (!Array.isArray(r.history)) r.history = [];
+    if (r.offsets && (typeof r.offsets !== 'object' || Array.isArray(r.offsets))) delete r.offsets;
+    return r;
+  }
+  function loadAll() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.robots)) { d.robots = d.robots.map(sane).filter(Boolean); return d; } } catch (e) { } return { v: 1, robots: [] }; }
+  function saveAll(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); return true; }
+    /* joy yetmasa — rasm keshi (qayta chizsa bo'ladigan ma'lumot) o'chiriladi va yana bir marta urinib ko'riladi */
+    catch (e) { try { localStorage.removeItem(THUMB_KEY); store = {}; localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (_) { return false; } }
+  }
   const strip = (spec) => { const c = JSON.parse(JSON.stringify(spec)); delete c.history; return c; };
   function list() { return loadAll().robots.sort((a, b) => b.updated - a.updated); }
   function get(id) { return loadAll().robots.find(r => r.id === id) || null; }
@@ -269,7 +246,9 @@ window.Garage = (function () {
     const copy = strip(spec); copy.updated = now;
     const prev = i >= 0 ? d.robots[i] : null;
     copy.history = prev ? (prev.history || []) : [];
-    if (snapshot) { copy.history.unshift({ at: now, label: label || 'Saqlandi', spec: strip(copy) }); copy.history = copy.history.slice(0, 10); }
+    /* o'zgarmagan robot qayta saqlansa, tarixga yangi nusxa qo'shilmaydi: aks holda 10 ta bir xil yozuv eski versiyalarni siqib chiqarardi */
+    const sameAs = (h) => { if (!h || !h.spec) return false; const a = strip(copy), b = strip(h.spec); delete a.updated; delete b.updated; return JSON.stringify(a) === JSON.stringify(b); };
+    if (snapshot && !sameAs(copy.history[0])) { copy.history = [{ at: now, label: label || 'Saqlandi', spec: strip(copy) }].concat(copy.history).slice(0, 10); }
     if (i >= 0) d.robots[i] = copy; else d.robots.push(copy);
     const ok = saveAll(d); spec.updated = now; spec.history = copy.history;
     return ok;
@@ -277,21 +256,22 @@ window.Garage = (function () {
   function remove(id) { const d = loadAll(); d.robots = d.robots.filter(r => r.id !== id); saveAll(d); }
   function duplicate(id) { const s = get(id); if (!s) return null; const c = strip(s); c.id = blank().id; c.name = s.name + ' (копия)'; c.created = c.updated = Date.now(); c.history = []; save(c, { label: 'Копия olindi' }); return c; }
   function saveDraft(spec) { try { localStorage.setItem(DRAFT, JSON.stringify(strip(spec))); } catch (e) { } }
-  function loadDraft() { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch (e) { return null; } }
+  function loadDraft() { try { return sane(JSON.parse(localStorage.getItem(DRAFT))); } catch (e) { return null; } }
   function exportCode(spec) { const j = JSON.stringify(strip(Object.assign({}, spec, { history: [] }))); return 'SUMO1:' + btoa(unescape(encodeURIComponent(j))); }
   function importCode(code) {
     const m = String(code || '').replace(/\s+/g, '').match(/^SUMO1:([A-Za-z0-9+/=]+)$/); if (!m) throw new Error("Неверный код: он должен начинаться с SUMO1:");
     let s; try { s = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { throw new Error("Код повреждён: проверьте, что он скопирован целиком."); }
     if (!s || typeof s !== 'object' || !s.slots) throw new Error("В коде не найден робот.");
-    const c = Object.assign(blank(), { name: String(s.name || 'Import').slice(0, 24), color: /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#F97316' });
+    const c = Object.assign(blank(), { name: String(s.name || 'Import').slice(0, 24), color: /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#FF6A3D' });
     for (const sl of SLOTS) { const v = s.slots[sl.id]; if (v && sl.opts.includes(v)) c.slots[sl.id] = v; }
     c.extras = (Array.isArray(s.extras) ? s.extras : []).filter(e => P(e)).slice(0, 12);
-    c.stickers = (Array.isArray(s.stickers) ? s.stickers : []).filter(t => Parts3D.STICKERS.some(x => x.id === t.id) && Array.isArray(t.p) && Array.isArray(t.n)).slice(0, 12)
-      .map(t => ({ id: t.id, p: t.p.slice(0, 3).map(Number), n: t.n.slice(0, 3).map(Number), s: Math.min(4, Math.max(1, +t.s || 2.4)) }));
+    const num = (x, lim) => Math.max(-lim, Math.min(lim, Number.isFinite(+x) ? +x : 0));
+    c.stickers = (Array.isArray(s.stickers) ? s.stickers : []).filter(t => t && Parts3D.STICKERS.some(x => x.id === t.id) && Array.isArray(t.p) && Array.isArray(t.n) && t.p.length >= 3 && t.n.length >= 3).slice(0, 12)
+      .map(t => ({ id: t.id, p: t.p.slice(0, 3).map(x => num(x, 8)), n: t.n.slice(0, 3).map(x => num(x, 1)), s: Math.min(4, Math.max(1, +t.s || 2.4)), r: num(t.r, 7) })).filter(t => t.n.some(x => x));
     c.offsets = {};
     if (s.offsets && typeof s.offsets === 'object') for (const k of Object.keys(s.offsets).slice(0, 40)) { const o = s.offsets[k]; if (/^[A-Za-z0-9]{1,20}$/.test(k) && Array.isArray(o)) c.offsets[k] = [0, 1, 2, 3].map(i => Math.max(-8, Math.min(8, +o[i] || 0))); }
-    c.abilities = (Array.isArray(s.abilities) ? s.abilities : []).filter(a => a && window.Abilities && Abilities.byId(a.id)).slice(0, 2).map(a => ({ id: a.id, trigger: Abilities.TRIGGERS[a.trigger] ? a.trigger : Abilities.byId(a.id).def }));
-    if (s.brain && STRATS[s.brain.strategy]) c.brain = { strategy: s.brain.strategy, attack: Math.min(70, Math.max(10, +s.brain.attack || 45)) };
+    c.abilities = (Array.isArray(s.abilities) ? s.abilities : []).filter(a => a && window.Abilities && Abilities.byId(a.id)).slice(0, 2).map(a => ({ id: a.id, trigger: own(Abilities.TRIGGERS, a.trigger) ? a.trigger : Abilities.byId(a.id).def }));
+    if (s.brain && own(STRATS, s.brain.strategy)) c.brain = { strategy: s.brain.strategy, attack: Math.min(70, Math.max(10, +s.brain.attack || 45)) };
     return c;
   }
 
@@ -308,25 +288,6 @@ window.Garage = (function () {
   };
   const EXTRA_KIND = { magnet: 'bottom', caster: 'bottom', solar: 'top', propeller: 'top', fan: 'top', ledstrip: 'top', speaker: 'top', pump: 'back', aapack: 'back', bat9v: 'back', breadboard: 'top', camera: 'top', l298n: 'top', esp32: 'top', lipo: 'back', track: 'back', wheel: 'back', n20: 'deck', coreless: 'deck', servo: 'top', plate: 'top', wedge: 'back', blade: 'back', shell: 'top', screws: 'deck', jumpers: 'deck', ballast: 'bottom', carbon: 'top', antenna: 'top', flash: 'top', eyes8x8: 'top', rpi: 'top', shellStealth: 'top', tcs: 'bottom', qre: 'bottom', aqpump: 'back', powerbank: 'back', cell18650: 'back', lipo1: 'back', lipo3: 'back', microsw: 'back', mecanum: 'back', wheel40: 'back', wheelPU: 'back', wedge2: 'back', bumper: 'back', n20fast: 'deck', n20power: 'deck' };
 
-  function shellAlt(kind, color) {
-    const U = Parts3D.util, T = THREE; const o = { shellRound: [9.8, 3.0, 9.8, 2.2, 0.0, 1], shellArmor: [9.8, 3.0, 9.8, 0.3, 0.7, 1], shellLite: [9.8, 2.2, 9.8, 0.8, 0.0, 0.5], shellRam: [9.8, 3.4, 9.8, 0.5, 0.8, 1], shellSpike: [9.8, 3.0, 9.8, 0.4, 0.7, 1], shellDome: [9.8, 3.6, 9.8, 3.2, 0.6, 1], shellCage: [9.8, 3.0, 9.8, 0.5, 0.6, 0.45] }[kind];
-    const m = new T.MeshPhysicalMaterial({ color, roughness: kind === 'shellArmor' ? 0.35 : 0.5, metalness: o[4], clearcoat: 0.25, transparent: o[5] < 1, opacity: o[5] });
-    const mesh = U.rbox(o[0], o[1], o[2], o[3], m); Parts3D.decorShell(kind, mesh, o[1]); return mesh;
-  }
-  function shellMesh(color) {
-    const U = Parts3D.util, T = THREE, c = U.canvas(512, 512), x = c.getContext('2d');
-    x.fillStyle = color; x.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 512; i += 4) { x.fillStyle = 'rgba(0,0,0,0.07)'; x.fillRect(0, i, 512, 1.5); }
-    const m = new T.MeshPhysicalMaterial({ map: U.tex(c), roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 });
-    return U.rbox(9.8, 3.0, 9.8, 0.8, m);
-  }
-
-  function stealthMesh(color) {
-    const T = THREE, U = Parts3D.util, sh = new T.Shape(); sh.moveTo(-4.9, 0); sh.lineTo(4.9, 0); sh.lineTo(3.2, 3.0); sh.lineTo(-3.6, 3.0); sh.closePath();
-    const geo = new T.ExtrudeGeometry(sh, { depth: 9.8, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 }); geo.translate(0, 0, -4.9);
-    const c = U.canvas(256, 256), x = c.getContext('2d'); x.fillStyle = color; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 4) { x.fillStyle = 'rgba(0,0,0,0.07)'; x.fillRect(0, i, 256, 1.5); }
-    const m = new T.Mesh(geo, new T.MeshPhysicalMaterial({ map: U.tex(c), roughness: 0.6, clearcoat: 0.2 })); m.castShadow = true; m.receiveShadow = true; return m;
-  }
   function build3D(spec, opt = {}) {
     Parts3D.init(); const T = THREE, U = Parts3D.util;
     const root = new T.Group(), items = {}, s = spec.slots;
@@ -388,9 +349,12 @@ window.Garage = (function () {
     // korpus
     let shellH = null;
     if (s.shell) {
-      const sh = s.shell === 'shellStealth' ? stealthMesh(spec.color || '#2b2f36') : ['shellRound', 'shellArmor', 'shellLite', 'shellRam', 'shellSpike', 'shellDome', 'shellCage'].includes(s.shell) ? shellAlt(s.shell, spec.color || '#F97316') : shellMesh(spec.color || '#F97316'); sh.scale.set(0.776, 1.4, 1);
+      /* qora karbon korpus, robot rangi — chiziq va belgilarda (Parts3D.shellBody) */
+      const sh = Parts3D.shellBody(s.shell, spec.color || '#FF6A3D', 0.776, 1.4); sh.scale.set(0.776, 1.4, 1);
       shellH = new T.Group(); shellH.add(sh); shellH.position.set(-1.1, 1.0, 0); shellH.userData = { key: 'shell', part: 'shell' };
-      sh.traverse(m => { m.userData.key = 'shell'; m.userData.isShell = true; });
+      /* materiallar har bir robot uchun alohida nusxa: bezak detallari (boltlar, tikanlar) umumiy Parts3D materiallaridan foydalanadi,
+         shaffof rejim esa ularni butun saytdagi detallar uchun shaffof qilib qo'yardi */
+      sh.traverse(m => { m.userData.key = 'shell'; m.userData.isShell = true; if (m.isMesh) { m.material = m.material.clone(); m.material.userData.op = m.material.opacity; } });
       root.add(shellH); items.shell = shellH;
       for (const st of spec.stickers || []) addSticker(shellH, st);
     }
@@ -402,15 +366,18 @@ window.Garage = (function () {
       if (o[3]) hld.children[0].rotation.y += +o[3];
     }
     // o'lcham (korpus va stikerlarsiz)
+    /* effektlar (masalan, olov purkagichning alangasi) o'lchashda hisobga olinmaydi: aks holda robot "o'lchamga sig'maydi" deb chiqardi */
+    const fxs = []; root.traverse(o => { if (o.userData.fx && o.parent) fxs.push([o, o.parent]); }); fxs.forEach(([o, par]) => par.remove(o));
     const bb = new T.Box3();
     for (const k in items) { if (k === 'shell') continue; bb.expandByObject(items[k]); }
     if (shellH) bb.expandByObject(shellH.children[0]);
+    fxs.forEach(([o, par]) => par.add(o));
     const size = bb.isEmpty() ? { x: 0, y: 0, z: 0 } : { x: bb.max.x - bb.min.x, y: bb.max.y - bb.min.y, z: bb.max.z - bb.min.z };
     // simlar
     const wires = new T.Group(); root.add(wires);
     if (opt.wires !== false) buildWires(wires, items);
     return { root, items, shell: shellH, size, wires,
-      setShellMode(mode) { if (!shellH) return; shellH.children[0].traverse(m => { if (m.isMesh) { m.material.transparent = mode !== 'solid'; m.material.opacity = mode === 'solid' ? 1 : 0.2; m.material.depthWrite = mode === 'solid'; m.castShadow = mode === 'solid'; } }); },
+      setShellMode(mode) { if (!shellH) return; shellH.children[0].traverse(m => { if (m.isMesh) { const solid = mode === 'solid', op = m.material.userData.op == null ? 1 : m.material.userData.op, tr = !solid || op < 1; if (m.material.transparent !== tr) { m.material.transparent = tr; m.material.needsUpdate = true; } m.material.opacity = solid ? op : 0.2; m.material.depthWrite = solid && op >= 1; m.castShadow = solid; } }); },
     };
   }
 
@@ -441,32 +408,76 @@ window.Garage = (function () {
   }
 
   /* ---------- Rasm (thumbnail) ---------- */
-  let tr = null, ts = null, tc = null; const thumbCache = new Map();
+  /* Bitta rasm ≈ 0,3 s (birinchisi — bir necha soniya: shaderlar tayyorlanadi), shuning uchun:
+     — tayyor shablonlar rasmi oldindan chizilgan fayl (img/tpl/*.webp, scripts/garage-thumbs.mjs);
+     — saqlangan robotlar rasmi brauzer xotirasida keshlanadi va navbat bilan, sahifani to'xtatmasdan chiziladi. */
+  const THUMB_VER = 4, THUMB_KEY = 'sumoarena-thumbs-v' + THUMB_VER, THUMB_MAX = 16;
+  let tr = null, ts = null, tc = null, stage = null; const thumbCache = new Map();
+  let store = null;
+  const thumbStore = () => { if (!store) { try { store = JSON.parse(localStorage.getItem(THUMB_KEY)) || {}; } catch (e) { store = {}; } } return store; };
+  const hash = (str) => { let a = 2166136261, b = 5381; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) + c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+  const thumbKey = (spec, w) => JSON.stringify([spec.slots, spec.extras, spec.stickers, spec.color, spec.offsets || 0]) + (w && w !== 640 ? '@' + w : '');
+  function remember(k, url) {
+    const st = thumbStore(); st[k] = [Date.now(), url];
+    const ks = Object.keys(st); if (ks.length > THUMB_MAX) ks.sort((p, q) => st[p][0] - st[q][0]).slice(0, ks.length - THUMB_MAX).forEach(x => delete st[x]);
+    try { localStorage.setItem(THUMB_KEY, JSON.stringify(st)); } catch (e) { store = {}; try { localStorage.removeItem(THUMB_KEY); } catch (_) { } }
+  }
+  /* Keshdagi rasm (bo'lsa) — 3D chizmasdan, darhol */
+  function thumbCached(spec, w) {
+    const key = thumbKey(spec, w); if (thumbCache.has(key)) return thumbCache.get(key);
+    const hit = thumbStore()[hash(key)]; if (hit) { thumbCache.set(key, hit[1]); return hit[1]; }
+    return undefined;
+  }
   function thumb(spec, w = 640, h = 480) {
-    const key = JSON.stringify([spec.slots, spec.extras, spec.stickers, spec.color]);
-    if (thumbCache.has(key)) return thumbCache.get(key);
-    const T = THREE;
-    if (!tr) { tr = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); tr.setPixelRatio(1); ts = new T.Scene(); Parts3D.studio(tr, ts); tc = new T.PerspectiveCamera(30, 4 / 3, 0.1, 400); }
+    const key = thumbKey(spec, w), old = thumbCached(spec, w);
+    if (old !== undefined) return old;
+    const T = THREE; thumbGL();
     tr.setSize(w, h); tc.aspect = w / h; tc.updateProjectionMatrix();
     const r = build3D(spec, { wires: false }); ts.add(r.root);
     const b = new T.Box3().setFromObject(r.root);
-    if (b.isEmpty()) { ts.remove(r.root); return null; }
+    if (b.isEmpty()) { ts.remove(r.root); thumbCache.set(key, null); return null; }
     const c = b.getCenter(new T.Vector3()), sp = b.getBoundingSphere(new T.Sphere());
-    const d = sp.radius / Math.sin(T.MathUtils.degToRad(15)) * 1.12, dir = new T.Vector3(1.0, 0.72, 1.05).normalize();
-    tc.position.copy(c).addScaledVector(dir, d); tc.lookAt(c); tr.render(ts, tc);
-    const url = tr.domElement.toDataURL('image/png'); ts.remove(r.root);
-    r.root.traverse(o => { if (o.geometry) o.geometry.dispose(); });
-    thumbCache.set(key, url); return url;
+    stage.position.set(c.x, 0, c.z); stage.scale.setScalar(Math.max(b.max.x - b.min.x, b.max.z - b.min.z) * 0.63);
+    const d = sp.radius / Math.sin(T.MathUtils.degToRad(15)) * 0.98, dir = new T.Vector3(1.0, 0.72, 1.05).normalize();
+    c.y *= 0.72; tc.position.copy(c).addScaledVector(dir, d); tc.lookAt(c); stage.visible = true; tr.render(ts, tc);
+    let url = tr.domElement.toDataURL('image/webp', 0.9); if (url.indexOf('data:image/webp') !== 0) url = tr.domElement.toDataURL('image/png');
+    ts.remove(r.root); freeTree(r.root);
+    thumbCache.set(key, url); if (w === 640) remember(hash(key), url); return url;
   }
+  function thumbGL() {
+    const T = THREE; if (tr) return;
+    {
+      tr = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); tr.setPixelRatio(1); ts = new T.Scene(); Parts3D.studio(tr, ts); tc = new T.PerspectiveCamera(30, 4 / 3, 0.1, 400);
+      /* aylana sahna: robot ostidagi ingichka halqa (arena va dars sahnalaridagi kabi) */
+      stage = new T.Group();
+      const ring = (r0, r1, op) => { const m = new T.Mesh(new T.RingGeometry(r0, r1, 72), new T.MeshBasicMaterial({ color: 0xE8EEF7, transparent: true, opacity: op, depthWrite: false, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.y = 0.02; stage.add(m); };
+      ring(0, 1, 0.045); ring(0.985, 1, 0.5); ring(1.07, 1.078, 0.22); ts.add(stage);
+    }
+  }
+  /* Rasmni <img> ga qo'yadi: keshda bo'lsa darhol, bo'lmasa navbat bilan (har kadrda ko'pi bilan bitta robot) */
+  const thumbQueue = []; let thumbBusy = false;
+  function thumbInto(img, spec, onEmpty, w = 640) {
+    const put = (u) => { if (u) img.src = u; else if (onEmpty) onEmpty(); };
+    const hit = thumbCached(spec, w); if (hit !== undefined) { put(hit); return; }
+    thumbQueue.push([img, spec, put, w]); if (thumbBusy) return; thumbBusy = true;
+    const next = () => {
+      let job; while ((job = thumbQueue.shift()) && !job[0].isConnected);
+      if (!job) { thumbBusy = false; return; }
+      try { job[2](thumb(job[1], job[3], Math.round(job[3] * 0.75))); } catch (e) { console.error(e); }
+      setTimeout(() => requestAnimationFrame(next), 60);
+    };
+    setTimeout(() => requestAnimationFrame(next), 120);
+  }
+  const tplThumb = (key) => '/sumolab/img/tpl/' + key + '.webp?v=' + THUMB_VER;
   const partThumbs = {};
   function partThumb(id) {
     if (partThumbs[id]) return partThumbs[id];
-    const T = THREE; if (!tr) thumb(blank());
-    tr.setSize(400, 300); tc.aspect = 4 / 3; tc.updateProjectionMatrix();
+    const T = THREE; thumbGL();
+    stage.visible = false; tr.setSize(400, 300); tc.aspect = 4 / 3; tc.updateProjectionMatrix();
     const g = Parts3D.build(id); ts.add(g);
     const b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()), sp = b.getBoundingSphere(new T.Sphere());
     tc.position.copy(c).addScaledVector(new T.Vector3(0.95, 0.75, 1.15).normalize(), sp.radius / Math.sin(T.MathUtils.degToRad(15)) * 1.2); tc.lookAt(c); tr.render(ts, tc);
-    partThumbs[id] = tr.domElement.toDataURL('image/png'); ts.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    partThumbs[id] = tr.domElement.toDataURL('image/png'); ts.remove(g); freeTree(g);
     return partThumbs[id];
   }
 
@@ -497,7 +508,8 @@ window.Garage = (function () {
     ro.observe(canvas);
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(canvas);
     const v = { renderer, scene, cam, orb, studio, onFrame: null, onClick: o.onClick || null, locked: false,
-      focus(tg, r, th, ph) { goal.tg.set(...tg); goal.r = r; goal.th = th ?? orb.th; goal.ph = ph ?? orb.ph; goal.on = true; },
+      /* burchak eng qisqa yo'l bilan: avtomatik aylanishdan keyin kamera bir necha marta orqaga aylanib ketmasin */
+      focus(tg, r, th, ph) { goal.tg.set(...tg); goal.r = r; goal.th = th == null ? orb.th : orb.th + Math.atan2(Math.sin(th - orb.th), Math.cos(th - orb.th)); goal.ph = ph ?? orb.ph; goal.on = true; },
       raycast(e, objs) { const b = canvas.getBoundingClientRect(); const m = new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); const rc = new T.Raycaster(); rc.setFromCamera(m, cam); return rc.intersectObjects(objs, true); },
       project(p) { const q = p.clone().project(cam); return { x: (q.x + 1) / 2 * canvas.clientWidth, y: (1 - q.y) / 2 * canvas.clientHeight, z: q.z }; },
       apply,
@@ -519,11 +531,25 @@ window.Garage = (function () {
     apply(); requestAnimationFrame(loop);
     return v;
   }
+  /* Sahnadan olingan modelning videoxotirasini bo'shatadi: geometriya va teksturalar. Materiallar qoladi — ularning bir qismi
+     Parts3D da umumiy, o'chirilsa shaderlar qayta tayyorlanardi; tekstura keyin kerak bo'lsa, o'zi qayta yuklanadi */
+  function freeTree(o) { o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => { if (m.map && !m.map.userData.shared) m.map.dispose(); }); }); }
+  /* Robotning haqiqiy o'lchami (sm): qoidaga moslikni garaj va turnir ham ustaxonadagi kabi tekshirishi uchun. Natija eslab qolinadi */
+  const sizeCache = new Map();
+  function sizeOf(spec) {
+    const key = JSON.stringify([spec.slots, spec.extras, spec.offsets || 0]);
+    if (sizeCache.has(key)) return sizeCache.get(key);
+    let size = null; try { const b = build3D(spec, { wires: false }); size = b.size; freeTree(b.root); } catch (e) { /* o'lchab bo'lmadi — o'lcham tekshirilmaydi */ }
+    if (sizeCache.size > 300) sizeCache.clear();
+    sizeCache.set(key, size); return size;
+  }
+  /* Korpus tomining balandligi (korpus ushlagichi koordinatasida, sm): stikerlar shu yuzada turadi */
+  const shellTop = (kind) => ({ shellLite: 2.2, shellRam: 3.4, shellDome: 3.6 }[kind] || 3.0) * 1.4 + 0.01;
   function disposeTree(o) { o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => { if (m.map && !m.map.userData.shared) m.map.dispose(); m.dispose(); }); }); }
 
   /* Готовые соперники для арены */
   const BOTS = TEMPLATES.filter(t => t.key !== 'empty').map(t => { const s = t.make(); s.id = 'bot-' + t.key; s.bot = true; return s; });
 
-  return { SLOTS, STRATS, COLORS, TEMPLATES, BOTS, optPart, optCount, blank, mass, analyze, simConfig, list, get, save, remove, duplicate, saveDraft, loadDraft, exportCode, importCode, build3D, addSticker, thumb, partThumb, toast, fmtDate, viewer, disposeTree };
+  return { SLOTS, STRATS, COLORS, TEMPLATES, BOTS, optPart, optCount, blank, mass, analyze, simConfig, list, get, save, remove, duplicate, saveDraft, loadDraft, exportCode, importCode, build3D, addSticker, shellTop, sizeOf, freeTree, thumb, thumbInto, tplThumb, partThumb, toast, fmtDate, viewer, disposeTree };
 })();
 

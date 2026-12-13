@@ -6469,9 +6469,9 @@
  },
  {
   "src": "Detallarni o'zingiz joylashtiring: sudrang или tanlab, tugmalar bilan suring (0,5 sm qadam). Робот 10 × 10 sm dan chiqmasligi требуется — hakam tekshiruvi o'lchamni o'lchaydi.",
-  "ru": "Расставьте детали сами: перетаскивайте их или выберите и двигайте кнопками (шаг 0,5 см). Робот не должен выходить за пределы 10 × 10 см — судья при проверке измерит размер.",
-  "uz": "Detallarni o'zingiz joylashtiring: sudrang yoki tanlab, tugmalar bilan suring (0,5 sm qadam). Robot 10 × 10 sm dan chiqmasligi kerak — hakam tekshiruvi o'lchamni o'lchaydi.",
-  "en": "Place the parts yourself: drag them, or select one and move it with the buttons (0.5 cm step). The robot must fit within 10 × 10 cm — the judge's check measures the size."
+  "ru": "Расставьте детали сами: перетаскивайте их или выберите и двигайте кнопками (шаг 0,5 см). Робот не должен выходить за пределы 15 × 15 см — судья при проверке измерит размер.",
+  "uz": "Detallarni o'zingiz joylashtiring: sudrang yoki tanlab, tugmalar bilan suring (0,5 sm qadam). Robot 15 × 15 sm dan chiqmasligi kerak — hakam tekshiruvi o'lchamni o'lchaydi.",
+  "en": "Place the parts yourself: drag them, or select one and move it with the buttons (0.5 cm step). The robot must fit within 15 × 15 cm — the judge's check measures the size."
  },
  {
   "src": "Oldinga",

@@ -147,7 +147,10 @@
 
     const gov = SumoPerf.governor(renderer, scene);
     const api = { scene, camera, renderer, platter, R, spin: true };
+    /* sahna ekranda ko'rinmayotganda (pastdagi matn o'qilayotganda) chizilmaydi — kuchsiz videokartada sahifa aylantirish silliq qoladi */
+    let visible = true; const io = new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }); io.observe(el);
     const stop = UI.loop((dt, t) => {
+      if (!visible) return;
       clock += dt;
       if (intro) {
         intro.k += dt / 1.25; const e = easeOut(intro.k);
@@ -184,9 +187,10 @@
           orb.target.set(...tg); goal.target.set(...tg); return;
         }
         intro = null;
-        goal.target.set(...tg); goal.r = r; goal.theta = theta ?? orb.theta; goal.phi = phi ?? orb.phi; tweening = true;
+        goal.target.set(...tg); goal.r = r; goal.theta = theta == null ? orb.theta : orb.theta + Math.atan2(Math.sin(theta - orb.theta), Math.cos(theta - orb.theta)); goal.phi = phi ?? orb.phi; tweening = true;
       },
       dispose() {
+        io.disconnect();
         stop(); ro.disconnect(); el.classList.remove('v3-stage');
         scene.traverse(o => {
           if (o.geometry) o.geometry.dispose();
@@ -601,7 +605,7 @@
       const sDps = bar('Урон в секунду', CSS.accent), sSelf = bar('Отдача по себе', CSS.bad), sHp = bar('Прочность детали', CSS.ok), sMass = bar('Масса', CSS.steel);
       const desc = h('p', null, ''), tip = h('p', { style: 'color:var(--muted)' }, '');
       const show = (i) => {
-        idx = i; const w = W[i], p = Parts3D.byId(w[0]); if (cur) v.platter.remove(cur);
+        idx = i; const w = W[i], p = Parts3D.byId(w[0]); if (cur) { v.platter.remove(cur); Garage.freeTree(cur); } /* oldingi qurol modeli xotiradan bo'shatiladi */
         /* detal stol markaziga qo'yiladi va yuqoridan "tushib" joylashadi */
         cur = p.build(); cur.scale.setScalar(2.2);
         const bb = new THREE.Box3().setFromObject(cur), cc = bb.getCenter(new THREE.Vector3());
@@ -721,7 +725,31 @@
         ['hunter', 'Охотник', "Запоминает сторону, где видел соперника, и разворачивается туда. Полезно после потери цели за колонной."],
       ];
       const t1 = h('h4', null, S[0][1]), p1 = h('p', null, S[0][2]);
-      viz.append(card('Стратегия', seg({ options: S.map(s => [s[0], s[1]]), value: S[0][0], onChange: v => { const s = S.find(q => q[0] === v); t1.textContent = s[1]; p1.textContent = s[2]; } }).el, t1, p1));
+      /* Sahna: tanlangan strategiyaning jonli namoyishi — jang arenasida (ustunlar, rampalar, olov) yuqoridan ko'rinish.
+         Olovrang robot tanlangan strategiya bilan, oq raqib to'g'ridan hujum bilan harakat qiladi; jang tugagach, yangisi boshlanadi */
+      const cv = UI.canvas(viz), P = UI.viz.P, trn = (x) => (window.SumoI18n && SumoI18n.tr ? SumoI18n.tr(x) : x);
+      const MAP = { obst: [{ x: -53, y: -53, r: 7 }, { x: 53, y: -53, r: 7 }, { x: -53, y: 53, r: 7 }, { x: 53, y: 53, r: 7 }, { x: 0, y: 0, r: 9 }],
+        ramps: [{ x: -95, y: 0, dx: 1, dy: 0, len: 25, wid: 22 }, { x: 95, y: 0, dx: -1, dy: 0, len: 25, wid: 22 }, { x: 0, y: -98, dx: 0, dy: 1, len: 25, wid: 22 }, { x: 0, y: 98, dx: 0, dy: -1, len: 25, wid: 22 }],
+        vents: [{ x: -63, y: 0, r: 11 }, { x: 63, y: 0, r: 11 }] };
+      const tpl = (key, n) => { const t = Garage.TEMPLATES.find(x => x.key === key); return JSON.parse(JSON.stringify(t ? t.make() : Garage.BOTS[n % Garage.BOTS.length])); };
+      let pick = S[0][0], run = null, seed = 11, live = true, timer = 0;
+      function drawMap(ctx, v) {
+        const X = (x) => v.cx + x * v.sc, Y = (y) => v.cy + y * v.sc;
+        for (const o of MAP.vents) { ctx.fillStyle = UI.viz.rgba(P.accent, 0.16); ctx.strokeStyle = UI.viz.rgba(P.accent, 0.7); ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(X(o.x), Y(o.y), o.r * v.sc, 0, 7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]); }
+        for (const o of MAP.ramps) { ctx.save(); ctx.translate(X(o.x), Y(o.y)); ctx.rotate(Math.atan2(o.dy, o.dx)); const L = o.len * v.sc, W = o.wid * v.sc; ctx.fillStyle = UI.viz.rgba(P.steel, 0.16); ctx.strokeStyle = UI.viz.rgba(P.steel, 0.75); ctx.lineWidth = 1.2; ctx.fillRect(-L / 2, -W / 2, L, W); ctx.strokeRect(-L / 2, -W / 2, L, W);
+          ctx.beginPath(); for (const k of [-0.18, 0.12]) { ctx.moveTo(L * k - 4, -W * 0.22); ctx.lineTo(L * k + 4, 0); ctx.lineTo(L * k - 4, W * 0.22); } ctx.stroke(); ctx.restore(); }
+        for (const o of MAP.obst) { ctx.fillStyle = P.panel2; ctx.strokeStyle = P.ice; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(o.x), Y(o.y), o.r * v.sc, 0, 7); ctx.fill(); ctx.stroke(); }
+      }
+      function start() {
+        if (run) run.stop();
+        const w = Sim.world({ seed: seed++, limit: 40, battle: true, arcade: true, R: 140, trails: true }); Object.assign(w, JSON.parse(JSON.stringify(MAP))); w.spread = true;
+        const sa = tpl('flipperbot', 0); sa.brain = { strategy: pick, attack: 60 };
+        const A = Garage.simConfig(sa, { name: trn(S.find(q => q[0] === pick)[1]), color: P.accent }), B = Garage.simConfig(tpl('bulldozer', 1), { name: trn('Соперник'), color: P.ice });
+        w.robots = [A, B]; Sim.place(w, A, B, 'face'); for (const rb of w.robots) { rb.x *= 3; rb.y *= 2; }
+        run = Sim.runner(cv, w, { speed: 1.5, opt: { cone: true, labels: true, trail: true, lineSensors: false }, extra: { after: drawMap }, onEnd() { clearTimeout(timer); timer = setTimeout(() => { if (live) start(); }, 1800); } });
+      }
+      start();
+      side.append(card('Стратегия', seg({ options: S.map(s => [s[0], s[1]]), value: S[0][0], onChange: v => { const s = S.find(q => q[0] === v); t1.textContent = s[1]; p1.textContent = s[2]; pick = v; start(); } }).el, t1, p1));
       side.append(card('Способности арены', h('ul', null,
         h('li', null, "Огнеупорный экран: 6 с без урона от форсунок и горения."),
         h('li', null, "Разгон для рампы: 2 с скорость ×1,4 и прыжок на 80% сильнее."),
@@ -739,6 +767,7 @@
           h('li', null, "В обычном сумо оружие и арена не действуют."))),
         card('Вопрос', h('div', { class: 'q' }, "Какую стратегию и две способности вы выберете для робота с огнемётом и почему?"))
       );
+      return () => { live = false; clearTimeout(timer); if (run) run.stop(); cv.dispose(); };
     },
   });
   Lessons.add({
@@ -970,7 +999,8 @@
               let vx;
               if (ln.kind === 'wedge') {
                 const slide = Math.min(1, s.t / 0.5);
-                const maxLift = 4 + (40 - ang) * 0.25;
+                /* ko'tarish yon paneldagi hisob bilan bir xil qonun bo'yicha: sin(2a) — 45° da eng katta (avval sahna va raqamlar bir-biriga zid edi) */
+                const maxLift = 3 + 8.5 * Math.sin(2 * ang * Math.PI / 180);
                 s.lift = slide * maxLift;
                 vx = 8 * slide + 1;
                 if (slide < 1) s.x += 6 * dt;
