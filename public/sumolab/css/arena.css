@@ -44,6 +44,14 @@
 .pl-hpt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
 .pl-hpb{height:5px;margin-top:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 .pl-hpb i{display:block;height:100%;width:100%;border-radius:3px;background:var(--ok);transition:width .25s}
+/* kegelring: burchak hisobidagi kegllar (5 ta — raundni yutish uchun yetarli ko'pchilik) */
+.pl-kg{display:flex;align-items:center;gap:9px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.pl-kg .lbl{color:var(--muted)}
+.kg-pips{display:flex;gap:4px}
+.kg-pips i{width:7px;height:13px;border-radius:3.5px 3.5px 2px 2px;border:1.5px solid var(--c);opacity:.4}
+.kg-pips i.on{background:var(--c);opacity:1}
+.pl-kg b{margin-left:auto;font:800 24px/1 var(--display);letter-spacing:-.02em;color:var(--c);animation:kgPop .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kgPop{from{transform:scale(1.7)}to{transform:scale(1)}}
 .pl-stats{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim)}
 .pl-stats span:nth-child(even){color:var(--text);text-align:right}
 .pl-abil{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
@@ -102,7 +110,13 @@
   .ar-top.count .ar-clock{width:80px;height:80px}
   .ar-top.count .ar-clock b{font-size:34px}
   .ar-plate{bottom:8px;padding:8px 10px 8px 14px}
-  .ar-plate.e{left:8px}.ar-plate.w{right:8px}
+  .ar-plate.e{left:8px}.ar-plate.w{right:8px;padding:8px 14px 8px 10px}
+  .pl-kg{gap:6px;margin-top:6px;padding-top:6px}
+  .pl-kg b{font-size:20px}
   .pl-abil{display:none}
   .ar-deck .chk{margin-left:0}
+}
+@media (max-width:560px){
+  .kg-pips{gap:3px}
+  .kg-pips i{width:5px;height:12px}
 }

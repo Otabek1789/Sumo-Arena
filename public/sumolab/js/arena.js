@@ -220,6 +220,38 @@
     F.scan.geometry.dispose(); const geo = new THREE.CircleGeometry(1, 30, -cone, cone * 2); geo.rotateX(-Math.PI / 2); F.scan.geometry = geo;
   }
 
+  /* ---------- Kegelring: kegllar. Rangi — kimniki ekanini bildiradi: kulrang — hech kimniki, olovrang — Sharq, oq — G'arb ---------- */
+  const PIN_COL = [0x7C8696, 0xFF6A3D, 0xE8EEF7];
+  function kegelPins(scene) {
+    const T = THREE, g = new T.Group(); g.visible = false; scene.add(g);
+    const prof = [[0, 0], [1.7, 0], [1.95, 0.45], [2.2, 2.3], [1.95, 4.0], [1.05, 5.5], [0.92, 6.1], [1.3, 7.0], [1.22, 7.8], [0.65, 8.35], [0, 8.5]].map(p => new T.Vector2(p[0], p[1]));
+    const body = new T.LatheGeometry(prof, 28), band = new T.CylinderGeometry(1.06, 1.14, 0.62, 28, 1, true), foot = new T.CylinderGeometry(1.98, 1.98, 0.5, 28, 1, true);
+    const dark = new T.MeshStandardMaterial({ color: 0x14161b, metalness: 0.5, roughness: 0.4 });
+    const spotMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, side: T.DoubleSide, depthWrite: false, toneMapped: false }), spotGeo = new T.RingGeometry(2.55, 2.85, 36);
+    const P = [], axis = new T.Vector3();
+    for (let i = 0; i < 9; i++) {
+      const mat = new T.MeshStandardMaterial({ color: PIN_COL[0], roughness: 0.34, metalness: 0.08, envMapIntensity: 0.7 });
+      const pg = new T.Group(), b = new T.Mesh(body, mat); b.castShadow = true; b.receiveShadow = true; pg.add(b);
+      const nb = new T.Mesh(band, dark); nb.position.y = 5.85; pg.add(nb);
+      const ft = new T.Mesh(foot, dark); ft.position.y = 0.27; pg.add(ft);
+      const spot = new T.Mesh(spotGeo, spotMat); spot.rotation.x = -Math.PI / 2; spot.position.y = RING_Y + 0.03;
+      g.add(pg, spot); P.push({ g: pg, mat, spot, y: RING_Y, vy: 0, tilt: 0, own: 0, seen: false });
+    }
+    function paint(p, own) { p.own = own; p.mat.color.setHex(PIN_COL[own]); p.mat.emissive.setHex(own ? PIN_COL[own] : 0x000000); p.mat.emissiveIntensity = own === 1 ? 0.35 : own === 2 ? 0.22 : 0; }
+    return {
+      g, P, paint,
+      /* kegllarni boshlang'ich joylariga qo'yadi (spots — Sim.kegelSpots natijasi); null — yashiradi */
+      place(spots) {
+        g.visible = !!spots; if (!spots) return;
+        P.forEach((p, i) => { const q = spots[i]; p.y = RING_Y; p.vy = 0; p.tilt = 0; p.seen = false; paint(p, 0); p.g.position.set(q.x, RING_Y, q.y); p.g.quaternion.identity(); p.spot.position.x = q.x; p.spot.position.z = q.y; });
+      },
+      pose(p, x, z) {
+        if (p.tilt > 0) { const d = Math.hypot(x, z) || 1; axis.set(z / d, 0, -x / d); p.g.quaternion.setFromAxisAngle(axis, p.tilt); } else p.g.quaternion.identity();
+        p.g.position.set(x, p.y + Math.sin(p.tilt) * 2.1, z);
+      },
+    };
+  }
+
   /* ---------- Nega победил? ---------- */
   function explain(win, lose, selfOut) {
     const a = win.analysis.stats, b = lose.analysis.stats, n = [];
@@ -257,7 +289,7 @@
       const rimE = new T.DirectionalLight(0xFF7A45, 0.2); rimE.position.set(-150, 90, -50); scene.add(rimE);
       const rimW = new T.DirectionalLight(0xcfe0ff, 0.26); rimW.position.set(150, 90, 50); scene.add(rimW);
       const venue = buildVenue(scene); const fx = sparks(scene), fxCold = sparks(scene, 0xE8EEF7, 0.7), fxHot = sparks(scene, 0xFF6B35, 0.8);
-      const waves = shockwaves(scene), party = confetti(scene);
+      const waves = shockwaves(scene), party = confetti(scene), pins = kegelPins(scene);
       const cam = new T.PerspectiveCamera(36, 1, 0.5, 4000);
       const ro = new ResizeObserver(() => { const w = canvas.clientWidth, hh = canvas.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); }); ro.observe(canvas);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (alive) venue.drawFloor(names.a, names.b); });
@@ -271,6 +303,7 @@
       const opts = { map: pickMap, rules: pickMap ? 'battle' : 'sumo', mode: '1v1', realStart: true, rounds: 3, speed: 1, cam: 'tv', cones: true, arcade: true };
       const S = { phase: 'pre', t: 0, round: 0, a: 0, b: 0, w: null, A: null, B: null, FA: null, FB: null, seed: (Date.now() % 100000) | 0, log: [], paused: false, lastContact: { a: -9, b: -9 }, shake: 0, punch: 0, slow: 0, lastOut: null, champ: null, debris: [], fx: [] };
       const STARTS = ['face', 'side', 'back', 'face', 'side'];
+      const isTwo = () => opts.mode === '2v2' && opts.rules !== 'kegel';
       const specOf = (id) => all().find(s => s.id === id);
       const names = { a: '', b: '' };
       const SIDES = { a: EAST, a2: EAST2, b: WEST, b2: WEST2 };
@@ -292,7 +325,7 @@
       }
       function useFighters() {
         restoreDebris();
-        const two = opts.mode === '2v2', want = { FA: ['a', pick.a], FB: ['b', pick.b], FA2: two ? ['a2', pick.a2] : null, FB2: two ? ['b2', pick.b2] : null }, keep = [];
+        const two = isTwo(), want = { FA: ['a', pick.a], FB: ['b', pick.b], FA2: two ? ['a2', pick.a2] : null, FB2: two ? ['b2', pick.b2] : null }, keep = [];
         for (const k of Object.keys(want)) { S[k] = want[k] ? getF(want[k][0], specOf(want[k][1])) : null; if (S[k]) keep.push(S[k]); }
         for (const F of cache.values()) if (!keep.includes(F) && F.g.parent) { scene.remove(F.g); F.trails.forEach(t => scene.remove(t.mesh)); }
       }
@@ -335,6 +368,8 @@
         P.lbl = h('div', { class: 'pl-state' });
         el.append(h('div', { class: 'pl-head' }, h('span', { class: 'lbl' }, P.side === 'e' ? 'Восточный угол' : 'Западный угол'), h('span', { class: 'pl-pips', 'aria-hidden': 'true' }, Array.from({ length: need }, (_, i) => h('i', { class: i < pts ? 'on' : '' })))),
           h('div', { class: 'pl-name' }, h('span', null, r.name), mate ? h('small', null, ' + ', h('span', null, mate.name)) : null), P.lbl);
+        P.kg = null;
+        if (S.w && S.w.kegel) { const num = h('b', { 'data-no-i18n': '' }, '0'), pp = Array.from({ length: 5 }, () => h('i')); el.append(h('div', { class: 'pl-kg' }, h('span', { class: 'lbl' }, 'Кегли'), h('span', { class: 'kg-pips', 'aria-hidden': 'true' }, pp), num)); P.kg = { num, pp, last: -1 }; }
         if (S.w && S.w.battle) for (const x of [r, mate]) if (x) { const fill = h('i'), num = h('span', { class: 'mono' }), nm = h('span', null, x.name); el.append(h('div', { class: 'pl-hp' }, h('div', { class: 'pl-hpt' }, nm, num), h('div', { class: 'pl-hpb' }, fill))); P.hp.push({ r: x, fill, num, nm, last: '' }); }
         el.append(h('div', { class: 'pl-stats mono' }, ['Масса', r.analysis.mass + ' г', 'Толкающее усилие', '≈ ' + st.push + ' гс', 'Скорость', st.maxV + ' см/с', "Обнаружение", st.range ? st.range + ' см' : "нет"].map(x => h('span', null, x))));
         if (S.w && S.w.arcade && r.abil && r.abil.length) el.append(h('div', { class: 'pl-abil' }, r.abil.map(a => h('span', { class: 'pill ' + (!a.revealed ? 'info' : a.uses > 0 ? 'mid' : 'no'), title: a.revealed ? a.def.desc : 'Sirli qobiliyat — hali ishlatilmagan' }, (a.revealed ? a.def.name : '?') + (a.ok ? '' : ' (ishlamaydi)') + ' · ' + a.uses))));
@@ -346,6 +381,11 @@
           x.fill.style.width = (f * 100).toFixed(0) + '%'; x.fill.style.background = f > 0.5 ? 'var(--ok)' : f > 0.25 ? 'var(--warnc)' : 'var(--bad)';
           x.num.textContent = Math.max(0, Math.round(x.r.hp)) + '/' + Math.round(x.r.maxHp) + ' ед.'; x.nm.textContent = x.r.name + (x.r.ko ? ' · нокаут' : '');
         }
+      }
+      function updKegl() {
+        for (const P of [PL.e, PL.w]) { const k = P.kg; if (!k || !P.r) continue; const n = P.r.pins || 0; if (n === k.last) continue;
+          if (k.last >= 0) { k.num.style.animation = 'none'; void k.num.offsetWidth; k.num.style.animation = ''; }
+          k.last = n; k.num.textContent = n; k.pp.forEach((el, i) => el.classList.toggle('on', i < n)); }
       }
       function updClock() {
         if (!S.w || topEl.hidden || S.phase === 'count') return; const lim = S.w.limit || 30, left = Math.max(0, lim - S.w.t);
@@ -372,8 +412,10 @@
         unpause(); S.phase = 'pre'; pre.hidden = false; pre.innerHTML = ''; call(''); count('', '', 0); party.stop(); S.slow = 0; S.champ = null; S.lastOut = null;
         root.classList.add('is-pre'); deck.hidden = true; renderTop(); renderPlates();
         dropDeco(); venue.dohyo.visible = true; venue.scale(1); setShadow(60);
-        useFighters(); const two = opts.mode === '2v2';
-        resetPose(S.FA, two ? -13 : -12.5, two ? -7 : 0, 0); resetPose(S.FB, two ? 13 : 12.5, two ? -7 : 0, Math.PI);
+        useFighters(); const two = isTwo(), kg = opts.rules === 'kegel';
+        pins.place(kg ? Sim.kegelSpots(0) : null); fillInfo();
+        if (kg) { resetPose(S.FA, -10, 0, Math.PI); resetPose(S.FB, 10, 0, 0); }
+        else { resetPose(S.FA, two ? -13 : -12.5, two ? -7 : 0, 0); resetPose(S.FB, two ? 13 : 12.5, two ? -7 : 0, Math.PI); }
         if (two) { resetPose(S.FA2, -13, 7, 0); resetPose(S.FB2, 13, 7, Math.PI); }
         const real = h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: opts.realStart, onchange: e => opts.realStart = e.target.checked }), "Реальный старт: ожидание 5 секунд");
         const need = () => Math.ceil(opts.rounds / 2);
@@ -382,14 +424,15 @@
         const grp = (label, ...kids) => h('div', { class: 'pm-g' }, h('span', { class: 'lbl' }, label), ...kids);
         const rounds = grp('Количество раундов', seg({ options: [['1', '1'], ['3', '3'], ['5', '5'], ['7', '7'], ['9', '9']], value: String(opts.rounds), onChange: x => { opts.rounds = +x; setRN(); } }).el, rNote); setRN();
         const modeSeg = grp('Режим', seg({ options: [['arcade', 'Аркада (с особыми способностями)'], ['real', 'Реальные правила']], value: opts.arcade ? 'arcade' : 'real', onChange: x => opts.arcade = x === 'arcade' }).el);
-        const rules = grp('Правила', seg({ options: [['sumo', 'Сумо'], ['battle', 'Бой роботов (оружие)']], value: opts.rules, onChange: x => { opts.rules = x; showPre(); } }).el);
+        const rules = grp('Правила', seg({ options: [['sumo', 'Сумо'], ['battle', 'Бой роботов (оружие)'], ['kegel', 'Кегельринг']], value: opts.rules, onChange: x => { opts.rules = x; showPre(); } }).el,
+          kg ? h('span', { class: 'mono pm-note' }, '9 кеглей на ринге · кто выбьет больше — выигрывает раунд') : null);
         const maps = opts.rules === 'battle' && window.SumoMaps && SumoMaps.list().length ? h('div', { class: 'pm-g' }, seg({ options: [['', 'Карта: стандартная']].concat(SumoMaps.list().map(m => [m.id, m.name])), value: opts.map || '', onChange: x => { opts.map = x; } }).el) : null;
         const format = grp('Формат', seg({ options: [['1v1', '1 на 1'], ['2v2', '2 на 2']], value: opts.mode, onChange: x => { opts.mode = x; showPre(); } }).el);
         pre.append(
           h('div', { class: 'pm-head' }, h('h2', null, 'Выберите участников'), h('a', { href: '/build/workshop/new-empty', class: 'btn sm' }, 'Создать нового робота')),
           h('div', { class: 'pm-side e' }, corner('a'), two ? corner('a2') : null),
           h('div', { class: 'pm-side w' }, corner('b'), two ? corner('b2') : null),
-          h('div', { class: 'pm-opts' }, rules, maps, format, modeSeg, rounds, real, UI.btn('Начать поединок', () => startMatch(), 'primary go'),
+          h('div', { class: 'pm-opts' }, rules, maps, kg ? null : format, kg ? null : modeSeg, rounds, real, UI.btn('Начать поединок', () => startMatch(), 'primary go'),
             !G.list().length ? h('p', { class: 'note pm-hint' }, "Sizda hali saqlangan robot нет — hozircha tayyor raqiblarni urishtirib ko'ring или \"Создать нового робота\" ni bosing.") : null));
       }
 
@@ -398,14 +441,14 @@
         unpause(); pre.hidden = true; root.classList.remove('is-pre'); deck.hidden = false; S.a = 0; S.b = 0; S.round = 0; S.log = []; S.champ = null; party.stop(); renderLog();
         const sa = specOf(pick.a), sb = specOf(pick.b);
         useFighters();
-        S.team2 = opts.mode === '2v2'; if (S.team2) { S.specA2 = specOf(pick.a2); S.specB2 = specOf(pick.b2); }
+        S.team2 = isTwo(); if (S.team2) { S.specA2 = specOf(pick.a2); S.specB2 = specOf(pick.b2); }
         S.specA = sa; S.specB = sb;
         names.a = S.team2 ? tr(sa.name) + ' + ' + tr(S.specA2.name) : sa.name; names.b = S.team2 ? tr(sb.name) + ' + ' + tr(S.specB2.name) : sb.name; venue.drawFloor(names.a, names.b);
         startRound();
       }
       function startRound() {
         S.round++; S.seed = (S.seed * 48271 + 11) % 2147483647;
-        restoreDebris(); S.battle = opts.rules === 'battle'; const cm = S.battle && opts.map && window.SumoMaps ? SumoMaps.get(opts.map) : null; const w = Sim.world({ seed: S.seed, limit: S.battle ? 90 : 30, started: false, arcade: opts.arcade, battle: S.battle, R: S.battle ? (cm ? cm.R : 140) : 38.5 });
+        restoreDebris(); S.battle = opts.rules === 'battle'; S.kegel = opts.rules === 'kegel'; const cm = S.battle && opts.map && window.SumoMaps ? SumoMaps.get(opts.map) : null; const w = Sim.world({ seed: S.seed, limit: S.battle ? 90 : S.kegel ? 45 : 30, started: false, arcade: opts.arcade && !S.kegel, battle: S.battle, R: S.battle ? (cm ? cm.R : 140) : 38.5 });
         venue.dohyo.visible = !S.battle; venue.scale(S.battle ? w.R / 38.5 : 1); setShadow(S.battle ? w.R * 1.15 : 60);
         const decoKey = S.battle ? (opts.map || '') + '|' + w.R : '';
         if (S.deco && S.deco.key !== decoKey) dropDeco();
@@ -416,18 +459,23 @@
           if (cm) { w.obst = cm.obst; w.ramps = cm.ramps; w.vents = cm.vents; }
           if (!S.deco) { S.deco = buildDeco(w); S.deco.key = decoKey; scene.add(S.deco.g); }
         }
-        w.spread = S.battle; recStart(); S.evIdx = 0; S.roundEvents = [];
+        /* kegelring takror yozuviga kirmaydi: takror ko'rsatuvchi kegllarni robot deb chizgan bo'lardi */
+        w.spread = S.battle; if (S.kegel) S.rec = null; else recStart(); S.evIdx = 0; S.roundEvents = []; S.kp = null;
         const A = G.simConfig(S.specA, { name: S.specA.name, color: S.specA.color === S.specB.color ? EAST : S.specA.color });
         const B = G.simConfig(S.specB, { name: S.specB.name, color: S.specA.color === S.specB.color ? WEST : S.specB.color });
         if (S.team2) {
           const A2 = G.simConfig(S.specA2, { name: S.specA2.name, color: EAST2 }), B2 = G.simConfig(S.specB2, { name: S.specB2.name, color: WEST2 });
           A.color = EAST; B.color = WEST; A.team = A2.team = 0; B.team = B2.team = 1;
           w.robots = [A, A2, B, B2]; Sim.place4(w, [A, A2], [B, B2]); S.A2 = A2; S.B2 = B2;
+        } else if (S.kegel) {
+          /* toq raundlarda kegl robotning ro'parasida turadi, juft raundlarda — orasida: avval qidirish kerak */
+          const rot = S.round % 2 ? 0 : Math.PI / 8; S.A2 = S.B2 = null; A.brain = B.brain = Sim.BRAINS.sweep; S.kp = Sim.placeKegel(w, A, B, rot); pins.place(Sim.kegelSpots(rot));
         } else { S.A2 = S.B2 = null; w.robots = [A, B]; Sim.place(w, A, B, STARTS[(S.round - 1) % STARTS.length]); }
+        if (!S.kegel) pins.place(null);
         if (S.battle) for (const rb of w.robots) { rb.x *= 3; rb.y *= 2; }
         S.w = w; S.A = A; S.B = B; S.t = 0; S.phase = 'count'; S.lastContact = { a: -9, b: -9 }; S.acc = 0; S.slow = 0; S.lastOut = null; S.outSeen = new Set();
         for (const [F, r] of pairs()) { resetPose(F, r.x, r.y, r.a); F.mark.scale.setScalar(r.rad || 7.4); F.trails.forEach(t => t.mesh.visible = true); }
-        call(''); renderTop(); renderPlates(); updHP(); updClock(); syncFighters(0);
+        call(''); renderTop(); renderPlates(); updHP(); updKegl(); updClock(); syncFighters(0);
       }
       function dropDeco() {
         if (!S.deco) return; scene.remove(S.deco.g);
@@ -444,15 +492,17 @@
         if (win === S.A) S.a++; else if (win === S.B) S.b++;
         /* "o'zi ringdan chiqib ketdi" tahlili faqat sumoga tegishli: jang rejimida ringdan chiqib bo'lmaydi, u yerda nokaut yoki hakamlar qarori bo'ladi */
         const selfOut = loser && !w.battle ? (w.t - S.lastContact[loser === S.A ? 'a' : 'b'] > 1.2) : false;
-        const notes = win ? (S.team2 ? ['Командный бой: очко получает команда, у которой на ринге остался хотя бы один робот.'] : w.battle ? [loser.ko ? `${loser.name}: прочность закончилась — робот выведен из строя.` : w.reason] : explain(win, loser, selfOut))
+        const pinNote = (r) => (r.out ? `${r.name}: выбито кеглей — ${r.pins || 0}, робот покинул ринг` : `${r.name}: выбито кеглей — ${r.pins || 0}`);
+        const notes = w.kegel ? [pinNote(S.A), pinNote(S.B)] : win ? (S.team2 ? ['Командный бой: очко получает команда, у которой на ринге остался хотя бы один робот.'] : w.battle ? [loser.ko ? `${loser.name}: прочность закончилась — робот выведен из строя.` : w.reason] : explain(win, loser, selfOut))
           : [!w.battle && w.t >= w.limit ? "Время вышло — никто не покинул ринг." : w.reason];
         if (S.w.battle) S.w.robots.forEach(rb => notes.push(`${rb.name}: нанёс ${Math.round(rb.dmgDealt || 0)} урона, остаток прочности ${Math.max(0, Math.round(rb.hp))} из ${Math.round(rb.maxHp)}${rb.ko ? ' — выведен из строя' : ''}.`));
         S.roundEvents.forEach(e => notes.push(`${e.robot.name}: «${e.ability.name}» — способность применена${e.note ? ' — ' + e.note : ''}. ${e.ability.science}`));
         S.log.push({ round: S.round, winner: win ? win.name : null, reason: w.reason, t: w.t, notes });
-        renderTop(); renderPlates(); updHP(); renderLog();
+        renderTop(); renderPlates(); updHP(); updKegl(); renderLog();
         const need = Math.ceil(opts.rounds / 2);
         const over = S.a >= need || S.b >= need || S.round >= opts.rounds + 2;
-        if (win) { call('Юко!', S.team2 ? `${teamName(win)} получил очко · ${w.t.toFixed(1)} с` : `${win.name} получил очко · ${w.t.toFixed(1)} с`); venue.flash(win === S.A ? EAST : WEST); S.slow = 1.1; } else call('Ничья', w.reason);
+        if (w.kegel) { call(`${S.A.pins || 0} : ${S.B.pins || 0}`, win ? `${win.name} выиграл раунд` : 'Ничья'); if (win) { venue.flash(win === S.A ? EAST : WEST); S.slow = 0.6; } }
+        else if (win) { call('Юко!', S.team2 ? `${teamName(win)} получил очко · ${w.t.toFixed(1)} с` : `${win.name} получил очко · ${w.t.toFixed(1)} с`); venue.flash(win === S.A ? EAST : WEST); S.slow = 1.1; } else call('Ничья', w.reason);
         S.phase = over ? 'matchEnd' : 'roundEnd'; S.t = 0;
         if (over) {
           const champ = S.a > S.b ? S.A : S.b > S.a ? S.B : null;
@@ -461,12 +511,12 @@
             call(champ ? (S.team2 ? `${teamName(champ)} победил!` : champ.name + ' победил!') : 'Ничья', `Счёт ${S.a} : ${S.b}`);
             if (champ) { const cc = champ === S.A ? EAST : WEST; party.burst([cc, cc, '#ffffff', champ === S.A ? EAST2 : WEST2], 0, 0, (S.w.R || R) * 0.9); venue.flash(cc); }
           }, 1700);
-          if (!S.specA.bot && window.Abilities) { const aA = S.A.analysis, aB = S.B.analysis; const fresh = Abilities.recordMatch({ won: champ === S.A, mass: aA.mass, myPush: aA.stats.push, oppPush: aB.stats.push, oppPoints: S.b, rounds: S.round }); fresh.forEach((x, i) => setTimeout(() => G.toast(`Открыта новая секретная способность: ${x.name}!`), 2400 + i * 2600)); }
+          if (!S.specA.bot && window.Abilities && !w.kegel) { const aA = S.A.analysis, aB = S.B.analysis; const fresh = Abilities.recordMatch({ won: champ === S.A, mass: aA.mass, myPush: aA.stats.push, oppPush: aB.stats.push, oppPoints: S.b, rounds: S.round }); fresh.forEach((x, i) => setTimeout(() => G.toast(`Открыта новая секретная способность: ${x.name}!`), 2400 + i * 2600)); }
         }
       }
       function syncFighters(dt) {
         if (S.deco && S.w) S.deco.tick(S.w);
-        stepDebris(dt);
+        stepDebris(dt); syncPins(dt);
         for (const [F, r] of pairs()) {
           const RR = S.w ? S.w.R : R; let d = Math.hypot(r.x, r.y);
           if (r.out && !S.outSeen.has(r)) { S.outSeen.add(r); S.lastOut = r; if (!S.w.battle) waves.emit(r.x, RING_Y + 0.2, r.y, F.color, 22, 0.7); }
@@ -496,7 +546,34 @@
           if (F.scan.visible) { setScan(F, Math.min(1.2, r.cone * (fxr.cone || 1))); F.scan.scale.set(range, 1, range); const k = Math.min(1, dt * 10); F.scanMat.opacity += ((seen ? 0.9 : 0.55) - F.scanMat.opacity) * k; F.scanMat.color.lerp(seen ? F.scanHit : F.scanIdle, k); }
         }
       }
-      const infoCards = [];
+      const pinPos = new T.Vector3();
+      function syncPins(dt) {
+        if (!S.kp || !S.w) return;
+        S.kp.forEach((p, i) => {
+          const P = pins.P[i]; let d = Math.hypot(p.x, p.y) || 1;
+          const own = p.lastBy === S.A ? 1 : p.lastBy === S.B ? 2 : 0; if (own !== P.own) pins.paint(P, own);
+          if (p.out) {
+            if (!P.seen) { P.seen = true; pinPos.set(p.x, RING_Y + 2, p.y); waves.emit(p.x, RING_Y + 0.2, p.y, PIN_COL[own], 8, 0.5); (own === 1 ? fxHot : fxCold).emit(pinPos, 14, 0.45); }
+            /* ringdan chiqqan kegl podium chetidan pastga qulaydi va polda yotib qoladi */
+            if (d < R + 3.4) { const k = Math.min(R + 3.4, d + 34 * dt) / d; p.x *= k; p.y *= k; d *= k; }
+            if (d > R + 15) { p.x *= (R + 15) / d; p.y *= (R + 15) / d; p.vx = p.vy = 0; }
+            P.vy -= 600 * dt; P.y = Math.max(0.02, P.y + P.vy * dt); P.tilt = Math.min(1.5, P.tilt + dt * 5);
+            if (P.y <= 0.03) { p.vx *= 0.8; p.vy *= 0.8; }
+          }
+          pins.pose(P, p.x, p.y);
+        });
+      }
+      const infoCards = [], cardHow = h('div', { class: 'card read' }), cardRules = h('div', { class: 'card read' }); infoCards.push(cardHow, cardRules);
+      function fillInfo() {
+        const kg = opts.rules === 'kegel'; if (cardHow.dataset.kg === String(kg)) return; cardHow.dataset.kg = String(kg);
+        const li = (t) => h('li', null, t);
+        cardHow.replaceChildren(h('h3', null, kg ? 'Как устроен кегельринг?' : 'Как работает арена?'), h('p', null, kg
+          ? "Кегельринг — настоящая дисциплина школьных соревнований роботов. Здесь все роботы работают по одной программе: найти кеглю датчиком расстояния, вытолкнуть её за белую линию и вернуться по сигналу датчика линии. Датчик не отличает кеглю от соперника, но кегля лёгкая: если препятствие не поддаётся, робот объезжает его."
+          : "Масса, сила толкания, скорость и возможности датчиков рассчитываются по деталям, выбранным в мастерской. Робот без датчика линии не заметит край, без датчика расстояния — соперника, а без драйвера моторов вообще не сможет двигаться."));
+        cardRules.replaceChildren(h('h3', null, kg ? 'Правила кегельринга' : 'Правила'), h('ul', null, kg
+          ? [li("На ринге 9 кеглей: восемь по кругу и одна в центре. Роботы стартуют спиной друг к другу."), li("Кегля засчитывается роботу, который коснулся её последним перед тем, как она покинула ринг. Цвет кегли показывает, чья она сейчас."), li("Робот, покинувший ринг, выбывает до конца раунда, но выбитые им кегли остаются в счёте."), li("Раунд выигрывает тот, кто выбил больше кеглей. На раунд даётся 45 секунд; он заканчивается раньше, как только исход решён.")]
+          : [li("После команды старта роботы выжидают 5 секунд."), li("Если робот покидает ринг, соперник получает очко (юко)."), li("Побеждает робот, выигравший два раунда из трёх. Если за 30 секунд никто не покинул ринг, объявляется ничья.")]));
+      }
       function renderLog() {
         below.innerHTML = '';
         if (!S.log.length) { below.append(...infoCards); return; }
@@ -521,7 +598,7 @@
           const total = opts.realStart ? 5 : 2, u = S.t / total;
           if (total >= 4 && u < 0.8) { const r = u < 0.4 ? S.A : S.B, sd = u < 0.4 ? 0.75 : -0.75; tgtPos.set(r.x + Math.cos(r.a + sd) * 31, RING_Y + 10, r.y + Math.sin(r.a + sd) * 31); tgtLook.set(r.x, RING_Y + 3, r.y); return 2.6; }
         }
-        if (S.phase === 'roundEnd' && S.lastOut && S.t < 1.9 && !S.w.battle) { const r = S.lastOut, d = Math.hypot(r.x, r.y) || 1, ux = r.x / d, uz = r.y / d; tgtPos.set(ux * (R + 62) - uz * 34, 24, uz * (R + 62) + ux * 34); tgtLook.set(r.x - ux * 12, RING_Y, r.y - uz * 12); return 4; }
+        if (S.phase === 'roundEnd' && S.lastOut && S.t < 1.9 && !S.w.battle && !S.w.kegel) { const r = S.lastOut, d = Math.hypot(r.x, r.y) || 1, ux = r.x / d, uz = r.y / d; tgtPos.set(ux * (R + 62) - uz * 34, 24, uz * (R + 62) + ux * 34); tgtLook.set(r.x - ux * 12, RING_Y, r.y - uz * 12); return 4; }
         if (S.phase === 'matchEnd' && S.champ && !S.champ.out) { const r = S.champ; tgtPos.set(r.x + Math.sin(tvA * 5) * 36, RING_Y + 15, r.y + Math.cos(tvA * 5) * 36); tgtLook.set(r.x, RING_Y + 3, r.y); return 2.2; }
         const sep = S.A ? Math.hypot(S.A.x - S.B.x, S.A.y - S.B.y) : 30;
         if (S.w && S.w.battle) { const dist = clamp(96 + sep * 1.15, 130, 116 * kc) - S.punch * 12; tgtPos.set(mid.x * 0.8 + Math.sin(tvA) * dist, dist * 0.56, mid.z * 0.8 + Math.cos(tvA) * dist); tgtLook.lerp(mid, 0.85); return 2.4; }
@@ -681,14 +758,13 @@
         for (const P of [PL.e, PL.w]) if (P.lbl && P.r) { const want = P.r.out ? (P.r.ko ? 'Нокаут' : 'Покинул ринг') : (S.w && S.w.started ? P.r.label || '' : 'Ожидает'); if (want !== P.lblSrc) { P.lblSrc = want; P.lbl.textContent = want; } }
         fx.update(dt); fxCold.update(dt); fxHot.update(dt); waves.update(dt); party.update(dt, now / 1000); venue.tick(dt);
         updateCam(dt);
+        updKegl();
         slowT -= dt; if (slowT <= 0) { slowT = 0.2; updHP(); updClock(); }
         renderer.render(scene, cam);
       }
       requestAnimationFrame(frame);
       showPre();
 
-      infoCards.push(h('div', { class: 'card read' }, h('h3', null, 'Как работает арена?'), h('p', null, "Масса, сила толкания, скорость и возможности датчиков рассчитываются по деталям, выбранным в мастерской. Робот без датчика линии не заметит край, без датчика расстояния — соперника, а без драйвера моторов вообще не сможет двигаться.")),
-        h('div', { class: 'card read' }, h('h3', null, 'Правила'), h('ul', null, h('li', null, "После команды старта роботы выжидают 5 секунд."), h('li', null, "Если робот покидает ринг, соперник получает очко (юко)."), h('li', null, "Побеждает робот, выигравший два раунда из трёх. Если за 30 секунд никто не покинул ринг, объявляется ничья."))));
       below.append(...infoCards);
 
       return () => {

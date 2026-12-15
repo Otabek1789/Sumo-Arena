@@ -1,5 +1,5 @@
 // Arenadagi jangdan skrinshotlar ketma-ketligi:
-// node scripts/arena-shot.mjs <papka> <prefiks> [sumo|battle] [1v1|2v2] [raqib raqami] [kadrlar soni] [oraliq ms] [til] [haqiqiy start: 1] [raundlar] [kenglik]
+// node scripts/arena-shot.mjs <papka> <prefiks> [sumo|battle|kegel] [1v1|2v2] [raqib raqami] [kadrlar soni] [oraliq ms] [til] [haqiqiy start: 1] [raundlar] [kenglik]
 import { chromium } from '@playwright/test';
 const [, , out = '.', prefix = 'arena', rules = 'sumo', mode = '1v1', foe = '0', shots = '6', gap = '900', lang = 'uz', real = '0', rounds = '', width = '1400'] = process.argv;
 const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
@@ -13,6 +13,7 @@ await page.goto((process.env.E2E_BASE_URL ?? 'http://localhost:3000') + '/build/
 await page.waitForTimeout(5000);
 const opt = (i, j) => page.locator('.prematch .pm-opts .seg').nth(i).locator('button').nth(j);
 if (rules === 'battle') { await opt(0, 1).click(); await page.waitForTimeout(500); }
+if (rules === 'kegel') { await opt(0, 2).click(); await page.waitForTimeout(800); }
 if (mode === '2v2') { await opt(rules === 'battle' ? 2 : 1, 1).click(); await page.waitForTimeout(1500); }
 if (foe !== '0') { await page.locator('#pickb').selectOption({ index: Number(foe) }); await page.waitForTimeout(1500); }
 if (rounds) await page.locator('.prematch .pm-opts .seg button').filter({ hasText: new RegExp('^' + rounds + '$') }).first().click();

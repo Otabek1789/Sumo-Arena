@@ -122,6 +122,21 @@ const Sim = (() => {
     A.forEach((a, i) => Object.assign(a, { x: -13, y: (i ? 1 : -1) * 7, vx: 0, vy: 0, w: 0, a: n() }));
     B.forEach((b, i) => Object.assign(b, { x: 13, y: (i ? 1 : -1) * 7, vx: 0, vy: 0, w: 0, a: Math.PI + n() }));
   }
+  /* Kegelring: 8 ta kegl aylana bo'ylab, bittasi markazda; robotlar markazda orqama-orqa turadi.
+     Kegl — motorsiz yengil jism (pin), uni oxirgi turtgan robot hisobiga yoziladi */
+  function kegelSpots(rot = 0) {
+    const s = [{ x: 0, y: 0 }];
+    for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4; s.push({ x: Math.cos(a) * 27, y: Math.sin(a) * 27 }); }
+    return s;
+  }
+  function placeKegel(w, A, B, rot = 0) {
+    const n = () => (w.rng() - 0.5) * 0.12;
+    Object.assign(A, { x: -10, y: 0, vx: 0, vy: 0, w: 0, a: Math.PI + n(), pins: 0 });
+    Object.assign(B, { x: 10, y: 0, vx: 0, vy: 0, w: 0, a: n(), pins: 0 });
+    const pins = kegelSpots(rot).map((p, i) => robot({ name: 'Кегля', color: '#8A93A3', strategy: 'idle', dummy: true, pin: true, idx: i, half: 2, mass: 0.04, wedge: false, attackDist: 0, x: p.x, y: p.y }));
+    w.kegel = true; w.robots = [A, B, ...pins];
+    return pins;
+  }
   function foe(w, r) {
     let best = null, bd = 1e9;
     for (const o of w.robots) { if (o === r || o.dummy || (r.team != null && o.team === r.team)) continue; const d = Math.hypot(o.x - r.x, o.y - r.y) + (o.out ? 1e4 : 0); if (d < bd) { bd = d; best = o; } }
@@ -276,6 +291,29 @@ const Sim = (() => {
       if (s.seen) { st.lastAng = s.angle; r.label = 'Ожидание'; return { f: 0, t: clamp(s.angle * 5, -1, 1) * 0.6 }; }
       r.label = 'Ожидание (qidirish)'; return { f: 0, t: (st.lastAng || 1) >= 0 ? 0.6 : -0.6 };
     },
+    /* Kegelring dasturi: datchik bilan kegl topadi, itarib chiqaradi, oq chiziqdan qaytadi.
+       Datchik keglni raqibdan ajrata olmaydi, lekin kegl yengil: to'liq gazda ham oldindagi jism siljimasa — bu raqib, robot uni chetlab o'tadi */
+    sweep(r, s, dt, w) {
+      const st = r.st, e = escapeLine(r, s, dt);
+      if (e) { st.push = 0; st.lost = 0; st.away = 0; return e; }
+      if (st.away > 0) { st.away -= dt; r.label = 'Тяжёлое препятствие — объезд'; /* orqada chiziq sensori yo'q: ring chetida orqaga yurmaydi, faqat buriladi */
+        return st.away > 0.5 && Math.hypot(r.x, r.y) < w.R * 0.45 ? { f: -0.6, t: 0 } : { f: 0.2, t: st.awayDir }; }
+      if (s.seen) { st.commit = 0.35; st.lastAng = s.angle; st.lost = 0; }
+      if (st.commit > 0) {
+        st.commit -= dt;
+        /* s.dist — o'z markazidan jism sirtigacha: tegib turganda u robot radiusiga teng */
+        st.push = s.seen && s.dist < r.rad + 1.2 && Math.hypot(r.vx, r.vy) < r.maxV * 0.6 ? (st.push || 0) + dt : 0;
+        if (st.push > 0.22) { st.push = 0; st.commit = 0; st.away = 0.75; st.awayDir = w.rng() < 0.5 ? 1 : -1; }
+        r.label = 'Кегля! Толкаю'; return { f: 1, t: s.seen ? steer(r, s) : 0 };
+      }
+      st.lost = (st.lost || 0) + dt;
+      if (st.lost > 2.4) { /* to'liq aylanib ham topolmadi — joyini o'zgartiradi: avval markazga, markazda bo'lsa — to'g'riga */
+        if (st.lost > 3.3) st.lost = 0;
+        r.label = 'Смена позиции';
+        return Math.hypot(r.x, r.y) > 9 ? goTo(r, 0, 0, 0.75) : { f: 0.7, t: 0 };
+      }
+      r.label = 'Поиск кеглей'; return { f: 0.1, t: (st.lastAng || 1) >= 0 ? 0.8 : -0.8 };
+    },
     idle(r) { r.label = ''; return { f: 0, t: 0 }; },
   };
 
@@ -297,6 +335,11 @@ const Sim = (() => {
     if (w.battle) battleStep(w, dt);
     for (const r of rs) {
       if (r.out) { r.vx *= 0.92; r.vy *= 0.92; r.x += r.vx * dt; r.y += r.vy * dt; r.fall = Math.min(1, r.fall + dt * 2.5); continue; }
+      if (r.pin) { /* kegl: motor yo'q, faqat ishqalanish to'xtatadi */
+        const v = Math.hypot(r.vx, r.vy);
+        if (v > 0) { const k = Math.max(0, v - 0.32 * G * dt) / v; r.vx *= k; r.vy *= k; }
+        r.x += r.vx * dt; r.y += r.vy * dt; continue;
+      }
       if (r.fly > 0) { /* "Прыжок": в воздухе нет трения и столкновений */
         r.fly -= dt; r.x += r.vx * dt; r.y += r.vy * dt; r.label = 'Прыжок!';
         if (r.fly <= 0) { r.fly = 0; r.vx *= 0.2; r.vy *= 0.2; r.st = { lastAng: Math.PI }; r.a = wrap(r.a + Math.PI * 0.85); } /* приземляется и разворачивается к сопернику */
@@ -338,6 +381,11 @@ const Sim = (() => {
       A.x -= nx * corr * iA; A.y -= ny * corr * iA; B.x += nx * corr * iB; B.y += ny * corr * iB;
       const vrel = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
       if (vrel < 0) { const jj = -vrel / (iA + iB); A.vx -= nx * jj * iA; A.vy -= ny * jj * iA; B.vx += nx * jj * iB; B.vy += ny * jj * iB; }
+      if (w.kegel && (A.pin || B.pin)) {
+        if (A.pin && B.pin) { const src = (A.lastT || -1) >= (B.lastT || -1) ? A : B, dst = src === A ? B : A; if (src.lastBy) { dst.lastBy = src.lastBy; dst.lastT = src.lastT; } }
+        else { const p = A.pin ? A : B; p.lastBy = A.pin ? B : A; p.lastT = w.t; }
+        continue; /* yengil kegl robotning yo'nalishini chayqatmaydi */
+      }
       w.contact = (w.contact || 0) + dt;
       A.a = wrap(A.a + (w.rng() - 0.5) * 0.03); B.a = wrap(B.a + (w.rng() - 0.5) * 0.03);
     }
@@ -348,6 +396,18 @@ const Sim = (() => {
     w.t += dt;
     if (w.battle) for (const r of rs) if (!r.out && r.hp <= 0) { r.out = true; r.ko = true; r.outT = w.t; }
     const fighters = rs.filter(r => !r.dummy);
+    if (w.kegel) {
+      const pins = rs.filter(r => r.pin);
+      for (const p of pins) if (p.out && !p.scored) { p.scored = true; if (p.lastBy) p.lastBy.pins = (p.lastBy.pins || 0) + 1; }
+      const [p, q] = fighters, left = pins.filter(x => !x.out).length, pp = p.pins || 0, qp = q.pins || 0;
+      /* raund natija aniq bo'lgan zahoti tugaydi: ringdan chiqqan robot endi kegl ura olmaydi */
+      const early = pp > qp + (q.out ? 0 : left) || qp > pp + (p.out ? 0 : left);
+      if (!left || (p.out && q.out) || w.t >= w.limit || early) {
+        w.over = true; w.winner = pp > qp ? p : qp > pp ? q : null;
+        w.reason = !left ? 'Все кегли выбиты' : p.out && q.out ? 'Оба робота покинули ринг' : w.t >= w.limit ? 'Время вышло' : 'Исход раунда решён досрочно';
+      }
+      return;
+    }
     if (fighters.some(r => r.team != null)) {
       const left = [0, 1].map(tm => fighters.filter(r => r.team === tm && !r.out).length);
       if (!left[0] || !left[1]) {
@@ -493,6 +553,6 @@ const Sim = (() => {
     return state;
   }
 
-  return { DT, rng, robot, world, place, place4, foe, sense, step, runRound, BRAINS, STRATS, view, drawRing, drawРобот, runner, wrap, clamp };
+  return { DT, rng, robot, world, place, place4, kegelSpots, placeKegel, foe, sense, step, runRound, BRAINS, STRATS, view, drawRing, drawРобот, runner, wrap, clamp };
 })();
 
